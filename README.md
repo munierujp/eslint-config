@@ -11,6 +11,11 @@
 
 ESLint flat config by Munieru
 
+## ✨ Concept
+
+- Uses [neostandard](https://github.com/neostandard/neostandard) for consistent JavaScript and TypeScript style, and adds recommended plugin rules to catch potential bugs and check documentation comments.
+- Supports the latest JavaScript syntax available in ESLint and relaxes selected rules where flexibility helps readability.
+
 ## ✅ Requirements
 
 - Node.js `^22.22.2 || >=24.15.0`
