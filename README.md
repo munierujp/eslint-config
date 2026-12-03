@@ -140,11 +140,11 @@ export default munieru({
 To run the examples, follow the [development setup](CONTRIBUTING.md#-development-environment) and run these commands from the repository root:
 
 ```sh
-npx eslint --config example/js/config.cjs example/js
-npx eslint --config example/ts/config.mjs example/ts
-npx eslint --config example/jsx/config.mjs example/jsx
-npx eslint --config example/tsx/config.mjs example/tsx
-npx eslint --config example/custom/config.mjs example/custom
+npx eslint --config example/js/config.ts example/js
+npx eslint --config example/ts/config.ts example/ts
+npx eslint --config example/jsx/config.ts example/jsx
+npx eslint --config example/tsx/config.ts example/tsx
+npx eslint --config example/custom/config.ts example/custom
 ```
 
 Append your own flat configs after `...munieru()` to override rules or add ignore patterns.

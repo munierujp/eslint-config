@@ -88,11 +88,9 @@ for (const ts of [false, true]) {
   }
 }
 
-const exampleConfigs = { js: 'cjs', ts: 'mjs', jsx: 'mjs', tsx: 'mjs', custom: 'mjs' }
-
-for (const [name, extension] of Object.entries(exampleConfigs)) {
+for (const name of ['js', 'ts', 'jsx', 'tsx', 'custom']) {
   test(`loads and lints the ${name} example with its own config`, async () => {
-    const config = new ESLint({ overrideConfigFile: `example/${name}/config.${extension}` })
+    const config = new ESLint({ overrideConfigFile: `example/${name}/config.ts` })
     const results = await config.lintFiles(`example/${name}/example.*`)
     assert.ok(results.length > 0)
     for (const result of results) {

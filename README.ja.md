@@ -140,11 +140,11 @@ export default munieru({
 サンプルを試すには、[開発環境](CONTRIBUTING.ja.md#-開発環境)を準備してからリポジトリのルートで実行します。
 
 ```sh
-npx eslint --config example/js/config.cjs example/js
-npx eslint --config example/ts/config.mjs example/ts
-npx eslint --config example/jsx/config.mjs example/jsx
-npx eslint --config example/tsx/config.mjs example/tsx
-npx eslint --config example/custom/config.mjs example/custom
+npx eslint --config example/js/config.ts example/js
+npx eslint --config example/ts/config.ts example/ts
+npx eslint --config example/jsx/config.ts example/jsx
+npx eslint --config example/tsx/config.ts example/tsx
+npx eslint --config example/custom/config.ts example/custom
 ```
 
 ルールの上書きや除外パターンの追加には、独自のFlat Configを組み合わせます。ルールを上書きする設定は`...munieru()`の後に配置してください。
