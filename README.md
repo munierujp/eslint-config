@@ -93,7 +93,7 @@ export default munieru()
 
 #### CommonJS
 
-Use `eslint.config.ts` (if `type` in `package.json` is `"commonjs"` or is omitted) or `eslint.config.cts`. Load the preset with [`createRequire(__filename)`](https://nodejs.org/api/module.html#modulecreaterequirefilename) from `node:module`.
+Use `eslint.config.ts` (if `type` in `package.json` is `"commonjs"` or is omitted) or `eslint.config.cts`. Load the config with [`createRequire(__filename)`](https://nodejs.org/api/module.html#modulecreaterequirefilename) from `node:module`.
 
 ```javascript
 const { createRequire } = require('node:module')
@@ -135,9 +135,9 @@ const config = [
 export default config
 ```
 
-### Apply the preset to specific files
+### Apply the config to specific files
 
-In `eslint.config.mjs`, use `defineConfig()` with `files` and `extends` to apply the preset only to JavaScript files under `src/`. See the [ESLint guide to combining config arrays](https://eslint.org/docs/latest/use/configure/combine-configs#apply-a-config-array) for more details.
+In `eslint.config.mjs`, use `defineConfig()` with `files` and `extends` to apply the config only to JavaScript files under `src/`. See the [ESLint guide to combining config arrays](https://eslint.org/docs/latest/use/configure/combine-configs#apply-a-config-array) for more details.
 
 ```javascript
 import { defineConfig } from 'eslint/config'

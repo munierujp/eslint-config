@@ -93,7 +93,7 @@ export default munieru()
 
 #### CommonJS
 
-`eslint.config.ts`（`package.json`の`type`が`"commonjs"`または未指定の場合）または`eslint.config.cts`に記述します。`node:module`の[`createRequire(__filename)`](https://nodejs.org/api/module.html#modulecreaterequirefilename)でプリセットを読み込みます。
+`eslint.config.ts`（`package.json`の`type`が`"commonjs"`または未指定の場合）または`eslint.config.cts`に記述します。`node:module`の[`createRequire(__filename)`](https://nodejs.org/api/module.html#modulecreaterequirefilename)で設定を読み込みます。
 
 ```javascript
 const { createRequire } = require('node:module')
@@ -135,9 +135,9 @@ const config = [
 export default config
 ```
 
-### プリセットを特定のファイルに適用する
+### 設定を特定のファイルに適用する
 
-`eslint.config.mjs`で`defineConfig()`と`files`・`extends`を使うと、プリセットを`src/`配下のJavaScriptファイルに絞って適用できます。詳しくは[ESLintの設定配列の組み合わせ方](https://eslint.org/docs/latest/use/configure/combine-configs#apply-a-config-array)を参照してください。
+`eslint.config.mjs`で`defineConfig()`と`files`・`extends`を使うと、設定を`src/`配下のJavaScriptファイルに絞って適用できます。詳しくは[ESLintの設定配列の組み合わせ方](https://eslint.org/docs/latest/use/configure/combine-configs#apply-a-config-array)を参照してください。
 
 ```javascript
 import { defineConfig } from 'eslint/config'
