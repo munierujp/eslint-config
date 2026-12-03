@@ -115,8 +115,8 @@ By default, `munieru()` lints `.js`, `.mjs`, and `.cjs`.
 
 | Option | Type | Default | Description |
 | --- | --- | --- | --- |
-| `ts` | `boolean` | `false` | Enable TypeScript syntax and rules. Defaults to `false`. |
-| `jsx` | `boolean` | `false` | Enable `.jsx` and, when `ts` is enabled, `.tsx`. Defaults to `false`. |
+| `ts` | `boolean` | `false` | Enable TypeScript syntax and rules. |
+| `jsx` | `boolean` | `false` | Enable `.jsx` and, when `ts` is enabled, `.tsx`. |
 | `filesJs` | `string[]` | `[]` | Additional files to which JavaScript and JSDoc rules apply. |
 | `filesTs` | `string[]` | `[]` | Additional files for TypeScript and TSDoc rules when `ts` is enabled. |
 

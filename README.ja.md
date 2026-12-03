@@ -115,8 +115,8 @@ module.exports = munieru()
 
 | オプション | 型 | デフォルト | 説明 |
 | --- | --- | --- | --- |
-| `ts` | `boolean` | `false` | TypeScriptの構文とルールを有効にします。既定値は`false`です。 |
-| `jsx` | `boolean` | `false` | `.jsx`を有効にします。`ts`が有効な場合は`.tsx`も有効にします。既定値は`false`です。 |
+| `ts` | `boolean` | `false` | TypeScriptの構文とルールを有効にします。 |
+| `jsx` | `boolean` | `false` | `.jsx`を有効にします。`ts`が有効な場合は`.tsx`も有効にします。 |
 | `filesJs` | `string[]` | `[]` | JavaScriptとJSDocのルールを適用する追加ファイル。 |
 | `filesTs` | `string[]` | `[]` | `ts`が有効な場合に、TypeScriptとTSDocのルールを適用する追加ファイル。 |
 
