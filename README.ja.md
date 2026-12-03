@@ -83,6 +83,13 @@ export default munieru()
 
 CommonJS 形式で書く場合は、`eslint.config.cts` を作成し、`node:module` の `createRequire(__filename)` でプリセットを読み込みます。
 
+```javascript
+const { createRequire } = require('node:module')
+const { munieru } = createRequire(__filename)('@munierujp/eslint-config')
+
+module.exports = munieru()
+```
+
 [ESLint の実験的なネイティブ読み込み](https://eslint.org/docs/latest/use/configure/configuration-files#native-typescript-support)を有効にすると、`jiti` なしでも使えます。上の ESM の例では、`package.json` に `"type": "module"` を指定するか、ファイル名を `eslint.config.mts` にします。対応する Node.js では型の除去が既定で有効です。 [Node.js の型の除去](https://nodejs.org/api/typescript.html#type-stripping)
 
 ```sh

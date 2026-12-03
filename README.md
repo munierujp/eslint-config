@@ -83,6 +83,13 @@ export default munieru()
 
 For CommonJS, use `eslint.config.cts` and load the preset with `createRequire(__filename)` from `node:module`.
 
+```javascript
+const { createRequire } = require('node:module')
+const { munieru } = createRequire(__filename)('@munierujp/eslint-config')
+
+module.exports = munieru()
+```
+
 You can also use [ESLint’s experimental native loading](https://eslint.org/docs/latest/use/configure/configuration-files#native-typescript-support) without `jiti`. For the ESM example above, set `"type": "module"` in `package.json` or name the file `eslint.config.mts`. The supported Node.js versions enable type stripping by default. [Node.js type stripping](https://nodejs.org/api/typescript.html#type-stripping)
 
 ```sh
