@@ -95,6 +95,8 @@ const exampleConfigs = {
   ts: 'ts',
   tsx: 'ts',
   html: 'js',
+  'markdown/js': 'js',
+  'markdown/ts': 'js',
   'vue/js': 'js',
   'vue/ts': 'js'
 }
@@ -111,6 +113,34 @@ for (const [name, extension] of Object.entries(exampleConfigs)) {
       assert.equal(await eslint.findConfigFile(result.filePath), configPath)
       assert.deepEqual(result.messages, [])
     }
+  })
+}
+
+const markdownScripts = {
+  js: "console.log(parseFloat('1'))",
+  ts: "const value: number = parseFloat('1')\nconsole.log(value)"
+}
+
+for (const [language, script] of Object.entries(markdownScripts)) {
+  test(`reports ${language} code block violations on Markdown lines`, async () => {
+    const eslint = new ESLint()
+    const source = [
+      '# Code blocks',
+      '',
+      '```' + language,
+      script,
+      '```',
+      '',
+      '```text',
+      script,
+      '```',
+      ''
+    ].join('\n')
+    const result = await lint(eslint, source, `example/markdown/${language}/example.md`)
+    const lines = result.messages
+      .filter(message => message.ruleId === 'unicorn/prefer-number-properties')
+      .map(message => message.line)
+    assert.deepEqual(lines, [4])
   })
 }
 
