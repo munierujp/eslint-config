@@ -112,6 +112,22 @@ npx eslint .
 
 `@munierujp/eslint-config`の標準の検査対象は`.js`・`.mjs`・`.cjs`です。
 
+npmスクリプトとして実行するには、`package.json`の`scripts`に`lint`を追加します。
+
+```json
+{
+  "scripts": {
+    "lint": "eslint ."
+  }
+}
+```
+
+プロジェクトのルートで次のコマンドを実行します。
+
+```sh
+npm run lint
+```
+
 ## ⚙️ オプションとカスタマイズ
 
 | オプション | 型 | デフォルト | 説明 |

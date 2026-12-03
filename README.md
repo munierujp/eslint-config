@@ -112,6 +112,22 @@ npx eslint .
 
 By default, `@munierujp/eslint-config` lints `.js`, `.mjs`, and `.cjs`.
 
+To run ESLint as an npm script, add a `lint` entry to `scripts` in `package.json`.
+
+```json
+{
+  "scripts": {
+    "lint": "eslint ."
+  }
+}
+```
+
+Run the script from your project root.
+
+```sh
+npm run lint
+```
+
 ## ⚙️ Options and customization
 
 | Option | Type | Default | Description |
