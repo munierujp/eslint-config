@@ -1,26 +1,47 @@
 {
   "name": "@munierujp/eslint-config",
   "version": "32.0.0",
-  "description": "ESLint Shareable Config for JavaScript",
+  "description": "ESLint flat config by Munieru",
+  "author": "Munieru",
   "scripts": {
-    "lint": "eslint '**/*.{js,mjs,cjs}'",
-    "prepublishOnly": "npm run lint"
+    "lint": "npm run lint:eslint && npm run lint:secrets && npm run lint:lockfile",
+    "lint:eslint": "eslint --config eslint.config.ts .",
+    "lint:lockfile": "lockfile-lint",
+    "lint:secrets": "secretlint --no-gitignore \"**/*\"",
+    "release": "npm run lint && npm test && npm run typecheck && npm publish --access public",
+    "test": "node --test",
+    "typecheck": "tsc"
   },
   "files": [
-    "index.js"
+    "index.js",
+    "index.d.ts"
   ],
   "engines": {
-    "node": ">=20"
+    "node": "^22.22.2 || >=24.15.0"
+  },
+  "packageManager": "npm@11.21.3",
+  "devEngines": {
+    "packageManager": {
+      "name": "npm",
+      "version": "11.21.3",
+      "onFail": "error"
+    }
   },
   "peerDependencies": {
-    "@eslint-recommended/eslint-config": "^28.0.0",
-    "eslint": "^8.23.1",
-    "eslint-plugin-import-newlines": "^1.2.0"
+    "eslint": "^10.4.0",
+    "typescript": ">=4.8.4 <6.1.0"
   },
   "devDependencies": {
-    "@eslint-recommended/eslint-config": "28.0.0",
-    "eslint": "8.57.1",
-    "eslint-plugin-import-newlines": "1.4.0"
+    "@tsconfig/node22": "22.0.7",
+    "@types/node": "22.20.7",
+    "eslint": "10.15.0",
+    "eslint-plugin-jsonc": "3.4.2",
+    "eslint-plugin-package-json": "1.14.0",
+    "eslint-plugin-yml": "3.10.0",
+    "jiti": "2.7.0",
+    "lockfile-lint": "5.1.1",
+    "secretlint": "14.1.0",
+    "typescript": "6.0.3"
   },
   "repository": {
     "type": "git",
@@ -35,6 +56,24 @@
     "config",
     "eslint-config",
     "eslint",
-    "eslintconfig"
-  ]
+    "eslintconfig",
+    "typescript"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    }
+  },
+  "dependencies": {
+    "@eslint-community/eslint-plugin-eslint-comments": "^4.8.1",
+    "eslint-plugin-jsdoc": "^65.0.0",
+    "eslint-plugin-sonarjs": "^4.2.3",
+    "eslint-plugin-tsdoc": "^0.5.4",
+    "eslint-plugin-unicorn": "^80.0.0",
+    "neostandard": "~0.14.1"
+  },
+  "types": "./index.d.ts"
 }

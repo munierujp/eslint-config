@@ -1,17 +1,23 @@
-[![npm version](https://badge.fury.io/js/%40munierujp%2Feslint-config.svg)](https://badge.fury.io/js/%40munierujp%2Feslint-config)
-[![lint](https://github.com/munierujp/eslint-config/actions/workflows/lint.yml/badge.svg)](https://github.com/munierujp/eslint-config/actions/workflows/lint.yml)
-[![ESLint Recommended](https://img.shields.io/badge/eslint-recommended-%234B32C3)](https://github.com/eslint-recommended)
+**English** | [日本語](README.ja.md)
+
+[![npm version](https://img.shields.io/npm/v/@munierujp/eslint-config)](https://www.npmjs.com/package/@munierujp/eslint-config)
+[![typecheck](https://github.com/munierujp/eslint-config/actions/workflows/typecheck.yml/badge.svg)](https://github.com/munierujp/eslint-config/actions/workflows/typecheck.yml)
+[![eslint](https://github.com/munierujp/eslint-config/actions/workflows/eslint.yml/badge.svg)](https://github.com/munierujp/eslint-config/actions/workflows/eslint.yml)
+[![secretlint](https://github.com/munierujp/eslint-config/actions/workflows/secretlint.yml/badge.svg)](https://github.com/munierujp/eslint-config/actions/workflows/secretlint.yml)
+[![lockfile-lint](https://github.com/munierujp/eslint-config/actions/workflows/lockfile-lint.yml/badge.svg)](https://github.com/munierujp/eslint-config/actions/workflows/lockfile-lint.yml)
+[![actionlint](https://github.com/munierujp/eslint-config/actions/workflows/actionlint.yml/badge.svg)](https://github.com/munierujp/eslint-config/actions/workflows/actionlint.yml)
 
 # @munierujp/eslint-config
 
-ESLint Shareable Config for JavaScript
+ESLint flat config by Munieru
 
-## Requirements
+## ✅ Requirements
 
-- Node.js v20 or later
-- ESLint v8
+- Node.js `^22.22.2 || >=24.15.0`
+- ESLint `^10.4.0`
+- TypeScript `>=4.8.4 <6.1.0` ([supported range](https://typescript-eslint.io/users/dependency-versions/#typescript))
 
-## Installation
+## ⬇️ Installation
 
 npm:
 
@@ -31,41 +37,161 @@ pnpm:
 pnpm add -D @munierujp/eslint-config
 ```
 
-## Usage
+## ⚙️ Configuration files
 
-Add `@munierujp` to the `extends` section of your [ESLint configuration file](https://eslint.org/docs/latest/use/configure/configuration-files-deprecated).
+Choose the format of your ESLint configuration file. See the [ESLint configuration file guide](https://eslint.org/docs/latest/use/configure/configuration-files) for the available formats.
 
-JavaScript:
+### JavaScript configuration
+
+#### ES modules
+
+Use `eslint.config.js` (if `type` in `package.json` is `"module"`) or `eslint.config.mjs`.
 
 ```javascript
-module.exports = {
-  extends: [
-    '@munierujp'
-    // add other rulesets here if needed
-  ]
-}
+import { munieru } from '@munierujp/eslint-config'
+
+const config = munieru()
+
+export default config
 ```
 
-YAML:
+#### CommonJS
 
-```yaml
-extends:
-  - @munierujp
-  # add other rulesets here if needed
+Use `eslint.config.js` (if `type` in `package.json` is `"commonjs"` or is omitted) or `eslint.config.cjs`.
+
+```javascript
+const { munieru } = require('@munierujp/eslint-config')
+
+module.exports = munieru()
 ```
 
-JSON:
+### TypeScript configuration
 
-```jsonc
+On Node.js, the default TypeScript config loader uses [`jiti`](https://github.com/unjs/jiti) 2.2.0 or later. See the ESLint guide to [TypeScript configuration files](https://eslint.org/docs/latest/use/configure/configuration-files#typescript-configuration-files) for setup details.
+
+```sh
+npm install -D jiti
+```
+
+#### Native loading on Node.js
+
+You can also use [ESLint’s experimental native loading](https://eslint.org/docs/latest/use/configure/configuration-files#native-typescript-support) without `jiti`. The supported Node.js versions enable type stripping by default. See the [Node.js type stripping](https://nodejs.org/api/typescript.html#type-stripping) documentation for details.
+
+```sh
+npx eslint --flag unstable_native_nodejs_ts_config .
+```
+
+#### ES modules
+
+Use `eslint.config.ts` (if `type` in `package.json` is `"module"`) or `eslint.config.mts`.
+
+```javascript
+import { munieru } from '@munierujp/eslint-config'
+
+export default munieru()
+```
+
+#### CommonJS
+
+Use `eslint.config.ts` (if `type` in `package.json` is `"commonjs"` or is omitted) or `eslint.config.cts`. Load the config with [`createRequire(__filename)`](https://nodejs.org/api/module.html#modulecreaterequirefilename) from `node:module`.
+
+```javascript
+const { createRequire } = require('node:module')
+const { munieru } = createRequire(__filename)('@munierujp/eslint-config')
+
+module.exports = munieru()
+```
+
+## 📖 Usage
+
+Run ESLint from your project root.
+
+```sh
+npx eslint .
+```
+
+By default, `@munierujp/eslint-config` lints `.js`, `.mjs`, and `.cjs`.
+
+To run ESLint as an npm script, add a `lint` entry to `scripts` in `package.json`.
+
+```json
 {
-  "extends": [
-    "@munierujp"
-    // add other rulesets here if needed
-  ]
+  "scripts": {
+    "lint": "eslint ."
+  }
 }
 ```
 
-## Related Packages
+Run the script from your project root.
 
-- [@munierujp/eslint-config-typescript](https://www.npmjs.com/package/@munierujp/eslint-config-typescript)
+```sh
+npm run lint
+```
 
+## ⚙️ Options and customization
+
+- `ts` (`boolean`, default `false`). Enable TypeScript syntax and rules.
+- `jsx` (`boolean`, default `false`). Enable `.jsx` and, when `ts` is enabled, `.tsx`.
+- `filesJs` (`string[]`, default `[]`). Additional files to which JavaScript and JSDoc rules apply.
+- `filesTs` (`string[]`, default `[]`). Additional files for TypeScript and TSDoc rules when `ts` is enabled.
+
+Append your own flat configs after `...munieru()` to override rules or add ignore patterns.
+
+```javascript
+import { munieru } from '@munierujp/eslint-config'
+
+const config = [
+  { ignores: ['dist/**'] },
+  ...munieru({ ts: true }),
+  { files: ['**/*.ts'], rules: { 'no-console': 'warn' } }
+]
+
+export default config
+```
+
+### Apply the config to specific files
+
+Use `files` to choose which paths receive the config. This example uses `defineConfig()` and `extends` in `eslint.config.mjs` to apply it to JavaScript files under `src/`. See the [ESLint guide to combining config arrays](https://eslint.org/docs/latest/use/configure/combine-configs#apply-a-config-array) for more details.
+
+```javascript
+import { defineConfig } from 'eslint/config'
+import { munieru } from '@munierujp/eslint-config'
+
+export default defineConfig([
+  {
+    files: ['src/**/*.{js,mjs,cjs}'],
+    extends: munieru()
+  }
+])
+```
+
+## 📂 Examples
+
+- [JavaScript](example/js/)
+- [TypeScript](example/ts/)
+- [JSX](example/jsx/)
+- [TSX](example/tsx/)
+- [Custom file extensions](example/custom/)
+
+To run the examples, follow the [development setup](CONTRIBUTING.md#-development-environment) and run these commands from the repository root.
+
+```sh
+npx eslint example/js
+npx eslint example/ts
+npx eslint example/jsx
+npx eslint example/tsx
+npx eslint example/custom
+```
+
+## 🧩 Included configs and plugins
+
+- [neostandard](https://github.com/neostandard/neostandard) — Base JavaScript / TypeScript rules and code style.
+- [@eslint-community/eslint-plugin-eslint-comments](https://github.com/eslint-community/eslint-plugin-eslint-comments) — Checks for ESLint directive comments.
+- [eslint-plugin-jsdoc](https://github.com/gajus/eslint-plugin-jsdoc) — JSDoc checks for JavaScript and TSDoc-compatible checks for TypeScript.
+- [eslint-plugin-tsdoc](https://tsdoc.org/pages/packages/eslint-plugin-tsdoc/) — TSDoc syntax checks for TypeScript.
+- [eslint-plugin-sonarjs](https://github.com/SonarSource/SonarJS) — Checks for potential bugs and code complexity.
+- [eslint-plugin-unicorn](https://github.com/sindresorhus/eslint-plugin-unicorn) — Additional best-practice checks.
+
+## 🧑‍💻 Development
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for environment setup, checks, and release steps.

@@ -1,79 +1,84 @@
 // @ts-check
 
-/** @typedef {import('eslint').ESLint.ConfigData} ConfigData */
+import comments from '@eslint-community/eslint-plugin-eslint-comments/configs'
+import { defineConfig } from 'eslint/config'
+import jsdoc from 'eslint-plugin-jsdoc'
+import sonarjs from 'eslint-plugin-sonarjs'
+import tsdoc from 'eslint-plugin-tsdoc'
+import unicorn from 'eslint-plugin-unicorn'
+import { neostandard } from 'neostandard'
 
 /**
- * Rules of {@link https://www.npmjs.com/package/eslint-plugin-unicorn|eslint-plugin-unicorn}
- * @type {ConfigData['rules']}
- * @see https://www.npmjs.com/package/eslint-plugin-unicorn
+ * @param {import('./index.d.ts').Options} [options] - Options for file matching, TypeScript, and JSX support.
+ * @returns {import('eslint').Linter.Config[]} A flat config array to combine with the project's ESLint configuration.
  */
-const unicornRules = {
-  // ファイル名のケースはものによって異なる（関数はローワーキャメルケース、クラスはアッパーキャメルケースなど）ので無効化
-  'unicorn/filename-case': 'off',
-  // Array.prototype.forEach() を使うのは理にかなっているので無効化
-  'unicorn/no-array-for-each': 'off',
-  // undefinedを明示的に書くのは理にかなっているので無効化
-  'unicorn/no-useless-undefined': 'off',
-  // 数値を 1_000 のように書くと読みやすいケースもあるもののそうではないケースもあるので無効化
-  'unicorn/numeric-separators-style': 'off',
-  // セレクタによって要素の取得メソッドを使いわけるのは理にかなっているので無効化
-  'unicorn/prefer-query-selector': 'off',
-  // Array.from() を使うのは理にかなっているので無効化
-  'unicorn/prefer-spread': 'off',
-  // 一般的に定着しているような略語を省略せずに書くのは冗長なので無効化
-  'unicorn/prevent-abbreviations': 'off',
-  // switch文のcase節を常にブロックにするのは冗長なので必要なときのみブロックにする
-  'unicorn/switch-case-braces': ['error', 'avoid']
-}
+export function munieru ({ filesJs = [], filesTs = [], ts = false, jsx = false } = {}) {
+  const jsFiles = ['**/*.{js,mjs,cjs}', ...(jsx ? ['**/*.jsx'] : []), ...filesJs]
+  const tsFiles = ts
+    ? ['**/*.{ts,mts,cts}', ...(jsx ? ['**/*.tsx'] : []), ...filesTs]
+    : []
 
-/**
- * Rules of {@link https://www.npmjs.com/package/eslint-plugin-sonarjs|eslint-plugin-sonarjs}
- * @type {ConfigData['rules']}
- * @see https://www.npmjs.com/package/eslint-plugin-sonarjs
- */
-const sonarjsRules = {
-  // 同じ文字列だからといって必ずしも共通化すべきとは限らないので無効化
-  'sonarjs/no-duplicate-string': 'off'
-}
-
-/**
- * Rules for import styles
- * @type {ConfigData['rules']}
- */
-const importRules = {
-  // 標準のソートを無効化
-  'sort-imports': 'off',
-  // アルファベット順にソート
-  'import/order': ['error', {
-    alphabetize: {
-      order: 'asc',
-      caseInsensitive: true
+  return defineConfig([
+    {
+      name: '@munierujp/eslint-config/base',
+      files: [...jsFiles, ...tsFiles],
+      extends: [
+        ...neostandard({ ts, files: filesJs, filesTs: tsFiles, noJsx: !jsx }),
+        comments.recommended,
+        sonarjs.configs.recommended,
+        unicorn.configs.recommended
+      ],
+      // Override neostandard's ES2022 setting to allow the latest syntax ESLint supports.
+      languageOptions: { ecmaVersion: 'latest' },
+      rules: {
+        // Reviewed the Unicorn rule overrides through v80.
+        // Filename casing depends on the contents, such as lower camel case for functions and upper camel case for classes.
+        'unicorn/filename-case': 'off',
+        // Allow Array.prototype.forEach() when it suits the iteration.
+        'unicorn/no-for-each': 'off',
+        // Allow explicit undefined values.
+        'unicorn/no-useless-undefined': 'off',
+        // Allow numeric separators such as 1_000 where they improve readability.
+        'unicorn/numeric-separators-style': 'off',
+        // Allow different DOM lookup methods depending on the selector.
+        'unicorn/prefer-query-selector': 'off',
+        // Allow Array.from() where it makes sense.
+        'unicorn/prefer-spread': 'off',
+        // Allow common abbreviations to keep names concise.
+        'unicorn/name-replacements': 'off',
+        // Allow short block comments and JSDoc on a single line.
+        'unicorn/single-line-block-comment-style': 'off',
+        // Allow the leading asterisks commonly used in JSDoc and TSDoc.
+        'unicorn/no-asterisk-prefix-in-documentation-comments': 'off',
+        // Use braces around switch cases only when needed.
+        'unicorn/switch-case-braces': ['error', 'avoid'],
+        // Allow repeated string literals when a shared constant would add little value.
+        'sonarjs/no-duplicate-string': 'off'
+      }
+    },
+    {
+      name: '@munierujp/eslint-config/jsdoc',
+      files: jsFiles,
+      extends: [jsdoc.configs['flat/recommended']]
+    },
+    ...(ts
+      ? [{
+          name: '@munierujp/eslint-config/tsdoc',
+          files: tsFiles,
+          extends: [jsdoc.configs['flat/recommended-tsdoc']],
+          plugins: { tsdoc },
+          rules: { 'tsdoc/syntax': /** @type {const} */ ('warn') }
+        }]
+      : []),
+    {
+      name: '@munierujp/eslint-config/commonjs',
+      files: [ts ? '**/*.{cjs,cts}' : '**/*.cjs'],
+      // Override neostandard's module setting to parse these files as CommonJS.
+      languageOptions: { sourceType: 'commonjs' },
+      rules: {
+        // Allow CommonJS files to keep using CommonJS syntax.
+        'unicorn/prefer-module': 'off'
+      }
     }
-  }],
-  // 項目ごとに改行を強制
-  'import-newlines/enforce': ['error', {
-    items: 1,
-    semi: false
-  }]
+  ])
 }
-
-/**
- * @type {ConfigData}
- * @see https://eslint.org/docs/latest/use/configure/configuration-files-deprecated
- */
-const config = {
-  extends: [
-    '@eslint-recommended'
-  ],
-  plugins: [
-    'import-newlines'
-  ],
-  rules: {
-    ...unicornRules,
-    ...sonarjsRules,
-    ...importRules
-  }
-}
-
-// eslint-disable-next-line unicorn/prefer-module
-module.exports = config
