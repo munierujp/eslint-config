@@ -41,13 +41,13 @@ Use your existing ESLint installation if it meets the requirements above. The pr
 
 ## 📖 Usage
 
-Choose the format of your ESLint configuration file. In the examples below, `type` refers to the field in your project’s `package.json`. [ESLint configuration file guide](https://eslint.org/docs/latest/use/configure/configuration-files)
+Choose the format of your ESLint configuration file. [ESLint configuration file guide](https://eslint.org/docs/latest/use/configure/configuration-files)
 
 ### JavaScript configuration
 
 #### ES modules
 
-Use `eslint.config.js` (with `"type": "module"`) or `eslint.config.mjs`.
+Use `eslint.config.js` (if `type` in `package.json` is `"module"`) or `eslint.config.mjs`.
 
 ```javascript
 import { munieru } from '@munierujp/eslint-config'
@@ -59,7 +59,7 @@ export default config
 
 #### CommonJS
 
-Use `eslint.config.js` (with `"type": "commonjs"` or no `type`) or `eslint.config.cjs`.
+Use `eslint.config.js` (if `type` in `package.json` is `"commonjs"` or is omitted) or `eslint.config.cjs`.
 
 ```javascript
 const { munieru } = require('@munierujp/eslint-config')
@@ -77,7 +77,7 @@ npm install -D jiti
 
 #### ES modules
 
-Use `eslint.config.ts` (with `"type": "module"`) or `eslint.config.mts`.
+Use `eslint.config.ts` (if `type` in `package.json` is `"module"`) or `eslint.config.mts`.
 
 ```javascript
 import { munieru } from '@munierujp/eslint-config'
@@ -87,7 +87,7 @@ export default munieru()
 
 #### CommonJS
 
-Use `eslint.config.ts` (with `"type": "commonjs"` or no `type`) or `eslint.config.cts`. Load the preset with `createRequire(__filename)` from `node:module`.
+Use `eslint.config.ts` (if `type` in `package.json` is `"commonjs"` or is omitted) or `eslint.config.cts`. Load the preset with `createRequire(__filename)` from `node:module`.
 
 ```javascript
 const { createRequire } = require('node:module')

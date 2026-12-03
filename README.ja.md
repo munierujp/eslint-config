@@ -41,13 +41,13 @@ pnpm add -D @munierujp/eslint-config
 
 ## 📖 使い方
 
-利用先に合う ESLint 設定ファイルの形式を選びます。以下の `type` は、利用先の `package.json` のフィールドを指します。 [ESLint の設定ファイルガイド](https://eslint.org/docs/latest/use/configure/configuration-files)
+利用先に合う ESLint 設定ファイルの形式を選びます。 [ESLint の設定ファイルガイド](https://eslint.org/docs/latest/use/configure/configuration-files)
 
 ### JavaScript 形式の設定ファイル
 
 #### ES Modules
 
-`eslint.config.js`（`"type": "module"`の場合）または`eslint.config.mjs`に記述します。
+`eslint.config.js`（`package.json` の `type` が `"module"` の場合）または`eslint.config.mjs`に記述します。
 
 ```javascript
 import { munieru } from '@munierujp/eslint-config'
@@ -59,7 +59,7 @@ export default config
 
 #### CommonJS
 
-`eslint.config.js`（`"type": "commonjs"`または`type`未指定の場合）または`eslint.config.cjs`に記述します。
+`eslint.config.js`（`package.json` の `type` が `"commonjs"` または未指定の場合）または`eslint.config.cjs`に記述します。
 
 ```javascript
 const { munieru } = require('@munierujp/eslint-config')
@@ -77,7 +77,7 @@ npm install -D jiti
 
 #### ES Modules
 
-`eslint.config.ts`（`"type": "module"`の場合）または`eslint.config.mts`に記述します。
+`eslint.config.ts`（`package.json` の `type` が `"module"` の場合）または`eslint.config.mts`に記述します。
 
 ```javascript
 import { munieru } from '@munierujp/eslint-config'
@@ -87,7 +87,7 @@ export default munieru()
 
 #### CommonJS
 
-`eslint.config.ts`（`"type": "commonjs"`または`type`未指定の場合）または`eslint.config.cts`に記述します。`node:module` の `createRequire(__filename)` でプリセットを読み込みます。
+`eslint.config.ts`（`package.json` の `type` が `"commonjs"` または未指定の場合）または`eslint.config.cts`に記述します。`node:module` の `createRequire(__filename)` でプリセットを読み込みます。
 
 ```javascript
 const { createRequire } = require('node:module')
