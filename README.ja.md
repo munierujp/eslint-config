@@ -43,7 +43,9 @@ pnpm add -D @munierujp/eslint-config
 
 利用先に合う ESLint 設定ファイルの形式を選びます。 [ESLint の設定ファイルガイド](https://eslint.org/docs/latest/use/configure/configuration-files)
 
-### ES Modules
+### JavaScript 形式の設定ファイル
+
+#### ES Modules
 
 `eslint.config.js`（`"type": "module"`の場合）または`eslint.config.mjs`に記述します。
 
@@ -55,7 +57,7 @@ const config = munieru()
 export default config
 ```
 
-### CommonJS
+#### CommonJS
 
 `eslint.config.js`（`"type": "commonjs"`または`type`未指定の場合）または`eslint.config.cjs`に記述します。
 
@@ -73,6 +75,8 @@ Node.js で TypeScript 形式の設定ファイルを読み込む標準の手順
 npm install -D jiti
 ```
 
+#### ES Modules
+
 `eslint.config.ts`（`"type": "module"`の場合）または`eslint.config.mts`に記述します。
 
 ```javascript
@@ -81,7 +85,9 @@ import { munieru } from '@munierujp/eslint-config'
 export default munieru()
 ```
 
-CommonJS 形式で書く場合は、`eslint.config.cts` を作成し、`node:module` の `createRequire(__filename)` でプリセットを読み込みます。
+#### CommonJS
+
+`eslint.config.ts`（`"type": "commonjs"`または`type`未指定の場合）または`eslint.config.cts`に記述します。`node:module` の `createRequire(__filename)` でプリセットを読み込みます。
 
 ```javascript
 const { createRequire } = require('node:module')
@@ -89,6 +95,8 @@ const { munieru } = createRequire(__filename)('@munierujp/eslint-config')
 
 module.exports = munieru()
 ```
+
+#### Node.js のネイティブ読み込み
 
 [ESLint の実験的なネイティブ読み込み](https://eslint.org/docs/latest/use/configure/configuration-files#native-typescript-support)を有効にすると、`jiti` なしでも使えます。対応する Node.js では型の除去が既定で有効です。 [Node.js の型の除去](https://nodejs.org/api/typescript.html#type-stripping)
 

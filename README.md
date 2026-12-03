@@ -43,9 +43,11 @@ Use your existing ESLint installation if it meets the requirements above. The pr
 
 Choose the format of your ESLint configuration file. [ESLint configuration file guide](https://eslint.org/docs/latest/use/configure/configuration-files)
 
-### ES modules
+### JavaScript configuration
 
-In `eslint.config.js` (with `"type": "module"`) or `eslint.config.mjs`:
+#### ES modules
+
+Use `eslint.config.js` (with `"type": "module"`) or `eslint.config.mjs`.
 
 ```javascript
 import { munieru } from '@munierujp/eslint-config'
@@ -55,9 +57,9 @@ const config = munieru()
 export default config
 ```
 
-### CommonJS
+#### CommonJS
 
-In `eslint.config.js` (with `"type": "commonjs"` or no `type`) or `eslint.config.cjs`:
+Use `eslint.config.js` (with `"type": "commonjs"` or no `type`) or `eslint.config.cjs`.
 
 ```javascript
 const { munieru } = require('@munierujp/eslint-config')
@@ -73,7 +75,9 @@ On Node.js, the default TypeScript config loader uses `jiti` 2.2.0 or later. [ES
 npm install -D jiti
 ```
 
-For ESM, use `eslint.config.ts` (with `"type": "module"` in `package.json`) or `eslint.config.mts`.
+#### ES modules
+
+Use `eslint.config.ts` (with `"type": "module"`) or `eslint.config.mts`.
 
 ```javascript
 import { munieru } from '@munierujp/eslint-config'
@@ -81,7 +85,9 @@ import { munieru } from '@munierujp/eslint-config'
 export default munieru()
 ```
 
-For CommonJS, use `eslint.config.cts` and load the preset with `createRequire(__filename)` from `node:module`.
+#### CommonJS
+
+Use `eslint.config.ts` (with `"type": "commonjs"` or no `type`) or `eslint.config.cts`. Load the preset with `createRequire(__filename)` from `node:module`.
 
 ```javascript
 const { createRequire } = require('node:module')
@@ -89,6 +95,8 @@ const { munieru } = createRequire(__filename)('@munierujp/eslint-config')
 
 module.exports = munieru()
 ```
+
+#### Native loading on Node.js
 
 You can also use [ESLint’s experimental native loading](https://eslint.org/docs/latest/use/configure/configuration-files#native-typescript-support) without `jiti`. The supported Node.js versions enable type stripping by default. [Node.js type stripping](https://nodejs.org/api/typescript.html#type-stripping)
 
