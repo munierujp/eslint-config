@@ -71,18 +71,20 @@ On Node.js, install `jiti` 2.2.0 or later to load a TypeScript configuration.
 npm install -D jiti
 ```
 
-Create `eslint.config.ts`. In this example, `ts: true` adds TypeScript source files to the lint targets.
+Create `eslint.config.ts`.
 
 ```typescript
 import { munieru } from '@munierujp/eslint-config'
 import type { Options } from '@munierujp/eslint-config'
 
-const options: Options = { ts: true }
+const options: Options = {}
 
 export default munieru(options)
 ```
 
 ## ⚙️ Options and customization
+
+Use `ts: true` to lint TypeScript source files with any supported configuration format, including `eslint.config.mjs`.
 
 Run `npx eslint .`. The preset applies JSDoc checks to JavaScript and TSDoc checks to TypeScript. Documentation issues are warnings. TypeScript linting works without type information or a `tsconfig.json`.
 

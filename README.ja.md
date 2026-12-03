@@ -71,18 +71,20 @@ Node.js で TypeScript 形式の設定ファイルを読み込むには、`jiti`
 npm install -D jiti
 ```
 
-`eslint.config.ts` を作成します。この例の `ts: true` は、TypeScript のソースファイルを検査対象に追加する指定です。
+`eslint.config.ts` を作成します。
 
 ```typescript
 import { munieru } from '@munierujp/eslint-config'
 import type { Options } from '@munierujp/eslint-config'
 
-const options: Options = { ts: true }
+const options: Options = {}
 
 export default munieru(options)
 ```
 
 ## ⚙️ オプションとカスタマイズ
+
+TypeScript のソースファイルを検査するには `ts: true` を指定します。`eslint.config.mjs` など、対応するどの形式の設定ファイルでも使えます。
 
 `npx eslint .` で実行します。JavaScriptにはJSDoc、TypeScriptにはTSDocに対応した検査を適用します。ドキュメントの問題は警告として報告します。TypeScriptの検査に型情報や `tsconfig.json` は不要です。
 
