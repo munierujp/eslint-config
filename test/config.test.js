@@ -89,7 +89,15 @@ for (const ts of [false, true]) {
   }
 }
 
-const exampleConfigs = { js: 'js', jsx: 'js', ts: 'ts', tsx: 'ts', html: 'js' }
+const exampleConfigs = {
+  js: 'js',
+  jsx: 'js',
+  ts: 'ts',
+  tsx: 'ts',
+  html: 'js',
+  'vue/js': 'js',
+  'vue/ts': 'js'
+}
 
 for (const [name, extension] of Object.entries(exampleConfigs)) {
   test(`loads and lints the ${name} example with its own config`, async () => {
@@ -103,6 +111,28 @@ for (const [name, extension] of Object.entries(exampleConfigs)) {
       assert.equal(await eslint.findConfigFile(result.filePath), configPath)
       assert.deepEqual(result.messages, [])
     }
+  })
+}
+
+const vueScripts = {
+  js: ['<script setup>\nconst unused = 1', 'no-unused-vars'],
+  ts: ['<script setup lang="ts">\nconst unused: number = 1', '@typescript-eslint/no-unused-vars']
+}
+
+for (const [language, [script, unusedVarsRule]] of Object.entries(vueScripts)) {
+  test(`applies script and template rules to the vue/${language} example`, async () => {
+    const eslint = new ESLint()
+    const source = `<template>
+  <div v-for="item in [1, 2]">{{ item }}</div>
+</template>
+
+${script}
+</script>
+`
+    const result = await lint(eslint, source, `example/vue/${language}/HelloMessage.vue`)
+    const ids = ruleIds(result)
+    assert.ok(ids.includes(unusedVarsRule))
+    assert.ok(ids.includes('vue/require-v-for-key'))
   })
 }
 
