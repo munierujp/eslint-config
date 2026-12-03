@@ -65,7 +65,7 @@ module.exports = munieru()
 
 ### TypeScript 形式の設定ファイル
 
-Node.js で TypeScript 形式の設定ファイルを読み込むには、`jiti` 2.2.0 以降をインストールします。
+Node.js で TypeScript 形式の設定ファイルを読み込む標準の手順では、`jiti` 2.2.0 以降を使います。
 
 ```sh
 npm install -D jiti
@@ -77,6 +77,12 @@ npm install -D jiti
 import { munieru } from '@munierujp/eslint-config'
 
 export default munieru()
+```
+
+[ESLint の実験的なネイティブ読み込み](https://eslint.org/docs/latest/use/configure/configuration-files#native-typescript-support)を有効にすると、`jiti` なしでも使えます。上の ESM の例では、`package.json` に `"type": "module"` を指定するか、ファイル名を `eslint.config.mts` にします。対応する Node.js では型の除去が既定で有効です。
+
+```sh
+npx eslint --flag unstable_native_nodejs_ts_config .
 ```
 
 ## ⚙️ オプションとカスタマイズ

@@ -65,7 +65,7 @@ module.exports = munieru()
 
 ### TypeScript configuration
 
-On Node.js, install `jiti` 2.2.0 or later to load a TypeScript configuration.
+On Node.js, the default TypeScript config loader uses `jiti` 2.2.0 or later.
 
 ```sh
 npm install -D jiti
@@ -77,6 +77,12 @@ Create `eslint.config.ts`.
 import { munieru } from '@munierujp/eslint-config'
 
 export default munieru()
+```
+
+You can also use [ESLint’s experimental native loading](https://eslint.org/docs/latest/use/configure/configuration-files#native-typescript-support) without `jiti`. For the ESM example above, set `"type": "module"` in `package.json` or name the file `eslint.config.mts`. The supported Node.js versions enable type stripping by default.
+
+```sh
+npx eslint --flag unstable_native_nodejs_ts_config .
 ```
 
 ## ⚙️ Options and customization
