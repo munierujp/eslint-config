@@ -133,7 +133,7 @@ npm run lint
 - `ts`（`boolean`、デフォルトは`false`）。TypeScriptの構文とルールを有効にします。
 - `jsx`（`boolean`、デフォルトは`false`）。`.jsx`を有効にします。`ts`が有効な場合は`.tsx`も有効にします。
 - `filesJs`（`string[]`、デフォルトは`[]`）。JavaScriptとJSDocのルールを適用する追加ファイル。
-  [ブログの`eslint.config.js`](https://github.com/munierujp/blog.munieru.jp/blob/e3b6d28ab2a8b301ed6d16e6aff807fc894fd2c4/eslint.config.js)では、`filesJs: ['**/*.html']`でHTMLファイルをこれらのルールの適用対象に加え、`eslint-plugin-html`で`<script>`タグ内のJavaScriptを抽出してESLintで検査します。
+  [HTMLのサンプル](example/html/)では、`filesJs: ['**/*.html']`でHTMLファイルをこれらのルールの適用対象に加え、`eslint-plugin-html`で`<script>`タグ内のJavaScriptを抽出してESLintで検査します。
 - `filesTs`（`string[]`、デフォルトは`[]`）。`ts`が有効な場合に、TypeScriptとTSDocのルールを適用する追加ファイル。
 
 ルールの上書きや除外パターンの追加には、独自のFlat Configを組み合わせます。ルールを上書きする設定は`...munieru()`の後に配置してください。
@@ -172,6 +172,7 @@ export default defineConfig([
 - [TypeScript](example/ts/)
 - [JSX](example/jsx/)
 - [TSX](example/tsx/)
+- [HTML内のJavaScript](example/html/)
 - [独自拡張子](example/custom/)
 
 サンプルを試すには、[開発環境](CONTRIBUTING.ja.md#-開発環境)を準備してからリポジトリのルートで実行します。
@@ -181,6 +182,7 @@ npx eslint example/js
 npx eslint example/ts
 npx eslint example/jsx
 npx eslint example/tsx
+npx eslint example/html
 npx eslint example/custom
 ```
 

@@ -133,7 +133,7 @@ npm run lint
 - `ts` (`boolean`, default `false`). Enable TypeScript syntax and rules.
 - `jsx` (`boolean`, default `false`). Enable `.jsx` and, when `ts` is enabled, `.tsx`.
 - `filesJs` (`string[]`, default `[]`). Additional files to which JavaScript and JSDoc rules apply.
-  In the [blog's `eslint.config.js`](https://github.com/munierujp/blog.munieru.jp/blob/e3b6d28ab2a8b301ed6d16e6aff807fc894fd2c4/eslint.config.js), `filesJs: ['**/*.html']` adds HTML files to the scope of those rules, and `eslint-plugin-html` extracts the JavaScript from `<script>` tags so ESLint can check it.
+  In the [HTML example](example/html/), `filesJs: ['**/*.html']` adds HTML files to the scope of those rules, and `eslint-plugin-html` extracts the JavaScript from `<script>` tags so ESLint can check it.
 - `filesTs` (`string[]`, default `[]`). Additional files for TypeScript and TSDoc rules when `ts` is enabled.
 
 Append your own flat configs after `...munieru()` to override rules or add ignore patterns.
@@ -172,6 +172,7 @@ export default defineConfig([
 - [TypeScript](example/ts/)
 - [JSX](example/jsx/)
 - [TSX](example/tsx/)
+- [JavaScript in HTML](example/html/)
 - [Custom file extensions](example/custom/)
 
 To run the examples, follow the [development setup](CONTRIBUTING.md#-development-environment) and run these commands from the repository root.
@@ -181,6 +182,7 @@ npx eslint example/js
 npx eslint example/ts
 npx eslint example/jsx
 npx eslint example/tsx
+npx eslint example/html
 npx eslint example/custom
 ```
 
