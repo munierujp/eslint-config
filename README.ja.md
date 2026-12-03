@@ -39,7 +39,7 @@ pnpm add -D @munierujp/eslint-config
 
 ## ⚙️ 設定ファイル
 
-利用先に合うESLint設定ファイルの形式を選びます。[ESLintの設定ファイルガイド](https://eslint.org/docs/latest/use/configure/configuration-files)
+利用先に合うESLint設定ファイルの形式を選びます。対応する形式は[ESLintの設定ファイルガイド](https://eslint.org/docs/latest/use/configure/configuration-files)を参照してください。
 
 ### JavaScript形式の設定ファイル
 
@@ -67,7 +67,7 @@ module.exports = munieru()
 
 ### TypeScript形式の設定ファイル
 
-Node.jsでTypeScript形式の設定ファイルを読み込む標準の手順では、[`jiti`](https://github.com/unjs/jiti) 2.2.0以降を使います。[ESLintのTypeScript設定ファイル](https://eslint.org/docs/latest/use/configure/configuration-files#typescript-configuration-files)
+Node.jsでTypeScript形式の設定ファイルを読み込む標準の手順では、[`jiti`](https://github.com/unjs/jiti) 2.2.0以降を使います。詳しい手順は[ESLintのTypeScript設定ファイル](https://eslint.org/docs/latest/use/configure/configuration-files#typescript-configuration-files)のガイドを参照してください。
 
 ```sh
 npm install -D jiti
@@ -75,7 +75,7 @@ npm install -D jiti
 
 #### Node.jsのネイティブ読み込み
 
-[ESLintの実験的なネイティブ読み込み](https://eslint.org/docs/latest/use/configure/configuration-files#native-typescript-support)を有効にすると、`jiti`なしでも使えます。対応するNode.jsでは型の除去が既定で有効です。[Node.jsの型の除去](https://nodejs.org/api/typescript.html#type-stripping)
+[ESLintの実験的なネイティブ読み込み](https://eslint.org/docs/latest/use/configure/configuration-files#native-typescript-support)を有効にすると、`jiti`なしでも使えます。対応するNode.jsでは型の除去が既定で有効です。詳しくは[Node.jsの型の除去](https://nodejs.org/api/typescript.html#type-stripping)のドキュメントを参照してください。
 
 ```sh
 npx eslint --flag unstable_native_nodejs_ts_config .
@@ -137,7 +137,7 @@ export default config
 
 ### プリセットを特定のファイルに適用する
 
-`eslint.config.mjs`で`defineConfig()`と`files`・`extends`を使うと、プリセットを`src/`配下のJavaScriptファイルに絞って適用できます。[ESLintの設定配列の組み合わせ方](https://eslint.org/docs/latest/use/configure/combine-configs#apply-a-config-array)
+`eslint.config.mjs`で`defineConfig()`と`files`・`extends`を使うと、プリセットを`src/`配下のJavaScriptファイルに絞って適用できます。詳しくは[ESLintの設定配列の組み合わせ方](https://eslint.org/docs/latest/use/configure/combine-configs#apply-a-config-array)を参照してください。
 
 ```javascript
 import { defineConfig } from 'eslint/config'

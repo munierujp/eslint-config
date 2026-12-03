@@ -39,7 +39,7 @@ pnpm add -D @munierujp/eslint-config
 
 ## ⚙️ Configuration files
 
-Choose the format of your ESLint configuration file. [ESLint configuration file guide](https://eslint.org/docs/latest/use/configure/configuration-files)
+Choose the format of your ESLint configuration file. See the [ESLint configuration file guide](https://eslint.org/docs/latest/use/configure/configuration-files) for the available formats.
 
 ### JavaScript configuration
 
@@ -67,7 +67,7 @@ module.exports = munieru()
 
 ### TypeScript configuration
 
-On Node.js, the default TypeScript config loader uses [`jiti`](https://github.com/unjs/jiti) 2.2.0 or later. [ESLint TypeScript configuration files](https://eslint.org/docs/latest/use/configure/configuration-files#typescript-configuration-files)
+On Node.js, the default TypeScript config loader uses [`jiti`](https://github.com/unjs/jiti) 2.2.0 or later. See the ESLint guide to [TypeScript configuration files](https://eslint.org/docs/latest/use/configure/configuration-files#typescript-configuration-files) for setup details.
 
 ```sh
 npm install -D jiti
@@ -75,7 +75,7 @@ npm install -D jiti
 
 #### Native loading on Node.js
 
-You can also use [ESLint’s experimental native loading](https://eslint.org/docs/latest/use/configure/configuration-files#native-typescript-support) without `jiti`. The supported Node.js versions enable type stripping by default. [Node.js type stripping](https://nodejs.org/api/typescript.html#type-stripping)
+You can also use [ESLint’s experimental native loading](https://eslint.org/docs/latest/use/configure/configuration-files#native-typescript-support) without `jiti`. The supported Node.js versions enable type stripping by default. See the [Node.js type stripping](https://nodejs.org/api/typescript.html#type-stripping) documentation for details.
 
 ```sh
 npx eslint --flag unstable_native_nodejs_ts_config .
@@ -137,7 +137,7 @@ export default config
 
 ### Apply the preset to specific files
 
-In `eslint.config.mjs`, use `defineConfig()` with `files` and `extends` to apply the preset only to JavaScript files under `src/`. [ESLint guide to combining config arrays](https://eslint.org/docs/latest/use/configure/combine-configs#apply-a-config-array)
+In `eslint.config.mjs`, use `defineConfig()` with `files` and `extends` to apply the preset only to JavaScript files under `src/`. See the [ESLint guide to combining config arrays](https://eslint.org/docs/latest/use/configure/combine-configs#apply-a-config-array) for more details.
 
 ```javascript
 import { defineConfig } from 'eslint/config'
