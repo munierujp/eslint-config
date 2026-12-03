@@ -75,6 +75,14 @@ On Node.js, the default TypeScript config loader uses `jiti` 2.2.0 or later. [ES
 npm install -D jiti
 ```
 
+#### Native loading on Node.js
+
+You can also use [ESLint’s experimental native loading](https://eslint.org/docs/latest/use/configure/configuration-files#native-typescript-support) without `jiti`. The supported Node.js versions enable type stripping by default. [Node.js type stripping](https://nodejs.org/api/typescript.html#type-stripping)
+
+```sh
+npx eslint --flag unstable_native_nodejs_ts_config .
+```
+
 #### ES modules
 
 Use `eslint.config.ts` (if `type` in `package.json` is `"module"`) or `eslint.config.mts`.
@@ -94,14 +102,6 @@ const { createRequire } = require('node:module')
 const { munieru } = createRequire(__filename)('@munierujp/eslint-config')
 
 module.exports = munieru()
-```
-
-#### Native loading on Node.js
-
-You can also use [ESLint’s experimental native loading](https://eslint.org/docs/latest/use/configure/configuration-files#native-typescript-support) without `jiti`. The supported Node.js versions enable type stripping by default. [Node.js type stripping](https://nodejs.org/api/typescript.html#type-stripping)
-
-```sh
-npx eslint --flag unstable_native_nodejs_ts_config .
 ```
 
 ## ⚙️ Options and customization
