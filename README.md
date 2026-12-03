@@ -41,7 +41,7 @@ Use your existing ESLint installation if it meets the requirements above. The pr
 
 ## 📖 Usage
 
-Choose the format of your ESLint configuration file. [ESLint configuration file guide](https://eslint.org/docs/latest/use/configure/configuration-files)
+Choose the format of your ESLint configuration file. In the examples below, `type` refers to the field in your project’s `package.json`. [ESLint configuration file guide](https://eslint.org/docs/latest/use/configure/configuration-files)
 
 ### JavaScript configuration
 

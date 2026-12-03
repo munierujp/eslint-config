@@ -41,7 +41,7 @@ pnpm add -D @munierujp/eslint-config
 
 ## 📖 使い方
 
-利用先に合う ESLint 設定ファイルの形式を選びます。 [ESLint の設定ファイルガイド](https://eslint.org/docs/latest/use/configure/configuration-files)
+利用先に合う ESLint 設定ファイルの形式を選びます。以下の `type` は、利用先の `package.json` のフィールドを指します。 [ESLint の設定ファイルガイド](https://eslint.org/docs/latest/use/configure/configuration-files)
 
 ### JavaScript 形式の設定ファイル
 
