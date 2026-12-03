@@ -105,11 +105,13 @@ const { munieru } = createRequire(__filename)('@munierujp/eslint-config')
 module.exports = munieru()
 ```
 
-## ⚙️ オプションとカスタマイズ
+### ESLintを実行する
 
 `npx eslint .`で実行します。JavaScriptにはJSDoc、TypeScriptにはTSDocに対応した検査を適用します。ドキュメントの問題は警告として報告します。TypeScriptの検査に型情報や`tsconfig.json`は不要です。
 
 `munieru()`の標準の検査対象は`.js`・`.mjs`・`.cjs`です。
+
+## ⚙️ オプションとカスタマイズ
 
 | オプション | 型 | デフォルト | 説明 |
 | --- | --- | --- | --- |
