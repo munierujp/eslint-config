@@ -153,7 +153,7 @@ export default defineConfig([
 ])
 ```
 
-## 💡 Examples
+## 📂 Examples
 
 Runnable examples are available for [JavaScript](example/js/), [TypeScript](example/ts/), [JSX](example/jsx/), and [TSX](example/tsx/).
 

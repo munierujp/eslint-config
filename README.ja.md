@@ -153,7 +153,7 @@ export default defineConfig([
 ])
 ```
 
-## 💡 サンプル
+## 📂 サンプル
 
 実行できるサンプルは[JavaScript](example/js/)・[TypeScript](example/ts/)・[JSX](example/jsx/)・[TSX](example/tsx/)を参照してください。
 
