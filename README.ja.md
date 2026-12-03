@@ -6,7 +6,6 @@
 [![secretlint](https://github.com/munierujp/eslint-config/actions/workflows/secretlint.yml/badge.svg)](https://github.com/munierujp/eslint-config/actions/workflows/secretlint.yml)
 [![lockfile-lint](https://github.com/munierujp/eslint-config/actions/workflows/lockfile-lint.yml/badge.svg)](https://github.com/munierujp/eslint-config/actions/workflows/lockfile-lint.yml)
 [![actionlint](https://github.com/munierujp/eslint-config/actions/workflows/actionlint.yml/badge.svg)](https://github.com/munierujp/eslint-config/actions/workflows/actionlint.yml)
-[![@munierujp/eslint-config](https://img.shields.io/badge/ESLint-Munieru-4B32C3)](https://github.com/munierujp/eslint-config)
 
 # @munierujp/eslint-config
 
@@ -188,26 +187,6 @@ export default defineConfig([
 現在の依存バージョンの範囲は[`package.json`](package.json)、リポジトリの検証で使用する正確なバージョンは[`package-lock.json`](package-lock.json)を参照してください。
 
 neostandard経由で、[typescript-eslint](https://github.com/typescript-eslint/typescript-eslint)・[@stylistic/eslint-plugin](https://github.com/eslint-stylistic/eslint-stylistic)・[eslint-plugin-n](https://github.com/eslint-community/eslint-plugin-n)・[eslint-plugin-promise](https://github.com/eslint-community/eslint-plugin-promise)も使用しています。
-
-## 🏷️ バッジ
-
-プロジェクトのREADMEにこのバッジを載せると、`@munierujp/eslint-config`を使用していることを示せます。
-
-[![@munierujp/eslint-config](https://img.shields.io/badge/ESLint-Munieru-4B32C3)](https://github.com/munierujp/eslint-config)
-
-### Markdown
-
-```md
-[![@munierujp/eslint-config](https://img.shields.io/badge/ESLint-Munieru-4B32C3)](https://github.com/munierujp/eslint-config)
-```
-
-### HTML
-
-```html
-<a href="https://github.com/munierujp/eslint-config">
-  <img src="https://img.shields.io/badge/ESLint-Munieru-4B32C3" alt="@munierujp/eslint-config">
-</a>
-```
 
 ## 🧑‍💻 開発
 
