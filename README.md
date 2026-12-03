@@ -41,6 +41,8 @@ Use your existing ESLint installation if it meets the requirements above. The pr
 
 ## 📖 Usage
 
+Choose the format of your ESLint configuration file. [ESLint configuration file guide](https://eslint.org/docs/latest/use/configure/configuration-files)
+
 ### ES modules
 
 In `eslint.config.js` (with `"type": "module"`) or `eslint.config.mjs`:
@@ -65,7 +67,7 @@ module.exports = munieru()
 
 ### TypeScript configuration
 
-On Node.js, the default TypeScript config loader uses `jiti` 2.2.0 or later.
+On Node.js, the default TypeScript config loader uses `jiti` 2.2.0 or later. [ESLint TypeScript configuration files](https://eslint.org/docs/latest/use/configure/configuration-files#typescript-configuration-files)
 
 ```sh
 npm install -D jiti
@@ -79,7 +81,7 @@ import { munieru } from '@munierujp/eslint-config'
 export default munieru()
 ```
 
-You can also use [ESLint’s experimental native loading](https://eslint.org/docs/latest/use/configure/configuration-files#native-typescript-support) without `jiti`. For the ESM example above, set `"type": "module"` in `package.json` or name the file `eslint.config.mts`. The supported Node.js versions enable type stripping by default.
+You can also use [ESLint’s experimental native loading](https://eslint.org/docs/latest/use/configure/configuration-files#native-typescript-support) without `jiti`. For the ESM example above, set `"type": "module"` in `package.json` or name the file `eslint.config.mts`. The supported Node.js versions enable type stripping by default. [Node.js type stripping](https://nodejs.org/api/typescript.html#type-stripping)
 
 ```sh
 npx eslint --flag unstable_native_nodejs_ts_config .
@@ -143,7 +145,7 @@ export default config
 
 ### Apply the preset to specific files
 
-In `eslint.config.mjs`, use `defineConfig()` with `files` and `extends` to apply the preset only to JavaScript files under `src/`.
+In `eslint.config.mjs`, use `defineConfig()` with `files` and `extends` to apply the preset only to JavaScript files under `src/`. [ESLint guide to combining config arrays](https://eslint.org/docs/latest/use/configure/combine-configs#apply-a-config-array)
 
 ```javascript
 import { defineConfig } from 'eslint/config'
