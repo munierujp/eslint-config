@@ -120,6 +120,27 @@ test('accepts TSDoc throws descriptions without JSDoc type annotations', async (
   assert.deepEqual(result.messages, [])
 })
 
+test('accepts the TSDoc default value tag in TypeScript files', async () => {
+  const linter = createLinter(munieru({ ts: true }))
+  const source = `export interface Options {
+  /**
+   * Enables the feature.
+   * @defaultValue false
+   */
+  enabled?: boolean
+}
+`
+  const valid = await lint(linter, source, 'sample.ts')
+  assert.deepEqual(valid.messages, [])
+
+  const typo = await lint(linter, source.replace('@defaultValue', '@defaultVaule'), 'sample.ts')
+  assert.ok(typo.messages.some(message => message.ruleId === 'jsdoc/check-tag-names' && message.severity === 1))
+  assert.ok(ruleIds(typo).includes('tsdoc/syntax'))
+
+  const js = await lint(linter, '/** @defaultValue false */\nexport const enabled = false\n', 'sample.js')
+  assert.ok(ruleIds(js).includes('jsdoc/check-tag-names'))
+})
+
 test('validates TypeScript documentation with TSDoc', async () => {
   const result = await lint(createLinter(munieru({ ts: true })), '/** @notATsdocTag */\nexport const message = 1\n', 'sample.ts')
   assert.ok(ruleIds(result).includes('tsdoc/syntax'))
