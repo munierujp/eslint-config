@@ -63,7 +63,24 @@ const { munieru } = require('@munierujp/eslint-config')
 module.exports = munieru()
 ```
 
-ESLintで追加の準備を行った場合のTypeScript形式など、その他の[設定ファイル形式](https://eslint.org/docs/latest/use/configure/configuration-files)も利用できます。
+### TypeScript 形式の設定ファイル
+
+Node.js で TypeScript 形式の設定ファイルを読み込むには、`jiti` 2.2.0 以降をインストールします。
+
+```sh
+npm install -D jiti
+```
+
+`eslint.config.ts` を作成します。この例の `ts: true` は、TypeScript のソースファイルを検査対象に追加する指定です。
+
+```typescript
+import { munieru } from '@munierujp/eslint-config'
+import type { Options } from '@munierujp/eslint-config'
+
+const options: Options = { ts: true }
+
+export default munieru(options)
+```
 
 ## ⚙️ オプションとカスタマイズ
 
@@ -117,6 +134,22 @@ const config = [
 ]
 
 export default config
+```
+
+### プリセットを特定のファイルに適用する
+
+`eslint.config.mjs` で `defineConfig()` と `files`・`extends` を使うと、プリセットを `src/` 配下の JavaScript ファイルに絞って適用できます。
+
+```javascript
+import { defineConfig } from 'eslint/config'
+import { munieru } from '@munierujp/eslint-config'
+
+export default defineConfig([
+  {
+    files: ['src/**/*.{js,mjs,cjs}'],
+    extends: munieru()
+  }
+])
 ```
 
 ## 🧩 使用している設定とプラグイン
