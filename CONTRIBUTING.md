@@ -31,11 +31,11 @@ npm run typecheck
 
 ### Configuration file checks
 
-`npm run lint:eslint` uses the [eslint-plugin-jsonc recommended rules](https://ota-meshi.github.io/eslint-plugin-jsonc/user-guide/) for JSON and JSONC. Comments are allowed in `*.jsonc`, `tsconfig.json`, and `.github/renovate.json`. Other `*.json` files, including `package.json`, must use strict JSON. The generated `package-lock.json` is checked by lockfile-lint.
+`npm run lint:eslint` uses the recommended rules from [eslint-plugin-jsonc](https://ota-meshi.github.io/eslint-plugin-jsonc/) for JSON and JSONC. Comments are allowed in `*.jsonc`, `tsconfig.json`, and `.github/renovate.json`. Other `*.json` files, including `package.json`, must use strict JSON. The generated `package-lock.json` is checked by lockfile-lint.
 
-The root `package.json` also uses the [eslint-plugin-package-json recommended rules](https://eslint-plugin-package-json.dev/getting-started/#recommended-config) for required metadata, dependency declarations, and ordering within collections such as `scripts`.
+The root `package.json` also uses the recommended rules from [eslint-plugin-package-json](https://eslint-plugin-package-json.dev/) for required metadata, dependency declarations, and ordering within collections such as `scripts`.
 
-The [eslint-plugin-yml recommended rules](https://ota-meshi.github.io/eslint-plugin-yml/user-guide/) check `*.yml` and `*.yaml`, including files in hidden directories such as `.github/workflows/`. The actionlint workflow checks GitHub Actions-specific syntax.
+The recommended rules from [eslint-plugin-yml](https://ota-meshi.github.io/eslint-plugin-yml/) check `*.yml` and `*.yaml`, including files in hidden directories such as `.github/workflows/`. The actionlint workflow checks GitHub Actions-specific syntax.
 
 ### Secret scanning
 
