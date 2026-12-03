@@ -123,30 +123,6 @@ npx eslint .
 | `filesJs` | `string[]` | `[]` | JavaScriptとJSDocのルールを適用する追加ファイル。 |
 | `filesTs` | `string[]` | `[]` | `ts`が有効な場合に、TypeScriptとTSDocのルールを適用する追加ファイル。 |
 
-実行できるサンプルは[JavaScript](example/js/)・[TypeScript](example/ts/)・[JSX](example/jsx/)・[TSX](example/tsx/)を参照してください。
-
-次の設定では、JavaScriptとTypeScriptのルールを独自の拡張子に適用します。パターンは[追加ファイルのサンプル](example/custom/)に対応しています。
-
-```javascript
-import { munieru } from '@munierujp/eslint-config'
-
-export default munieru({
-  ts: true,
-  filesJs: ['example/custom/*.custom-js'],
-  filesTs: ['example/custom/*.custom-ts']
-})
-```
-
-サンプルを試すには、[開発環境](CONTRIBUTING.ja.md#-開発環境)を準備してからリポジトリのルートで実行します。
-
-```sh
-npx eslint --config example/js/config.ts example/js
-npx eslint --config example/ts/config.ts example/ts
-npx eslint --config example/jsx/config.ts example/jsx
-npx eslint --config example/tsx/config.ts example/tsx
-npx eslint --config example/custom/config.ts example/custom
-```
-
 ルールの上書きや除外パターンの追加には、独自のFlat Configを組み合わせます。ルールを上書きする設定は`...munieru()`の後に配置してください。
 
 ```javascript
@@ -175,6 +151,32 @@ export default defineConfig([
     extends: munieru()
   }
 ])
+```
+
+## 💡 サンプル
+
+実行できるサンプルは[JavaScript](example/js/)・[TypeScript](example/ts/)・[JSX](example/jsx/)・[TSX](example/tsx/)を参照してください。
+
+次の設定では、JavaScriptとTypeScriptのルールを独自の拡張子に適用します。パターンは[追加ファイルのサンプル](example/custom/)に対応しています。
+
+```javascript
+import { munieru } from '@munierujp/eslint-config'
+
+export default munieru({
+  ts: true,
+  filesJs: ['example/custom/*.custom-js'],
+  filesTs: ['example/custom/*.custom-ts']
+})
+```
+
+サンプルを試すには、[開発環境](CONTRIBUTING.ja.md#-開発環境)を準備してからリポジトリのルートで実行します。
+
+```sh
+npx eslint --config example/js/config.ts example/js
+npx eslint --config example/ts/config.ts example/ts
+npx eslint --config example/jsx/config.ts example/jsx
+npx eslint --config example/tsx/config.ts example/tsx
+npx eslint --config example/custom/config.ts example/custom
 ```
 
 ## 🧩 使用している設定とプラグイン

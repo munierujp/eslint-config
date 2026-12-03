@@ -123,30 +123,6 @@ By default, `munieru()` lints `.js`, `.mjs`, and `.cjs`.
 | `filesJs` | `string[]` | `[]` | Additional files to which JavaScript and JSDoc rules apply. |
 | `filesTs` | `string[]` | `[]` | Additional files for TypeScript and TSDoc rules when `ts` is enabled. |
 
-Runnable examples are available for [JavaScript](example/js/), [TypeScript](example/ts/), [JSX](example/jsx/), and [TSX](example/tsx/).
-
-For example, this configuration applies the JavaScript and TypeScript rules to two custom extensions. The globs match the files in [the custom file patterns example](example/custom/).
-
-```javascript
-import { munieru } from '@munierujp/eslint-config'
-
-export default munieru({
-  ts: true,
-  filesJs: ['example/custom/*.custom-js'],
-  filesTs: ['example/custom/*.custom-ts']
-})
-```
-
-To run the examples, follow the [development setup](CONTRIBUTING.md#-development-environment) and run these commands from the repository root:
-
-```sh
-npx eslint --config example/js/config.ts example/js
-npx eslint --config example/ts/config.ts example/ts
-npx eslint --config example/jsx/config.ts example/jsx
-npx eslint --config example/tsx/config.ts example/tsx
-npx eslint --config example/custom/config.ts example/custom
-```
-
 Append your own flat configs after `...munieru()` to override rules or add ignore patterns.
 
 ```javascript
@@ -175,6 +151,32 @@ export default defineConfig([
     extends: munieru()
   }
 ])
+```
+
+## 💡 Examples
+
+Runnable examples are available for [JavaScript](example/js/), [TypeScript](example/ts/), [JSX](example/jsx/), and [TSX](example/tsx/).
+
+For example, this configuration applies the JavaScript and TypeScript rules to two custom extensions. The globs match the files in [the custom file patterns example](example/custom/).
+
+```javascript
+import { munieru } from '@munierujp/eslint-config'
+
+export default munieru({
+  ts: true,
+  filesJs: ['example/custom/*.custom-js'],
+  filesTs: ['example/custom/*.custom-ts']
+})
+```
+
+To run the examples, follow the [development setup](CONTRIBUTING.md#-development-environment) and run these commands from the repository root.
+
+```sh
+npx eslint --config example/js/config.ts example/js
+npx eslint --config example/ts/config.ts example/ts
+npx eslint --config example/jsx/config.ts example/jsx
+npx eslint --config example/tsx/config.ts example/tsx
+npx eslint --config example/custom/config.ts example/custom
 ```
 
 ## 🧩 Included configs and plugins
