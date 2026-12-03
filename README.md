@@ -73,13 +73,15 @@ On Node.js, the default TypeScript config loader uses `jiti` 2.2.0 or later. [ES
 npm install -D jiti
 ```
 
-Create `eslint.config.ts`.
+Create `eslint.config.ts` or `eslint.config.mts` to use ESM syntax.
 
 ```javascript
 import { munieru } from '@munierujp/eslint-config'
 
 export default munieru()
 ```
+
+For CommonJS, use `eslint.config.cts` and load the preset with `createRequire(__filename)` from `node:module`.
 
 You can also use [ESLint’s experimental native loading](https://eslint.org/docs/latest/use/configure/configuration-files#native-typescript-support) without `jiti`. For the ESM example above, set `"type": "module"` in `package.json` or name the file `eslint.config.mts`. The supported Node.js versions enable type stripping by default. [Node.js type stripping](https://nodejs.org/api/typescript.html#type-stripping)
 
