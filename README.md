@@ -130,12 +130,10 @@ npm run lint
 
 ## ⚙️ Options and customization
 
-| Option | Type | Default | Description |
-| --- | --- | --- | --- |
-| `ts` | `boolean` | `false` | Enable TypeScript syntax and rules. |
-| `jsx` | `boolean` | `false` | Enable `.jsx` and, when `ts` is enabled, `.tsx`. |
-| `filesJs` | `string[]` | `[]` | Additional files to which JavaScript and JSDoc rules apply. |
-| `filesTs` | `string[]` | `[]` | Additional files for TypeScript and TSDoc rules when `ts` is enabled. |
+- `ts` (`boolean`, default `false`). Enable TypeScript syntax and rules.
+- `jsx` (`boolean`, default `false`). Enable `.jsx` and, when `ts` is enabled, `.tsx`.
+- `filesJs` (`string[]`, default `[]`). Additional files to which JavaScript and JSDoc rules apply.
+- `filesTs` (`string[]`, default `[]`). Additional files for TypeScript and TSDoc rules when `ts` is enabled.
 
 Append your own flat configs after `...munieru()` to override rules or add ignore patterns.
 

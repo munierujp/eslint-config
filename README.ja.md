@@ -130,12 +130,10 @@ npm run lint
 
 ## ⚙️ オプションとカスタマイズ
 
-| オプション | 型 | デフォルト | 説明 |
-| --- | --- | --- | --- |
-| `ts` | `boolean` | `false` | TypeScriptの構文とルールを有効にします。 |
-| `jsx` | `boolean` | `false` | `.jsx`を有効にします。`ts`が有効な場合は`.tsx`も有効にします。 |
-| `filesJs` | `string[]` | `[]` | JavaScriptとJSDocのルールを適用する追加ファイル。 |
-| `filesTs` | `string[]` | `[]` | `ts`が有効な場合に、TypeScriptとTSDocのルールを適用する追加ファイル。 |
+- `ts`（`boolean`、デフォルトは`false`）。TypeScriptの構文とルールを有効にします。
+- `jsx`（`boolean`、デフォルトは`false`）。`.jsx`を有効にします。`ts`が有効な場合は`.tsx`も有効にします。
+- `filesJs`（`string[]`、デフォルトは`[]`）。JavaScriptとJSDocのルールを適用する追加ファイル。
+- `filesTs`（`string[]`、デフォルトは`[]`）。`ts`が有効な場合に、TypeScriptとTSDocのルールを適用する追加ファイル。
 
 ルールの上書きや除外パターンの追加には、独自のFlat Configを組み合わせます。ルールを上書きする設定は`...munieru()`の後に配置してください。
 
