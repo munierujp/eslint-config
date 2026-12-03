@@ -173,18 +173,6 @@ export default defineConfig([
 - [TSX](example/tsx/)
 - [Custom file extensions](example/custom/)
 
-For example, this configuration applies the JavaScript and TypeScript rules to two custom extensions. The globs are relative to the configuration file.
-
-```javascript
-import { munieru } from '@munierujp/eslint-config'
-
-export default munieru({
-  ts: true,
-  filesJs: ['*.custom-js'],
-  filesTs: ['*.custom-ts']
-})
-```
-
 To run the examples, follow the [development setup](CONTRIBUTING.md#-development-environment) and run these commands from the repository root.
 
 ```sh

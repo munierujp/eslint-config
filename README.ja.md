@@ -173,18 +173,6 @@ export default defineConfig([
 - [TSX](example/tsx/)
 - [独自拡張子](example/custom/)
 
-次の設定では、JavaScriptとTypeScriptのルールを独自の拡張子に適用します。パターンは設定ファイルの場所を基準に指定します。
-
-```javascript
-import { munieru } from '@munierujp/eslint-config'
-
-export default munieru({
-  ts: true,
-  filesJs: ['*.custom-js'],
-  filesTs: ['*.custom-ts']
-})
-```
-
 サンプルを試すには、[開発環境](CONTRIBUTING.ja.md#-開発環境)を準備してからリポジトリのルートで実行します。
 
 ```sh
