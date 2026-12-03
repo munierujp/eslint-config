@@ -11,6 +11,11 @@
 
 ムニエルによるESLint Flat Configです。
 
+## ✨ コンセプト
+
+- [neostandard](https://github.com/neostandard/neostandard)をベースにJavaScript・TypeScriptのコードスタイルを揃え、プラグインの推奨ルールでバグの候補やドキュメントコメントをチェックします。
+- ESLintが対応する最新のJavaScript構文を使えるようにし、書き方に選択肢を残すほうが読みやすい場面では、一部のルールを緩和します。
+
 ## ✅ 動作要件
 
 - Node.js `^22.22.2 || >=24.15.0`
