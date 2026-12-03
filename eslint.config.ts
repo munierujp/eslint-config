@@ -19,6 +19,13 @@ export default defineConfig([
     })
   },
   {
+    files: ['index.d.ts'],
+    rules: {
+      // Allow the TSDoc tag used by the option declarations.
+      'jsdoc/check-tag-names': ['warn', { typed: true, definedTags: ['defaultValue'] }]
+    }
+  },
+  {
     files: ['**/*.json'],
     ignores: ['**/package-lock.json', 'tsconfig.json', '.github/renovate.json'],
     extends: [jsonc.configs['recommended-with-json']]
