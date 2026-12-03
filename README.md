@@ -133,7 +133,6 @@ npm run lint
 - `ts` (`boolean`, default `false`). Enable TypeScript syntax and rules.
 - `jsx` (`boolean`, default `false`). Enable `.jsx` and, when `ts` is enabled, `.tsx`.
 - `filesJs` (`string[]`, default `[]`). Additional files to which JavaScript and JSDoc rules apply.
-  In the [HTML example](example/html/), `filesJs: ['**/*.html']` adds HTML files to the scope of those rules, and `eslint-plugin-html` extracts the JavaScript from `<script>` tags so ESLint can check it.
 - `filesTs` (`string[]`, default `[]`). Additional files for TypeScript and TSDoc rules when `ts` is enabled.
 
 Append your own flat configs after `...munieru()` to override rules or add ignore patterns.

@@ -133,7 +133,6 @@ npm run lint
 - `ts`（`boolean`、デフォルトは`false`）。TypeScriptの構文とルールを有効にします。
 - `jsx`（`boolean`、デフォルトは`false`）。`.jsx`を有効にします。`ts`が有効な場合は`.tsx`も有効にします。
 - `filesJs`（`string[]`、デフォルトは`[]`）。JavaScriptとJSDocのルールを適用する追加ファイル。
-  [HTMLのサンプル](example/html/)では、`filesJs: ['**/*.html']`でHTMLファイルをこれらのルールの適用対象に加え、`eslint-plugin-html`で`<script>`タグ内のJavaScriptを抽出してESLintで検査します。
 - `filesTs`（`string[]`、デフォルトは`[]`）。`ts`が有効な場合に、TypeScriptとTSDocのルールを適用する追加ファイル。
 
 ルールの上書きや除外パターンの追加には、独自のFlat Configを組み合わせます。ルールを上書きする設定は`...munieru()`の後に配置してください。
