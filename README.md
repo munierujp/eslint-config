@@ -188,8 +188,6 @@ npx eslint --config example/custom/config.ts example/custom
 | [eslint-plugin-sonarjs](https://github.com/SonarSource/SonarJS) | Checks for potential bugs and code complexity. |
 | [eslint-plugin-unicorn](https://github.com/sindresorhus/eslint-plugin-unicorn) | Additional best-practice checks. |
 
-See [`package.json`](package.json) for the current dependency version ranges and [`package-lock.json`](package-lock.json) for the exact versions used in repository checks.
-
 ## 🧑‍💻 Development
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for environment setup, checks, and release steps.
