@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
+import path from 'node:path'
 import test from 'node:test'
 import { ESLint } from 'eslint'
 import { munieru } from '@munierujp/eslint-config'
@@ -88,12 +89,18 @@ for (const ts of [false, true]) {
   }
 }
 
-for (const name of ['js', 'ts', 'jsx', 'tsx', 'custom']) {
+const exampleConfigs = { js: 'js', jsx: 'js', ts: 'ts', tsx: 'ts', custom: 'ts' }
+
+for (const [name, extension] of Object.entries(exampleConfigs)) {
   test(`loads and lints the ${name} example with its own config`, async () => {
-    const config = new ESLint({ overrideConfigFile: `example/${name}/config.ts` })
-    const results = await config.lintFiles(`example/${name}/example.*`)
-    assert.ok(results.length > 0)
+    const eslint = new ESLint()
+    const directory = `example/${name}`
+    const configPath = path.resolve(directory, `eslint.config.${extension}`)
+    const results = await eslint.lintFiles(directory)
+    assert.ok(results.length > 1)
+    assert.ok(results.some(result => result.filePath === configPath))
     for (const result of results) {
+      assert.equal(await eslint.findConfigFile(result.filePath), configPath)
       assert.deepEqual(result.messages, [])
     }
   })

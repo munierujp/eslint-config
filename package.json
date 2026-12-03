@@ -5,7 +5,7 @@
   "author": "Munieru",
   "scripts": {
     "lint": "npm run lint:eslint && npm run lint:secrets && npm run lint:lockfile",
-    "lint:eslint": "eslint .",
+    "lint:eslint": "eslint --config eslint.config.ts .",
     "lint:lockfile": "lockfile-lint",
     "lint:secrets": "secretlint --no-gitignore \"**/*\"",
     "release": "npm run lint && npm test && npm run typecheck && npm publish --access public",

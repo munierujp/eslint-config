@@ -155,26 +155,26 @@ export default defineConfig([
 
 実行できるサンプルは[JavaScript](example/js/)・[TypeScript](example/ts/)・[JSX](example/jsx/)・[TSX](example/tsx/)を参照してください。
 
-次の設定では、JavaScriptとTypeScriptのルールを独自の拡張子に適用します。パターンは[追加ファイルのサンプル](example/custom/)に対応しています。
+次の設定では、JavaScriptとTypeScriptのルールを独自の拡張子に適用します。パターンは[追加ファイルのサンプル](example/custom/)の設定ファイルを基準に指定します。
 
 ```javascript
 import { munieru } from '@munierujp/eslint-config'
 
 export default munieru({
   ts: true,
-  filesJs: ['example/custom/*.custom-js'],
-  filesTs: ['example/custom/*.custom-ts']
+  filesJs: ['*.custom-js'],
+  filesTs: ['*.custom-ts']
 })
 ```
 
 サンプルを試すには、[開発環境](CONTRIBUTING.ja.md#-開発環境)を準備してからリポジトリのルートで実行します。
 
 ```sh
-npx eslint --config example/js/config.ts example/js
-npx eslint --config example/ts/config.ts example/ts
-npx eslint --config example/jsx/config.ts example/jsx
-npx eslint --config example/tsx/config.ts example/tsx
-npx eslint --config example/custom/config.ts example/custom
+npx eslint example/js
+npx eslint example/ts
+npx eslint example/jsx
+npx eslint example/tsx
+npx eslint example/custom
 ```
 
 ## 🧩 使用している設定とプラグイン

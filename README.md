@@ -155,26 +155,26 @@ export default defineConfig([
 
 Runnable examples are available for [JavaScript](example/js/), [TypeScript](example/ts/), [JSX](example/jsx/), and [TSX](example/tsx/).
 
-For example, this configuration applies the JavaScript and TypeScript rules to two custom extensions. The globs match the files in [the custom file patterns example](example/custom/).
+For example, this configuration applies the JavaScript and TypeScript rules to two custom extensions. The globs are relative to the configuration file in [the custom file patterns example](example/custom/).
 
 ```javascript
 import { munieru } from '@munierujp/eslint-config'
 
 export default munieru({
   ts: true,
-  filesJs: ['example/custom/*.custom-js'],
-  filesTs: ['example/custom/*.custom-ts']
+  filesJs: ['*.custom-js'],
+  filesTs: ['*.custom-ts']
 })
 ```
 
 To run the examples, follow the [development setup](CONTRIBUTING.md#-development-environment) and run these commands from the repository root.
 
 ```sh
-npx eslint --config example/js/config.ts example/js
-npx eslint --config example/ts/config.ts example/ts
-npx eslint --config example/jsx/config.ts example/jsx
-npx eslint --config example/tsx/config.ts example/tsx
-npx eslint --config example/custom/config.ts example/custom
+npx eslint example/js
+npx eslint example/ts
+npx eslint example/jsx
+npx eslint example/tsx
+npx eslint example/custom
 ```
 
 ## 🧩 Included configs and plugins
