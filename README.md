@@ -37,7 +37,7 @@ pnpm:
 pnpm add -D @munierujp/eslint-config
 ```
 
-Use your existing ESLint installation if it meets the requirements above. The preset includes the plugins. TypeScript and related dependencies may be installed even when TypeScript linting is disabled.
+Use your existing ESLint installation if it meets the requirements above. The preset includes the plugins.
 
 ## ⚙️ Configuration files
 
