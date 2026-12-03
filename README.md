@@ -153,7 +153,7 @@ export default config
 
 ### Apply the config to specific files
 
-In `eslint.config.mjs`, use `defineConfig()` with `files` and `extends` to apply the config only to JavaScript files under `src/`. See the [ESLint guide to combining config arrays](https://eslint.org/docs/latest/use/configure/combine-configs#apply-a-config-array) for more details.
+Use `files` to choose which paths receive the config. This example uses `defineConfig()` and `extends` in `eslint.config.mjs` to apply it to JavaScript files under `src/`. See the [ESLint guide to combining config arrays](https://eslint.org/docs/latest/use/configure/combine-configs#apply-a-config-array) for more details.
 
 ```javascript
 import { defineConfig } from 'eslint/config'
