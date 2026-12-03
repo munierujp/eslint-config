@@ -6,7 +6,7 @@
 [![secretlint](https://github.com/munierujp/eslint-config/actions/workflows/secretlint.yml/badge.svg)](https://github.com/munierujp/eslint-config/actions/workflows/secretlint.yml)
 [![lockfile-lint](https://github.com/munierujp/eslint-config/actions/workflows/lockfile-lint.yml/badge.svg)](https://github.com/munierujp/eslint-config/actions/workflows/lockfile-lint.yml)
 [![actionlint](https://github.com/munierujp/eslint-config/actions/workflows/actionlint.yml/badge.svg)](https://github.com/munierujp/eslint-config/actions/workflows/actionlint.yml)
-[![ESLint config by munieru](https://img.shields.io/badge/ESLint-munieru-4B32C3)](https://github.com/munierujp/eslint-config)
+[![@munierujp/eslint-config](https://img.shields.io/badge/ESLint-munieru-4B32C3)](https://github.com/munierujp/eslint-config)
 
 # @munierujp/eslint-config
 
@@ -193,19 +193,19 @@ neostandard also includes [typescript-eslint](https://github.com/typescript-esli
 
 Add this badge to your project’s README to show that it uses `@munierujp/eslint-config`.
 
-[![ESLint config by munieru](https://img.shields.io/badge/ESLint-munieru-4B32C3)](https://github.com/munierujp/eslint-config)
+[![@munierujp/eslint-config](https://img.shields.io/badge/ESLint-munieru-4B32C3)](https://github.com/munierujp/eslint-config)
 
 ### Markdown
 
 ```md
-[![ESLint config by munieru](https://img.shields.io/badge/ESLint-munieru-4B32C3)](https://github.com/munierujp/eslint-config)
+[![@munierujp/eslint-config](https://img.shields.io/badge/ESLint-munieru-4B32C3)](https://github.com/munierujp/eslint-config)
 ```
 
 ### HTML
 
 ```html
 <a href="https://github.com/munierujp/eslint-config">
-  <img src="https://img.shields.io/badge/ESLint-munieru-4B32C3" alt="ESLint config by munieru">
+  <img src="https://img.shields.io/badge/ESLint-munieru-4B32C3" alt="@munierujp/eslint-config">
 </a>
 ```
 
