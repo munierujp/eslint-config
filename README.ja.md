@@ -112,8 +112,6 @@ module.exports = munieru()
 npx eslint .
 ```
 
-JavaScriptにはJSDoc、TypeScriptにはTSDocに対応した検査を適用します。ドキュメントの問題は警告として報告します。TypeScriptの検査に型情報や`tsconfig.json`は不要です。
-
 `munieru()`の標準の検査対象は`.js`・`.mjs`・`.cjs`です。
 
 ## ⚙️ オプションとカスタマイズ
