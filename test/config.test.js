@@ -122,12 +122,12 @@ const vueScripts = {
 for (const [language, [script, unusedVarsRule]] of Object.entries(vueScripts)) {
   test(`applies script and template rules to the vue/${language} example`, async () => {
     const eslint = new ESLint()
-    const source = `
-${script}
-</script>
-<template>
+    const source = `<template>
   <div v-for="item in [1, 2]">{{ item }}</div>
 </template>
+
+${script}
+</script>
 `
     const result = await lint(eslint, source, `example/vue/${language}/HelloMessage.vue`)
     const ids = ruleIds(result)

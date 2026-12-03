@@ -1,3 +1,7 @@
+<template>
+  <p>Hello, {{ name }}!</p>
+</template>
+
 <script setup>
 const { name } = defineProps({
   name: {
@@ -6,7 +10,3 @@ const { name } = defineProps({
   }
 })
 </script>
-
-<template>
-  <p>Hello, {{ name }}!</p>
-</template>
