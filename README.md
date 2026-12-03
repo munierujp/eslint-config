@@ -110,7 +110,7 @@ Run ESLint from your project root.
 npx eslint .
 ```
 
-By default, `munieru()` lints `.js`, `.mjs`, and `.cjs`.
+By default, `@munierujp/eslint-config` lints `.js`, `.mjs`, and `.cjs`.
 
 ## ⚙️ Options and customization
 

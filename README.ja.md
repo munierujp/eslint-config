@@ -110,7 +110,7 @@ module.exports = munieru()
 npx eslint .
 ```
 
-`munieru()`の標準の検査対象は`.js`・`.mjs`・`.cjs`です。
+`@munierujp/eslint-config`の標準の検査対象は`.js`・`.mjs`・`.cjs`です。
 
 ## ⚙️ オプションとカスタマイズ
 
