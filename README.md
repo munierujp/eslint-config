@@ -106,7 +106,7 @@ npx eslint --flag unstable_native_nodejs_ts_config .
 
 ## ⚙️ Options and customization
 
-Use `ts: true` to lint TypeScript source files with any supported configuration format, including `eslint.config.mjs`.
+Use `ts: true` to lint `.ts`, `.mts`, and `.cts` files with any supported configuration format, including `eslint.config.mjs`.
 
 Run `npx eslint .`. The preset applies JSDoc checks to JavaScript and TSDoc checks to TypeScript. Documentation issues are warnings. TypeScript linting works without type information or a `tsconfig.json`.
 
@@ -114,10 +114,10 @@ By default, `munieru()` lints `.js`, `.mjs`, and `.cjs`.
 
 | Option | Type | Default | Description |
 | --- | --- | --- | --- |
-| `ts` | `boolean` | `false` | Add `.ts`, `.mts`, and `.cts` to the lint targets. |
-| `jsx` | `boolean` | `false` | Add `.jsx` and, with `ts: true`, `.tsx` to the lint targets. |
-| `filesJs` | `string[]` | `[]` | Add file patterns for the JavaScript and JSDoc rules. |
-| `filesTs` | `string[]` | `[]` | Add file patterns for the TypeScript and TSDoc rules when `ts: true`. |
+| `ts` | `boolean` | `false` | Enable TypeScript syntax and rules. Defaults to `false`. |
+| `jsx` | `boolean` | `false` | Enable `.jsx` and, when `ts` is enabled, `.tsx`. Defaults to `false`. |
+| `filesJs` | `string[]` | `[]` | Additional files to which JavaScript and JSDoc rules apply. |
+| `filesTs` | `string[]` | `[]` | Additional files for TypeScript and TSDoc rules when `ts` is enabled. |
 
 Runnable examples are available for [JavaScript](example/js/), [TypeScript](example/ts/), [JSX](example/jsx/), and [TSX](example/tsx/).
 

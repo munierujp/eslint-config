@@ -106,7 +106,7 @@ npx eslint --flag unstable_native_nodejs_ts_config .
 
 ## ⚙️ オプションとカスタマイズ
 
-TypeScript のソースファイルを検査するには `ts: true` を指定します。`eslint.config.mjs` など、対応するどの形式の設定ファイルでも使えます。
+`.ts`・`.mts`・`.cts` を検査するには `ts: true` を指定します。`eslint.config.mjs` など、対応するどの形式の設定ファイルでも使えます。
 
 `npx eslint .` で実行します。JavaScriptにはJSDoc、TypeScriptにはTSDocに対応した検査を適用します。ドキュメントの問題は警告として報告します。TypeScriptの検査に型情報や `tsconfig.json` は不要です。
 
@@ -114,10 +114,10 @@ TypeScript のソースファイルを検査するには `ts: true` を指定し
 
 | オプション | 型 | デフォルト | 説明 |
 | --- | --- | --- | --- |
-| `ts` | `boolean` | `false` | `.ts`・`.mts`・`.cts` を検査対象に追加する。 |
-| `jsx` | `boolean` | `false` | `.jsx` を検査対象に追加する。`ts: true` と組み合わせると `.tsx` も対象になる。 |
-| `filesJs` | `string[]` | `[]` | JavaScriptとJSDocのルールを適用するファイルパターンを追加する。 |
-| `filesTs` | `string[]` | `[]` | `ts: true` のとき、TypeScriptとTSDocのルールを適用するファイルパターンを追加する。 |
+| `ts` | `boolean` | `false` | TypeScript の構文とルールを有効にします。既定値は `false` です。 |
+| `jsx` | `boolean` | `false` | `.jsx` を有効にします。`ts` が有効な場合は `.tsx` も有効にします。既定値は `false` です。 |
+| `filesJs` | `string[]` | `[]` | JavaScript と JSDoc のルールを適用する追加ファイル。 |
+| `filesTs` | `string[]` | `[]` | `ts` が有効な場合に、TypeScript と TSDoc のルールを適用する追加ファイル。 |
 
 実行できるサンプルは [JavaScript](example/js/)・[TypeScript](example/ts/)・[JSX](example/jsx/)・[TSX](example/tsx/) を参照してください。
 
