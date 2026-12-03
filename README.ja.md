@@ -73,13 +73,10 @@ npm install -D jiti
 
 `eslint.config.ts` を作成します。
 
-```typescript
+```javascript
 import { munieru } from '@munierujp/eslint-config'
-import type { Options } from '@munierujp/eslint-config'
 
-const options: Options = {}
-
-export default munieru(options)
+export default munieru()
 ```
 
 ## ⚙️ オプションとカスタマイズ
