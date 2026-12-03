@@ -110,19 +110,16 @@ Use `ts: true` to lint TypeScript source files with any supported configuration 
 
 Run `npx eslint .`. The preset applies JSDoc checks to JavaScript and TSDoc checks to TypeScript. Documentation issues are warnings. TypeScript linting works without type information or a `tsconfig.json`.
 
-| Configuration | Files linted by default | Example |
-| --- | --- | --- |
-| `munieru()` | `.js`, `.mjs`, `.cjs` | [JavaScript](example/js/) |
-| `munieru({ ts: true })` | `.js`, `.mjs`, `.cjs`, `.ts`, `.mts`, `.cts` | [TypeScript](example/ts/) |
-| `munieru({ jsx: true })` | `.js`, `.mjs`, `.cjs`, `.jsx` | [JSX](example/jsx/) |
-| `munieru({ ts: true, jsx: true })` | `.js`, `.mjs`, `.cjs`, `.ts`, `.mts`, `.cts`, `.jsx`, `.tsx` | [TSX](example/tsx/) |
+By default, `munieru()` lints `.js`, `.mjs`, and `.cjs`.
 
-| Option | Default | Description |
-| --- | --- | --- |
-| `ts` | `false` | Enable TypeScript syntax and rules. |
-| `jsx` | `false` | Enable JSX in `.jsx` and, with `ts: true`, in `.tsx`. |
-| `filesJs` | `[]` | Add file patterns for the JavaScript and JSDoc rules. |
-| `filesTs` | `[]` | Add file patterns for the TypeScript and TSDoc rules when `ts: true`. |
+| Option | Type | Default | Description |
+| --- | --- | --- | --- |
+| `ts` | `boolean` | `false` | Add `.ts`, `.mts`, and `.cts` to the lint targets. |
+| `jsx` | `boolean` | `false` | Add `.jsx` and, with `ts: true`, `.tsx` to the lint targets. |
+| `filesJs` | `string[]` | `[]` | Add file patterns for the JavaScript and JSDoc rules. |
+| `filesTs` | `string[]` | `[]` | Add file patterns for the TypeScript and TSDoc rules when `ts: true`. |
+
+Runnable examples are available for [JavaScript](example/js/), [TypeScript](example/ts/), [JSX](example/jsx/), and [TSX](example/tsx/).
 
 For example, this configuration applies the JavaScript and TypeScript rules to two custom extensions. The globs match the files in [the custom file patterns example](example/custom/).
 

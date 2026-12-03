@@ -110,19 +110,16 @@ TypeScript のソースファイルを検査するには `ts: true` を指定し
 
 `npx eslint .` で実行します。JavaScriptにはJSDoc、TypeScriptにはTSDocに対応した検査を適用します。ドキュメントの問題は警告として報告します。TypeScriptの検査に型情報や `tsconfig.json` は不要です。
 
-| 設定 | 標準の検査対象 | サンプル |
-| --- | --- | --- |
-| `munieru()` | `.js`・`.mjs`・`.cjs` | [JavaScript](example/js/) |
-| `munieru({ ts: true })` | `.js`・`.mjs`・`.cjs`・`.ts`・`.mts`・`.cts` | [TypeScript](example/ts/) |
-| `munieru({ jsx: true })` | `.js`・`.mjs`・`.cjs`・`.jsx` | [JSX](example/jsx/) |
-| `munieru({ ts: true, jsx: true })` | `.js`・`.mjs`・`.cjs`・`.ts`・`.mts`・`.cts`・`.jsx`・`.tsx` | [TSX](example/tsx/) |
+`munieru()` の標準の検査対象は `.js`・`.mjs`・`.cjs` です。
 
-| オプション | デフォルト | 説明 |
-| --- | --- | --- |
-| `ts` | `false` | TypeScriptの構文とルールを有効にする。 |
-| `jsx` | `false` | `.jsx` のJSXを有効にする。`ts: true` と組み合わせると `.tsx` も対象になる。 |
-| `filesJs` | `[]` | JavaScriptとJSDocのルールを適用するファイルパターンを追加する。 |
-| `filesTs` | `[]` | `ts: true` のとき、TypeScriptとTSDocのルールを適用するファイルパターンを追加する。 |
+| オプション | 型 | デフォルト | 説明 |
+| --- | --- | --- | --- |
+| `ts` | `boolean` | `false` | `.ts`・`.mts`・`.cts` を検査対象に追加する。 |
+| `jsx` | `boolean` | `false` | `.jsx` を検査対象に追加する。`ts: true` と組み合わせると `.tsx` も対象になる。 |
+| `filesJs` | `string[]` | `[]` | JavaScriptとJSDocのルールを適用するファイルパターンを追加する。 |
+| `filesTs` | `string[]` | `[]` | `ts: true` のとき、TypeScriptとTSDocのルールを適用するファイルパターンを追加する。 |
+
+実行できるサンプルは [JavaScript](example/js/)・[TypeScript](example/ts/)・[JSX](example/jsx/)・[TSX](example/tsx/) を参照してください。
 
 次の設定では、JavaScriptとTypeScriptのルールを独自の拡張子に適用します。パターンは [追加ファイルのサンプル](example/custom/) に対応しています。
 
