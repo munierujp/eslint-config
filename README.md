@@ -40,7 +40,7 @@ pnpm add -D @munierujp/eslint-config
 
 Use your existing ESLint installation if it meets the requirements above. The preset includes the plugins. TypeScript and related dependencies may be installed even when TypeScript linting is disabled.
 
-## 📖 Usage
+## 📝 Configuration files
 
 Choose the format of your ESLint configuration file. [ESLint configuration file guide](https://eslint.org/docs/latest/use/configure/configuration-files)
 
@@ -105,7 +105,7 @@ const { munieru } = createRequire(__filename)('@munierujp/eslint-config')
 module.exports = munieru()
 ```
 
-### Run ESLint
+## 📖 Usage
 
 Run `npx eslint .`. The preset applies JSDoc checks to JavaScript and TSDoc checks to TypeScript. Documentation issues are warnings. TypeScript linting works without type information or a `tsconfig.json`.
 

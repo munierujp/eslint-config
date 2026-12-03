@@ -40,7 +40,7 @@ pnpm add -D @munierujp/eslint-config
 
 既存のESLintが上記の要件を満たしていれば、そのまま利用できます。プラグインはパッケージに含まれています。TypeScriptの検査が無効な場合も、依存関係としてTypeScript関連のパッケージがインストールされることがあります。
 
-## 📖 使い方
+## 📝 設定ファイル
 
 利用先に合うESLint設定ファイルの形式を選びます。[ESLintの設定ファイルガイド](https://eslint.org/docs/latest/use/configure/configuration-files)
 
@@ -105,7 +105,7 @@ const { munieru } = createRequire(__filename)('@munierujp/eslint-config')
 module.exports = munieru()
 ```
 
-### ESLintを実行する
+## 📖 使い方
 
 `npx eslint .`で実行します。JavaScriptにはJSDoc、TypeScriptにはTSDocに対応した検査を適用します。ドキュメントの問題は警告として報告します。TypeScriptの検査に型情報や`tsconfig.json`は不要です。
 
