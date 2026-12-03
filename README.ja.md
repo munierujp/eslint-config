@@ -9,7 +9,7 @@
 
 # @munierujp/eslint-config
 
-ムニエルによるTypeScriptとJavaScript向けのESLint Flat Configです。
+ムニエルによるESLint Flat Configです。
 
 ## ✅ 動作要件
 

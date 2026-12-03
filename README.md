@@ -9,7 +9,7 @@
 
 # @munierujp/eslint-config
 
-ESLint flat config for TypeScript and JavaScript by Munieru
+ESLint flat config by Munieru
 
 ## ✅ Requirements
 
