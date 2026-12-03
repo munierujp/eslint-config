@@ -107,8 +107,6 @@ module.exports = munieru()
 
 ## ⚙️ Options and customization
 
-Use `ts: true` to lint `.ts`, `.mts`, and `.cts` files with any supported configuration format, including `eslint.config.mjs`.
-
 Run `npx eslint .`. The preset applies JSDoc checks to JavaScript and TSDoc checks to TypeScript. Documentation issues are warnings. TypeScript linting works without type information or a `tsconfig.json`.
 
 By default, `munieru()` lints `.js`, `.mjs`, and `.cjs`.

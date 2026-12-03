@@ -107,8 +107,6 @@ module.exports = munieru()
 
 ## ⚙️ オプションとカスタマイズ
 
-`.ts`・`.mts`・`.cts`を検査するには`ts: true`を指定します。`eslint.config.mjs`など、対応するどの形式の設定ファイルでも使えます。
-
 `npx eslint .`で実行します。JavaScriptにはJSDoc、TypeScriptにはTSDocに対応した検査を適用します。ドキュメントの問題は警告として報告します。TypeScriptの検査に型情報や`tsconfig.json`は不要です。
 
 `munieru()`の標準の検査対象は`.js`・`.mjs`・`.cjs`です。
