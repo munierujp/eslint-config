@@ -95,7 +95,8 @@ const exampleConfigs = {
   ts: 'ts',
   tsx: 'ts',
   html: 'js',
-  markdown: 'js',
+  'markdown/js': 'js',
+  'markdown/ts': 'js',
   'vue/js': 'js',
   'vue/ts': 'js'
 }
@@ -115,31 +116,33 @@ for (const [name, extension] of Object.entries(exampleConfigs)) {
   })
 }
 
-test('reports JavaScript and TypeScript code block violations on Markdown lines', async () => {
-  const eslint = new ESLint()
-  const source = [
-    '# Code blocks',
-    '',
-    '```js',
-    "console.log(parseFloat('1'))",
-    '```',
-    '',
-    '```ts',
-    "const value: number = parseFloat('2')",
-    'console.log(value)',
-    '```',
-    '',
-    '```text',
-    "console.log(parseFloat('3'))",
-    '```',
-    ''
-  ].join('\n')
-  const result = await lint(eslint, source, 'example/markdown/example.md')
-  const lines = result.messages
-    .filter(message => message.ruleId === 'unicorn/prefer-number-properties')
-    .map(message => message.line)
-  assert.deepEqual(lines, [4, 8])
-})
+const markdownScripts = {
+  js: "console.log(parseFloat('1'))",
+  ts: "const value: number = parseFloat('1')\nconsole.log(value)"
+}
+
+for (const [language, script] of Object.entries(markdownScripts)) {
+  test(`reports ${language} code block violations on Markdown lines`, async () => {
+    const eslint = new ESLint()
+    const source = [
+      '# Code blocks',
+      '',
+      '```' + language,
+      script,
+      '```',
+      '',
+      '```text',
+      script,
+      '```',
+      ''
+    ].join('\n')
+    const result = await lint(eslint, source, `example/markdown/${language}/example.md`)
+    const lines = result.messages
+      .filter(message => message.ruleId === 'unicorn/prefer-number-properties')
+      .map(message => message.line)
+    assert.deepEqual(lines, [4])
+  })
+}
 
 const vueScripts = {
   js: ['<script setup>\nconst unused = 1', 'no-unused-vars'],

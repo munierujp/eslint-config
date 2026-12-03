@@ -172,7 +172,8 @@ export default defineConfig([
 - [JSX](example/jsx/)
 - [TSX](example/tsx/)
 - [JavaScript in HTML](example/html/)
-- [JavaScript and TypeScript code blocks in Markdown](example/markdown/)
+- [JavaScript code blocks in Markdown](example/markdown/js/)
+- [TypeScript code blocks in Markdown](example/markdown/ts/)
 - [Vue with JavaScript](example/vue/js/)
 - [Vue with TypeScript](example/vue/ts/)
 
@@ -184,7 +185,8 @@ npx eslint example/ts
 npx eslint example/jsx
 npx eslint example/tsx
 npx eslint example/html
-npx eslint example/markdown
+npx eslint example/markdown/js
+npx eslint example/markdown/ts
 npx eslint example/vue/js
 npx eslint example/vue/ts
 ```
