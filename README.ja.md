@@ -119,11 +119,6 @@ const config = [
 export default config
 ```
 
-## Flat Configへの移行
-
-- **ESLint 8向けの `@munierujp/eslint-config` から:** Node.jsとESLintを上記の要件に合わせ、`.eslintrc` の `extends: ['@munierujp']` を[使い方](#-使い方)にあるFlat Configへ置き換えます。プロジェクト固有の設定はプリセットの後に追加します。プラグインはパッケージに含まれています。旧設定で `eslint-plugin-import-newlines` を使っていた場合は、新しいルールを確認してから依存を整理してください。その他の設定の移行方法は[ESLintの移行ガイド](https://eslint.org/docs/latest/use/configure/migration-guide)を参照してください。
-- **Flat Config版の [`@munierujp/eslint-config-typescript`](https://www.npmjs.com/package/@munierujp/eslint-config-typescript) から:** `@munierujp/eslint-config` をインストールし、importまたは `require()` の参照先を切り替えます。TypeScriptの検査を引き継ぐため `ts: true` を追加し、既存の `jsx`・`filesJs`・`filesTs` を引き継ぎます。設定を切り替えてから旧パッケージを依存から外します。
-
 ## 🧩 使用している設定とプラグイン
 
 | パッケージ | 役割 |
