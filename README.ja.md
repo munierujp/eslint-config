@@ -73,7 +73,7 @@ Node.js で TypeScript 形式の設定ファイルを読み込む標準の手順
 npm install -D jiti
 ```
 
-ESM 形式で書く場合は、`eslint.config.ts` か `eslint.config.mts` を作成します。
+`eslint.config.ts`（`"type": "module"`の場合）または`eslint.config.mts`に記述します。
 
 ```javascript
 import { munieru } from '@munierujp/eslint-config'
@@ -90,7 +90,7 @@ const { munieru } = createRequire(__filename)('@munierujp/eslint-config')
 module.exports = munieru()
 ```
 
-[ESLint の実験的なネイティブ読み込み](https://eslint.org/docs/latest/use/configure/configuration-files#native-typescript-support)を有効にすると、`jiti` なしでも使えます。上の ESM の例では、`package.json` に `"type": "module"` を指定するか、ファイル名を `eslint.config.mts` にします。対応する Node.js では型の除去が既定で有効です。 [Node.js の型の除去](https://nodejs.org/api/typescript.html#type-stripping)
+[ESLint の実験的なネイティブ読み込み](https://eslint.org/docs/latest/use/configure/configuration-files#native-typescript-support)を有効にすると、`jiti` なしでも使えます。対応する Node.js では型の除去が既定で有効です。 [Node.js の型の除去](https://nodejs.org/api/typescript.html#type-stripping)
 
 ```sh
 npx eslint --flag unstable_native_nodejs_ts_config .
