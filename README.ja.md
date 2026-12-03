@@ -172,7 +172,8 @@ export default defineConfig([
 - [JSX](example/jsx/)
 - [TSX](example/tsx/)
 - [HTML内のJavaScript](example/html/)
-- [Vue（TypeScript）](example/vue/)
+- [Vue（JavaScript）](example/vue/js/)
+- [Vue（TypeScript）](example/vue/ts/)
 
 サンプルを試すには、[開発環境](CONTRIBUTING.ja.md#-開発環境)を準備してからリポジトリのルートで実行します。
 
@@ -182,7 +183,8 @@ npx eslint example/ts
 npx eslint example/jsx
 npx eslint example/tsx
 npx eslint example/html
-npx eslint example/vue
+npx eslint example/vue/js
+npx eslint example/vue/ts
 ```
 
 ## 🧩 使用している設定とプラグイン

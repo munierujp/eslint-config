@@ -172,7 +172,8 @@ export default defineConfig([
 - [JSX](example/jsx/)
 - [TSX](example/tsx/)
 - [JavaScript in HTML](example/html/)
-- [Vue with TypeScript](example/vue/)
+- [Vue with JavaScript](example/vue/js/)
+- [Vue with TypeScript](example/vue/ts/)
 
 To run the examples, follow the [development setup](CONTRIBUTING.md#-development-environment) and run these commands from the repository root.
 
@@ -182,7 +183,8 @@ npx eslint example/ts
 npx eslint example/jsx
 npx eslint example/tsx
 npx eslint example/html
-npx eslint example/vue
+npx eslint example/vue/js
+npx eslint example/vue/ts
 ```
 
 ## 🧩 Included configs and plugins

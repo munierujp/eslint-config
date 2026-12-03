@@ -89,7 +89,15 @@ for (const ts of [false, true]) {
   }
 }
 
-const exampleConfigs = { js: 'js', jsx: 'js', ts: 'ts', tsx: 'ts', html: 'js', vue: 'js' }
+const exampleConfigs = {
+  js: 'js',
+  jsx: 'js',
+  ts: 'ts',
+  tsx: 'ts',
+  html: 'js',
+  'vue/js': 'js',
+  'vue/ts': 'js'
+}
 
 for (const [name, extension] of Object.entries(exampleConfigs)) {
   test(`loads and lints the ${name} example with its own config`, async () => {
@@ -106,21 +114,27 @@ for (const [name, extension] of Object.entries(exampleConfigs)) {
   })
 }
 
-test('applies TypeScript and Vue template rules to the Vue example', async () => {
-  const eslint = new ESLint()
-  const source = `
-<script setup lang="ts">
-const unused: number = 1
+const vueScripts = {
+  js: ['<script setup>\nconst unused = 1', 'no-unused-vars'],
+  ts: ['<script setup lang="ts">\nconst unused: number = 1', '@typescript-eslint/no-unused-vars']
+}
+
+for (const [language, [script, unusedVarsRule]] of Object.entries(vueScripts)) {
+  test(`applies script and template rules to the vue/${language} example`, async () => {
+    const eslint = new ESLint()
+    const source = `
+${script}
 </script>
 <template>
   <div v-for="item in [1, 2]">{{ item }}</div>
 </template>
 `
-  const result = await lint(eslint, source, 'example/vue/HelloMessage.vue')
-  const ids = ruleIds(result)
-  assert.ok(ids.includes('@typescript-eslint/no-unused-vars'))
-  assert.ok(ids.includes('vue/require-v-for-key'))
-})
+    const result = await lint(eslint, source, `example/vue/${language}/HelloMessage.vue`)
+    const ids = ruleIds(result)
+    assert.ok(ids.includes(unusedVarsRule))
+    assert.ok(ids.includes('vue/require-v-for-key'))
+  })
+}
 
 test('accepts syntax newer than ES2022', async () => {
   const result = await lint(createLinter(), 'const pattern = /[a&&b]/v\nconsole.log(pattern)\n', 'sample.js')
