@@ -106,7 +106,13 @@ module.exports = munieru()
 
 ## 📖 Usage
 
-Run `npx eslint .`. The preset applies JSDoc checks to JavaScript and TSDoc checks to TypeScript. Documentation issues are warnings. TypeScript linting works without type information or a `tsconfig.json`.
+Run ESLint from your project root.
+
+```sh
+npx eslint .
+```
+
+The preset applies JSDoc checks to JavaScript and TSDoc checks to TypeScript. Documentation issues are warnings. TypeScript linting works without type information or a `tsconfig.json`.
 
 By default, `munieru()` lints `.js`, `.mjs`, and `.cjs`.
 

@@ -80,4 +80,10 @@ GitHub Releaseのタイトルにはバージョンタグ（例：`v33.0.0`）を
 npm run release
 ```
 
-公開直後のパッケージを別の利用先プロジェクトで検証するときは、そのインストールだけ対象パッケージを待機期間から除外します: `npm install --no-save --package-lock=false --min-release-age-exclude=@munierujp/eslint-config @munierujp/eslint-config@VERSION`（npm 11.17.0）。対象パッケージが依存するパッケージには引き続き待機期間が適用されます。
+公開直後のパッケージを別の利用先プロジェクトで検証するときは、そのインストールだけ対象パッケージを待機期間から除外します（npm 11.17.0）。
+
+```sh
+npm install --no-save --package-lock=false --min-release-age-exclude=@munierujp/eslint-config @munierujp/eslint-config@VERSION
+```
+
+対象パッケージが依存するパッケージには引き続き待機期間が適用されます。

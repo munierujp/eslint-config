@@ -80,4 +80,10 @@ To publish an unpublished version, use the following command. It explicitly runs
 npm run release
 ```
 
-To verify a just-published package in a separate consumer project, exempt it for that installation only: `npm install --no-save --package-lock=false --min-release-age-exclude=@munierujp/eslint-config @munierujp/eslint-config@VERSION` (npm 11.17.0). Dependencies of that package still follow the age policy.
+To verify a just-published package in a separate consumer project, exempt it from the minimum release age for that installation only (npm 11.17.0).
+
+```sh
+npm install --no-save --package-lock=false --min-release-age-exclude=@munierujp/eslint-config @munierujp/eslint-config@VERSION
+```
+
+Dependencies of that package still follow the age policy.
