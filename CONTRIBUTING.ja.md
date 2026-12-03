@@ -60,9 +60,9 @@ lockfile-lintは、`package-lock.json`に記録された依存の取得元URLが
 
 ### GitHub Actionsワークフローの検査
 
-[actionlint](https://github.com/rhysd/actionlint)は `.github/workflows/*.yml` を対象に、[GitHub Actions](https://docs.github.com/ja/actions)固有の構文、式、ジョブ・ステップの設定を検査します。汎用YAMLのlintとは別の検査です。CIではPR、`main` へのpush、手動実行を契機に、Node.jsのマトリクスとは独立して1回実行します。
+[actionlint](https://github.com/rhysd/actionlint)は`.github/workflows/*.yml`を対象に、[GitHub Actions](https://docs.github.com/ja/actions)固有の構文、式、ジョブ・ステップの設定を検査します。汎用YAMLのlintとは別の検査です。CIではPR、`main`へのpush、手動実行を契機に、Node.jsのマトリクスとは独立して1回実行します。
 
-手動で検査するには、リポジトリの **Actions** タブで **actionlint** を選び、**Run workflow** を実行します。
+手動で検査するには、リポジトリの**Actions**タブで**actionlint**を選び、**Run workflow**を実行します。
 
 ## ドキュメントとコントリビューション
 

@@ -42,13 +42,13 @@ pnpm add -D @munierujp/eslint-config
 
 ## 📖 使い方
 
-利用先に合う ESLint 設定ファイルの形式を選びます。 [ESLint の設定ファイルガイド](https://eslint.org/docs/latest/use/configure/configuration-files)
+利用先に合うESLint設定ファイルの形式を選びます。[ESLintの設定ファイルガイド](https://eslint.org/docs/latest/use/configure/configuration-files)
 
-### JavaScript 形式の設定ファイル
+### JavaScript形式の設定ファイル
 
 #### ES Modules
 
-`eslint.config.js`（`package.json` の `type` が `"module"` の場合）または`eslint.config.mjs`に記述します。
+`eslint.config.js`（`package.json`の`type`が`"module"`の場合）または`eslint.config.mjs`に記述します。
 
 ```javascript
 import { munieru } from '@munierujp/eslint-config'
@@ -60,7 +60,7 @@ export default config
 
 #### CommonJS
 
-`eslint.config.js`（`package.json` の `type` が `"commonjs"` または未指定の場合）または`eslint.config.cjs`に記述します。
+`eslint.config.js`（`package.json`の`type`が`"commonjs"`または未指定の場合）または`eslint.config.cjs`に記述します。
 
 ```javascript
 const { munieru } = require('@munierujp/eslint-config')
@@ -68,17 +68,17 @@ const { munieru } = require('@munierujp/eslint-config')
 module.exports = munieru()
 ```
 
-### TypeScript 形式の設定ファイル
+### TypeScript形式の設定ファイル
 
-Node.js で TypeScript 形式の設定ファイルを読み込む標準の手順では、`jiti` 2.2.0 以降を使います。 [ESLint の TypeScript 設定ファイル](https://eslint.org/docs/latest/use/configure/configuration-files#typescript-configuration-files)
+Node.jsでTypeScript形式の設定ファイルを読み込む標準の手順では、`jiti` 2.2.0以降を使います。[ESLintのTypeScript設定ファイル](https://eslint.org/docs/latest/use/configure/configuration-files#typescript-configuration-files)
 
 ```sh
 npm install -D jiti
 ```
 
-#### Node.js のネイティブ読み込み
+#### Node.jsのネイティブ読み込み
 
-[ESLint の実験的なネイティブ読み込み](https://eslint.org/docs/latest/use/configure/configuration-files#native-typescript-support)を有効にすると、`jiti` なしでも使えます。対応する Node.js では型の除去が既定で有効です。 [Node.js の型の除去](https://nodejs.org/api/typescript.html#type-stripping)
+[ESLintの実験的なネイティブ読み込み](https://eslint.org/docs/latest/use/configure/configuration-files#native-typescript-support)を有効にすると、`jiti`なしでも使えます。対応するNode.jsでは型の除去が既定で有効です。[Node.jsの型の除去](https://nodejs.org/api/typescript.html#type-stripping)
 
 ```sh
 npx eslint --flag unstable_native_nodejs_ts_config .
@@ -86,7 +86,7 @@ npx eslint --flag unstable_native_nodejs_ts_config .
 
 #### ES Modules
 
-`eslint.config.ts`（`package.json` の `type` が `"module"` の場合）または`eslint.config.mts`に記述します。
+`eslint.config.ts`（`package.json`の`type`が`"module"`の場合）または`eslint.config.mts`に記述します。
 
 ```javascript
 import { munieru } from '@munierujp/eslint-config'
@@ -96,7 +96,7 @@ export default munieru()
 
 #### CommonJS
 
-`eslint.config.ts`（`package.json` の `type` が `"commonjs"` または未指定の場合）または`eslint.config.cts`に記述します。`node:module` の `createRequire(__filename)` でプリセットを読み込みます。
+`eslint.config.ts`（`package.json`の`type`が`"commonjs"`または未指定の場合）または`eslint.config.cts`に記述します。`node:module`の`createRequire(__filename)`でプリセットを読み込みます。
 
 ```javascript
 const { createRequire } = require('node:module')
@@ -107,22 +107,22 @@ module.exports = munieru()
 
 ## ⚙️ オプションとカスタマイズ
 
-`.ts`・`.mts`・`.cts` を検査するには `ts: true` を指定します。`eslint.config.mjs` など、対応するどの形式の設定ファイルでも使えます。
+`.ts`・`.mts`・`.cts`を検査するには`ts: true`を指定します。`eslint.config.mjs`など、対応するどの形式の設定ファイルでも使えます。
 
-`npx eslint .` で実行します。JavaScriptにはJSDoc、TypeScriptにはTSDocに対応した検査を適用します。ドキュメントの問題は警告として報告します。TypeScriptの検査に型情報や `tsconfig.json` は不要です。
+`npx eslint .`で実行します。JavaScriptにはJSDoc、TypeScriptにはTSDocに対応した検査を適用します。ドキュメントの問題は警告として報告します。TypeScriptの検査に型情報や`tsconfig.json`は不要です。
 
-`munieru()` の標準の検査対象は `.js`・`.mjs`・`.cjs` です。
+`munieru()`の標準の検査対象は`.js`・`.mjs`・`.cjs`です。
 
 | オプション | 型 | デフォルト | 説明 |
 | --- | --- | --- | --- |
-| `ts` | `boolean` | `false` | TypeScript の構文とルールを有効にします。既定値は `false` です。 |
-| `jsx` | `boolean` | `false` | `.jsx` を有効にします。`ts` が有効な場合は `.tsx` も有効にします。既定値は `false` です。 |
-| `filesJs` | `string[]` | `[]` | JavaScript と JSDoc のルールを適用する追加ファイル。 |
-| `filesTs` | `string[]` | `[]` | `ts` が有効な場合に、TypeScript と TSDoc のルールを適用する追加ファイル。 |
+| `ts` | `boolean` | `false` | TypeScriptの構文とルールを有効にします。既定値は`false`です。 |
+| `jsx` | `boolean` | `false` | `.jsx`を有効にします。`ts`が有効な場合は`.tsx`も有効にします。既定値は`false`です。 |
+| `filesJs` | `string[]` | `[]` | JavaScriptとJSDocのルールを適用する追加ファイル。 |
+| `filesTs` | `string[]` | `[]` | `ts`が有効な場合に、TypeScriptとTSDocのルールを適用する追加ファイル。 |
 
-実行できるサンプルは [JavaScript](example/js/)・[TypeScript](example/ts/)・[JSX](example/jsx/)・[TSX](example/tsx/) を参照してください。
+実行できるサンプルは[JavaScript](example/js/)・[TypeScript](example/ts/)・[JSX](example/jsx/)・[TSX](example/tsx/)を参照してください。
 
-次の設定では、JavaScriptとTypeScriptのルールを独自の拡張子に適用します。パターンは [追加ファイルのサンプル](example/custom/) に対応しています。
+次の設定では、JavaScriptとTypeScriptのルールを独自の拡張子に適用します。パターンは[追加ファイルのサンプル](example/custom/)に対応しています。
 
 ```javascript
 import { munieru } from '@munierujp/eslint-config'
@@ -160,7 +160,7 @@ export default config
 
 ### プリセットを特定のファイルに適用する
 
-`eslint.config.mjs` で `defineConfig()` と `files`・`extends` を使うと、プリセットを `src/` 配下の JavaScript ファイルに絞って適用できます。 [ESLint の設定配列の組み合わせ方](https://eslint.org/docs/latest/use/configure/combine-configs#apply-a-config-array)
+`eslint.config.mjs`で`defineConfig()`と`files`・`extends`を使うと、プリセットを`src/`配下のJavaScriptファイルに絞って適用できます。[ESLintの設定配列の組み合わせ方](https://eslint.org/docs/latest/use/configure/combine-configs#apply-a-config-array)
 
 ```javascript
 import { defineConfig } from 'eslint/config'
@@ -191,7 +191,7 @@ neostandard経由で、[typescript-eslint](https://github.com/typescript-eslint/
 
 ## 🏷️ バッジ
 
-プロジェクトの README にこのバッジを載せると、`@munierujp/eslint-config` を使用していることを示せます。
+プロジェクトのREADMEにこのバッジを載せると、`@munierujp/eslint-config`を使用していることを示せます。
 
 [![ESLint config by Munieru](https://img.shields.io/badge/ESLint-Munieru-4B32C3)](https://github.com/munierujp/eslint-config)
 
