@@ -169,9 +169,13 @@ export default defineConfig([
 
 ## 📂 サンプル
 
-実行できるサンプルは[JavaScript](example/js/)・[TypeScript](example/ts/)・[JSX](example/jsx/)・[TSX](example/tsx/)を参照してください。
+- [JavaScript](example/js/)
+- [TypeScript](example/ts/)
+- [JSX](example/jsx/)
+- [TSX](example/tsx/)
+- [独自拡張子](example/custom/)
 
-次の設定では、JavaScriptとTypeScriptのルールを独自の拡張子に適用します。パターンは[追加ファイルのサンプル](example/custom/)の設定ファイルを基準に指定します。
+次の設定では、JavaScriptとTypeScriptのルールを独自の拡張子に適用します。パターンは設定ファイルの場所を基準に指定します。
 
 ```javascript
 import { munieru } from '@munierujp/eslint-config'

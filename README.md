@@ -169,9 +169,13 @@ export default defineConfig([
 
 ## 📂 Examples
 
-Runnable examples are available for [JavaScript](example/js/), [TypeScript](example/ts/), [JSX](example/jsx/), and [TSX](example/tsx/).
+- [JavaScript](example/js/)
+- [TypeScript](example/ts/)
+- [JSX](example/jsx/)
+- [TSX](example/tsx/)
+- [Custom file extensions](example/custom/)
 
-For example, this configuration applies the JavaScript and TypeScript rules to two custom extensions. The globs are relative to the configuration file in [the custom file patterns example](example/custom/).
+For example, this configuration applies the JavaScript and TypeScript rules to two custom extensions. The globs are relative to the configuration file.
 
 ```javascript
 import { munieru } from '@munierujp/eslint-config'
