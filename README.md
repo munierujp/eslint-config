@@ -37,8 +37,6 @@ pnpm:
 pnpm add -D @munierujp/eslint-config
 ```
 
-Use your existing ESLint installation if it meets the requirements above. The preset includes the plugins.
-
 ## ⚙️ Configuration files
 
 Choose the format of your ESLint configuration file. [ESLint configuration file guide](https://eslint.org/docs/latest/use/configure/configuration-files)

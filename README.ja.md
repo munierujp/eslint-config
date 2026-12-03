@@ -37,8 +37,6 @@ pnpm:
 pnpm add -D @munierujp/eslint-config
 ```
 
-既存のESLintが上記の要件を満たしていれば、そのまま利用できます。プラグインはパッケージに含まれています。
-
 ## ⚙️ 設定ファイル
 
 利用先に合うESLint設定ファイルの形式を選びます。[ESLintの設定ファイルガイド](https://eslint.org/docs/latest/use/configure/configuration-files)
