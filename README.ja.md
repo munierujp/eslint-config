@@ -70,7 +70,7 @@ module.exports = munieru()
 
 ### TypeScript形式の設定ファイル
 
-Node.jsでTypeScript形式の設定ファイルを読み込む標準の手順では、`jiti` 2.2.0以降を使います。[ESLintのTypeScript設定ファイル](https://eslint.org/docs/latest/use/configure/configuration-files#typescript-configuration-files)
+Node.jsでTypeScript形式の設定ファイルを読み込む標準の手順では、[`jiti`](https://github.com/unjs/jiti) 2.2.0以降を使います。[ESLintのTypeScript設定ファイル](https://eslint.org/docs/latest/use/configure/configuration-files#typescript-configuration-files)
 
 ```sh
 npm install -D jiti
@@ -96,7 +96,7 @@ export default munieru()
 
 #### CommonJS
 
-`eslint.config.ts`（`package.json`の`type`が`"commonjs"`または未指定の場合）または`eslint.config.cts`に記述します。`node:module`の`createRequire(__filename)`でプリセットを読み込みます。
+`eslint.config.ts`（`package.json`の`type`が`"commonjs"`または未指定の場合）または`eslint.config.cts`に記述します。`node:module`の[`createRequire(__filename)`](https://nodejs.org/api/module.html#modulecreaterequirefilename)でプリセットを読み込みます。
 
 ```javascript
 const { createRequire } = require('node:module')

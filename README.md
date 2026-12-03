@@ -70,7 +70,7 @@ module.exports = munieru()
 
 ### TypeScript configuration
 
-On Node.js, the default TypeScript config loader uses `jiti` 2.2.0 or later. [ESLint TypeScript configuration files](https://eslint.org/docs/latest/use/configure/configuration-files#typescript-configuration-files)
+On Node.js, the default TypeScript config loader uses [`jiti`](https://github.com/unjs/jiti) 2.2.0 or later. [ESLint TypeScript configuration files](https://eslint.org/docs/latest/use/configure/configuration-files#typescript-configuration-files)
 
 ```sh
 npm install -D jiti
@@ -96,7 +96,7 @@ export default munieru()
 
 #### CommonJS
 
-Use `eslint.config.ts` (if `type` in `package.json` is `"commonjs"` or is omitted) or `eslint.config.cts`. Load the preset with `createRequire(__filename)` from `node:module`.
+Use `eslint.config.ts` (if `type` in `package.json` is `"commonjs"` or is omitted) or `eslint.config.cts`. Load the preset with [`createRequire(__filename)`](https://nodejs.org/api/module.html#modulecreaterequirefilename) from `node:module`.
 
 ```javascript
 const { createRequire } = require('node:module')
