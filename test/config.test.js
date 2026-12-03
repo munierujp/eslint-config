@@ -89,7 +89,7 @@ for (const ts of [false, true]) {
   }
 }
 
-const exampleConfigs = { js: 'js', jsx: 'js', ts: 'ts', tsx: 'ts', html: 'js', custom: 'ts' }
+const exampleConfigs = { js: 'js', jsx: 'js', ts: 'ts', tsx: 'ts', html: 'js' }
 
 for (const [name, extension] of Object.entries(exampleConfigs)) {
   test(`loads and lints the ${name} example with its own config`, async () => {

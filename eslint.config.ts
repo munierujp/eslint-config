@@ -7,15 +7,10 @@ import { munieru } from './index.js'
 export default defineConfig([
   { ignores: ['coverage/**'] },
   {
-    files: [
-      '**/*.{js,mjs,cjs,jsx,ts,mts,cts,tsx}',
-      'example/custom/*.{custom-js,custom-ts}'
-    ],
+    files: ['**/*.{js,mjs,cjs,jsx,ts,mts,cts,tsx}'],
     extends: munieru({
       ts: true,
-      jsx: true,
-      filesJs: ['example/custom/*.custom-js'],
-      filesTs: ['example/custom/*.custom-ts']
+      jsx: true
     })
   },
   {

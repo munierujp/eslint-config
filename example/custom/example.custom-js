@@ -1,3 +1,0 @@
-/** @type {string} */
-const message = 'Hello'
-console.log(message)
