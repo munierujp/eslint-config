@@ -185,14 +185,12 @@ npx eslint example/custom
 
 ## 🧩 使用している設定とプラグイン
 
-| パッケージ | 役割 |
-| --- | --- |
-| [neostandard](https://github.com/neostandard/neostandard) | JavaScript・TypeScriptの基本ルールとコードスタイル。 |
-| [@eslint-community/eslint-plugin-eslint-comments](https://github.com/eslint-community/eslint-plugin-eslint-comments) | ESLintの制御コメントを検査。 |
-| [eslint-plugin-jsdoc](https://github.com/gajus/eslint-plugin-jsdoc) | JavaScriptのJSDocと、TypeScriptのTSDocに対応した検査。 |
-| [eslint-plugin-tsdoc](https://github.com/microsoft/tsdoc/tree/main/eslint-plugin) | TypeScriptのTSDoc構文を検査。 |
-| [eslint-plugin-sonarjs](https://github.com/SonarSource/SonarJS) | バグの候補やコードの複雑さを検査。 |
-| [eslint-plugin-unicorn](https://github.com/sindresorhus/eslint-plugin-unicorn) | ベストプラクティスに関する追加の検査。 |
+- [neostandard](https://github.com/neostandard/neostandard) — JavaScript・TypeScriptの基本ルールとコードスタイル。
+- [@eslint-community/eslint-plugin-eslint-comments](https://github.com/eslint-community/eslint-plugin-eslint-comments) — ESLintの制御コメントを検査。
+- [eslint-plugin-jsdoc](https://github.com/gajus/eslint-plugin-jsdoc) — JavaScriptのJSDocと、TypeScriptのTSDocに対応した検査。
+- [eslint-plugin-tsdoc](https://github.com/microsoft/tsdoc/tree/main/eslint-plugin) — TypeScriptのTSDoc構文を検査。
+- [eslint-plugin-sonarjs](https://github.com/SonarSource/SonarJS) — バグの候補やコードの複雑さを検査。
+- [eslint-plugin-unicorn](https://github.com/sindresorhus/eslint-plugin-unicorn) — ベストプラクティスに関する追加の検査。
 
 ## 🧑‍💻 開発
 
