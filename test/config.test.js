@@ -24,6 +24,7 @@ const createLinter = (overrideConfig = munieru()) => new ESLint({
  */
 const lint = async (linter, source, filePath) => {
   const [result] = await linter.lintText(source, { filePath })
+  assert.ok(result, `ESLint did not return a result for ${filePath}`)
   assert.equal(result.fatalErrorCount, 0, JSON.stringify(result.messages))
   return result
 }
@@ -144,6 +145,7 @@ for (const [language, script] of Object.entries(markdownScripts)) {
   })
 }
 
+/** @type {Record<string, [script: string, unusedVarsRule: string]>} */
 const vueScripts = {
   js: ['<script setup>\nconst unused = 1', 'no-unused-vars'],
   ts: ['<script setup lang="ts">\nconst unused: number = 1', '@typescript-eslint/no-unused-vars']
