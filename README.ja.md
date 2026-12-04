@@ -135,10 +135,49 @@ npm run lint
 
 ## ⚙️ オプションとカスタマイズ
 
-- `ts`（`boolean`、デフォルトは`false`）。TypeScriptの構文とルールを有効にします。
-- `jsx`（`boolean`、デフォルトは`false`）。`.jsx`を有効にします。`ts`が有効な場合は`.tsx`も有効にします。
-- `filesJs`（`string[]`、デフォルトは`[]`）。JavaScriptとJSDocのルールを適用する追加ファイル。
-- `filesTs`（`string[]`、デフォルトは`[]`）。`ts`が有効な場合に、TypeScriptとTSDocのルールを適用する追加ファイル。
+`munieru()`にオプションを渡して、検査対象のファイルや構文を指定できます。
+
+### `ts`
+
+`.ts`・`.mts`・`.cts`ファイルでTypeScriptの構文とルールを有効にします。
+
+| 型 | デフォルト値 |
+| --- | --- |
+| `boolean` | `false` |
+
+[TypeScriptの設定例](example/ts/eslint.config.ts)を参照してください。
+
+### `jsx`
+
+`.jsx`ファイルを検査対象に追加します。`ts: true`の場合は`.tsx`ファイルも検査対象に追加します。
+
+| 型 | デフォルト値 |
+| --- | --- |
+| `boolean` | `false` |
+
+[JSX](example/jsx/eslint.config.js)と[TSX](example/tsx/eslint.config.ts)の設定例を参照してください。
+
+### `filesJs`
+
+JavaScriptとJSDocのルールを適用するファイルをglobパターンで追加します。
+
+| 型 | デフォルト値 |
+| --- | --- |
+| `string[]` | `[]` |
+
+`.html`ファイル内のJavaScriptを検査するには、[HTMLの設定例](example/html/eslint.config.js)を参照してください。
+
+### `filesTs`
+
+TypeScriptとTSDocのルールを適用するファイルをglobパターンで追加します。`ts: true`の場合に有効です。
+
+| 型 | デフォルト値 |
+| --- | --- |
+| `string[]` | `[]` |
+
+`.vue`ファイル内のTypeScriptを検査するには、[Vue（TypeScript）の設定例](example/vue/ts/eslint.config.js)を参照してください。
+
+### ルールの上書きとファイルの除外
 
 ルールの上書きや除外パターンの追加には、独自のFlat Configを組み合わせます。ルールを上書きする設定は`...munieru()`の後に配置してください。
 

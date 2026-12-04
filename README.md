@@ -135,10 +135,49 @@ npm run lint
 
 ## ⚙️ Options and customization
 
-- `ts` (`boolean`, default `false`). Enable TypeScript syntax and rules.
-- `jsx` (`boolean`, default `false`). Enable `.jsx` and, when `ts` is enabled, `.tsx`.
-- `filesJs` (`string[]`, default `[]`). Additional files to which JavaScript and JSDoc rules apply.
-- `filesTs` (`string[]`, default `[]`). Additional files for TypeScript and TSDoc rules when `ts` is enabled.
+Pass options to `munieru()` to configure which files and syntax to lint.
+
+### `ts`
+
+Enables TypeScript syntax and rules for `.ts`, `.mts`, and `.cts` files.
+
+| Type | Default |
+| --- | --- |
+| `boolean` | `false` |
+
+See the [TypeScript configuration example](example/ts/eslint.config.ts).
+
+### `jsx`
+
+Enables linting for `.jsx` files. With `ts: true`, also enables linting for `.tsx` files.
+
+| Type | Default |
+| --- | --- |
+| `boolean` | `false` |
+
+See the [JSX](example/jsx/eslint.config.js) and [TSX](example/tsx/eslint.config.ts) configuration examples.
+
+### `filesJs`
+
+Adds glob patterns for files that should receive JavaScript and JSDoc rules.
+
+| Type | Default |
+| --- | --- |
+| `string[]` | `[]` |
+
+See the [HTML configuration example](example/html/eslint.config.js) for how to lint JavaScript inside `.html` files.
+
+### `filesTs`
+
+Adds glob patterns for files that should receive TypeScript and TSDoc rules. This option takes effect when `ts: true`.
+
+| Type | Default |
+| --- | --- |
+| `string[]` | `[]` |
+
+See the [Vue with TypeScript configuration example](example/vue/ts/eslint.config.js) for how to lint TypeScript inside `.vue` files.
+
+### Override rules and ignore files
 
 Append your own flat configs after `...munieru()` to override rules or add ignore patterns.
 
