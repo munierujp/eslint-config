@@ -13,7 +13,7 @@ ESLint flat config by Munieru
 
 ## ✨ Concept
 
-- Uses [neostandard](https://github.com/neostandard/neostandard) for consistent JavaScript and TypeScript style, and adds recommended plugin rules to catch potential bugs and check documentation comments.
+- Combines the [ESLint Recommended](https://github.com/eslint-recommended) presets with [neostandard](https://github.com/neostandard/neostandard) for consistent JavaScript and TypeScript style, bug checks, and documentation checks.
 - Supports the latest JavaScript syntax available in ESLint and relaxes selected rules where flexibility helps readability.
 
 ## ✅ Requirements
@@ -237,10 +237,9 @@ npx eslint example/vue/ts
 
 ## 🧩 Included configs and plugins
 
+- [@eslint-recommended/eslint-config](https://www.npmjs.com/package/@eslint-recommended/eslint-config) — JavaScript recommended rules, including ESLint directive and JSDoc checks.
+- [@eslint-recommended/eslint-config-typescript](https://www.npmjs.com/package/@eslint-recommended/eslint-config-typescript) — JavaScript and TypeScript recommended rules when `ts` is enabled, including TSDoc checks.
 - [neostandard](https://github.com/neostandard/neostandard) — Base JavaScript / TypeScript rules and code style.
-- [@eslint-community/eslint-plugin-eslint-comments](https://github.com/eslint-community/eslint-plugin-eslint-comments) — Checks for ESLint directive comments.
-- [eslint-plugin-jsdoc](https://github.com/gajus/eslint-plugin-jsdoc) — JSDoc checks for JavaScript and TSDoc-compatible checks for TypeScript.
-- [eslint-plugin-tsdoc](https://tsdoc.org/pages/packages/eslint-plugin-tsdoc/) — TSDoc syntax checks for TypeScript.
 - [eslint-plugin-sonarjs](https://github.com/SonarSource/SonarJS) — Checks for potential bugs and code complexity.
 - [eslint-plugin-unicorn](https://github.com/sindresorhus/eslint-plugin-unicorn) — Additional best-practice checks.
 
