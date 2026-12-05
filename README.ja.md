@@ -13,7 +13,7 @@
 
 ## ✨ コンセプト
 
-- [neostandard](https://github.com/neostandard/neostandard)をベースにJavaScript・TypeScriptのコードスタイルを揃え、プラグインの推奨ルールでバグの候補やドキュメントコメントをチェックします。
+- [ESLint Recommended](https://github.com/eslint-recommended)と[neostandard](https://github.com/neostandard/neostandard)を組み合わせ、JavaScript・TypeScriptのコードスタイルを揃えながら、バグの候補やドキュメントコメントをチェックします。
 - ESLintが対応する最新のJavaScript構文を使えるようにし、書き方に選択肢を残すほうが読みやすい場面では、一部のルールを緩和します。
 
 ## ✅ 動作要件
@@ -237,10 +237,8 @@ npx eslint example/vue/ts
 
 ## 🧩 使用している設定とプラグイン
 
+- [@eslint-recommended/eslint-config-typescript](https://www.npmjs.com/package/@eslint-recommended/eslint-config-typescript) — JavaScriptの推奨ルール、ESLintの制御コメントとJSDocの検査。`ts`を有効にするとTypeScriptの推奨ルールとTSDocの検査も適用。
 - [neostandard](https://github.com/neostandard/neostandard) — JavaScript・TypeScriptの基本ルールとコードスタイル。
-- [@eslint-community/eslint-plugin-eslint-comments](https://github.com/eslint-community/eslint-plugin-eslint-comments) — ESLintの制御コメントを検査。
-- [eslint-plugin-jsdoc](https://github.com/gajus/eslint-plugin-jsdoc) — JavaScriptのJSDocと、TypeScriptのTSDocに対応した検査。
-- [eslint-plugin-tsdoc](https://tsdoc.org/pages/packages/eslint-plugin-tsdoc/) — TypeScriptのTSDoc構文を検査。
 - [eslint-plugin-sonarjs](https://github.com/SonarSource/SonarJS) — バグの候補やコードの複雑さを検査。
 - [eslint-plugin-unicorn](https://github.com/sindresorhus/eslint-plugin-unicorn) — ベストプラクティスに関する追加の検査。
 

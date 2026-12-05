@@ -173,6 +173,19 @@ test('accepts syntax newer than ES2022', async () => {
   assert.deepEqual(result.messages, [])
 })
 
+test('enables recommended rules for JavaScript and TypeScript', async () => {
+  const unsafeChain = 'console.log((globalThis.value?.items).length)\n'
+  const typescript = createLinter(munieru({ ts: true }))
+
+  for (const linter of [createLinter(), typescript]) {
+    const result = await lint(linter, unsafeChain, 'sample.js')
+    assert.ok(ruleIds(result).includes('no-unsafe-optional-chaining'))
+  }
+
+  const result = await lint(typescript, 'export type Value = any\n', 'sample.ts')
+  assert.ok(ruleIds(result).includes('@typescript-eslint/no-explicit-any'))
+})
+
 test('validates JSDoc in JavaScript without running TSDoc rules', async () => {
   const result = await lint(createLinter(), '/** @type {string} */\nconst message = 1\nconsole.log(message)\n', 'sample.js')
   assert.deepEqual(result.messages, [])
@@ -233,6 +246,15 @@ test('applies JavaScript and JSDoc rules to additional files', async () => {
   const ids = ruleIds(invalid)
   assert.ok(ids.includes('jsdoc/no-undefined-types'))
   assert.ok(ids.includes('no-unused-vars'))
+})
+
+test('treats TypeScript extensions explicitly matched by filesJs as JavaScript when ts is off', async () => {
+  const linter = createLinter(munieru({ filesJs: ['**/*.cts'] }))
+  const config = await linter.calculateConfigForFile('sample.cts')
+
+  assert.equal(config.plugins['@typescript-eslint'], undefined)
+  const result = await lint(linter, 'const unused = 1\n', 'sample.cts')
+  assert.ok(ruleIds(result).includes('no-unused-vars'))
 })
 
 test('applies TypeScript and TSDoc rules to additional files', async () => {
