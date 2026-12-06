@@ -60,38 +60,44 @@ const samples = {
   tsx: "const message: string = 'Hello'\nconst element = <div>{message}</div>\nconsole.log(element)\n"
 }
 
-for (const jsx of [false, true]) {
-  test(`checks the standard file extensions with jsx=${jsx}`, async () => {
-    const config = createLinter(munieru(jsx ? { jsx } : undefined))
-    const enabled = new Set(['js', 'mjs', 'cjs', 'ts', 'mts', 'cts', ...(jsx ? ['jsx', 'tsx'] : [])])
+test('checks JavaScript, TypeScript, JSX, and TSX files by default', async () => {
+  const linter = createLinter()
 
-    for (const [extension, source] of Object.entries(samples)) {
-      const filename = `sample.${extension}`
-      if (enabled.has(extension)) {
-        const valid = await lint(config, source, filename)
-        assert.deepEqual(valid.messages, [])
-        const invalid = await lint(config, 'const unused = 1\n', filename)
-        const unusedVars = ['ts', 'mts', 'cts', 'tsx'].includes(extension)
-          ? '@typescript-eslint/no-unused-vars'
-          : 'no-unused-vars'
-        assert.ok(ruleIds(invalid).includes(unusedVars))
-      } else {
-        assert.equal(await config.calculateConfigForFile(filename), undefined)
-      }
-    }
-  })
-}
+  for (const [extension, source] of Object.entries(samples)) {
+    const filename = `sample.${extension}`
+    const valid = await lint(linter, source, filename)
+    assert.deepEqual(valid.messages, [])
+    const invalid = await lint(linter, 'const unused = 1\n', filename)
+    const unusedVars = ['ts', 'mts', 'cts', 'tsx'].includes(extension)
+      ? '@typescript-eslint/no-unused-vars'
+      : 'no-unused-vars'
+    assert.ok(ruleIds(invalid).includes(unusedVars))
+  }
+})
 
 test('can use global ignores to exclude standard TypeScript file extensions', async () => {
   const linter = createLinter([
     { ignores: ['**/*.{ts,mts,cts,tsx}'] },
-    ...munieru({ jsx: true })
+    ...munieru()
   ])
 
   for (const extension of ['ts', 'mts', 'cts', 'tsx']) {
     assert.equal(await linter.calculateConfigForFile(`sample.${extension}`), undefined)
   }
   const result = await lint(linter, samples.jsx, 'sample.jsx')
+  assert.deepEqual(result.messages, [])
+})
+
+test('can use global ignores to exclude JSX and TSX files', async () => {
+  const linter = createLinter([
+    { ignores: ['**/*.{jsx,tsx}'] },
+    ...munieru()
+  ])
+
+  for (const extension of ['jsx', 'tsx']) {
+    assert.equal(await linter.calculateConfigForFile(`sample.${extension}`), undefined)
+  }
+  const result = await lint(linter, samples.ts, 'sample.ts')
   assert.deepEqual(result.messages, [])
 })
 

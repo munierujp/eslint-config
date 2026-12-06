@@ -115,7 +115,7 @@ module.exports = munieru()
 npx eslint .
 ```
 
-`@munierujp/eslint-config`の標準の検査対象は`.js`・`.mjs`・`.cjs`・`.ts`・`.mts`・`.cts`です。TypeScriptの検査に`tsconfig.json`は不要です。[TypeScriptの設定例](example/ts/eslint.config.ts)を参照してください。
+`@munierujp/eslint-config`の標準の検査対象は`.js`・`.mjs`・`.cjs`・`.jsx`・`.ts`・`.mts`・`.cts`・`.tsx`です。TypeScriptの検査に`tsconfig.json`は不要です。[TypeScriptの設定例](example/ts/eslint.config.ts)を参照してください。
 
 npmスクリプトとして実行するには、`package.json`の`scripts`に`lint`を追加します。
 
@@ -135,17 +135,7 @@ npm run lint
 
 ## ⚙️ オプションとカスタマイズ
 
-`munieru()`にオプションを渡して、検査対象のファイルや構文を指定できます。
-
-### `jsx`
-
-`.jsx`・`.tsx`ファイルを検査対象に追加します。
-
-| 型 | デフォルト値 |
-| --- | --- |
-| `boolean` | `false` |
-
-[JSX](example/jsx/eslint.config.js)と[TSX](example/tsx/eslint.config.ts)の設定例を参照してください。
+`munieru()`にオプションを渡して、検査対象のファイルパターンを追加できます。
 
 ### `filesJs`
 
@@ -199,15 +189,15 @@ export default defineConfig([
 ])
 ```
 
-## `ts`オプションがあるバージョンからの移行
+## `ts`・`jsx`オプションがあるバージョンからの移行
 
-`munieru()`に渡すオプションから`ts`を削除してください。TypeScriptファイルを意図的に除外する場合は、グローバルな除外パターンを追加します。標準外の拡張子を引き続きTypeScriptの設定対象から外すには、対応する`filesTs`のパターンを削除してください。
+`munieru()`に渡すオプションから`ts`と`jsx`を削除してください。従来の既定の検査範囲に戻すには、新しく対象になった拡張子をグローバルな除外パターンに指定します。JSXとTSXだけを除外する場合は`**/*.{jsx,tsx}`を指定します。標準外の拡張子を引き続きTypeScriptの設定対象から外すには、対応する`filesTs`のパターンを削除してください。
 
 ```javascript
 import { munieru } from '@munierujp/eslint-config'
 
 export default [
-  { ignores: ['**/*.{ts,mts,cts,tsx}'] },
+  { ignores: ['**/*.{jsx,ts,mts,cts,tsx}'] },
   ...munieru()
 ]
 ```

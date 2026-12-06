@@ -11,16 +11,11 @@ export interface Options {
    * @defaultValue `[]`
    */
   filesTs?: string[]
-  /**
-   * Enable .jsx and .tsx.
-   * @defaultValue `false`
-   */
-  jsx?: boolean
 }
 
 /**
  * Create a flat config. Place framework parser configs after the returned configs.
- * @param options - File patterns and JSX configuration.
+ * @param options - Additional file patterns.
  * @returns The flat config array.
  */
 export function munieru (options?: Options): Linter.Config[]

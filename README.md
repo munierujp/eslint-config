@@ -115,7 +115,7 @@ Run ESLint from your project root.
 npx eslint .
 ```
 
-By default, `@munierujp/eslint-config` lints `.js`, `.mjs`, `.cjs`, `.ts`, `.mts`, and `.cts`. TypeScript linting works without a `tsconfig.json`. See the [TypeScript configuration example](example/ts/eslint.config.ts).
+By default, `@munierujp/eslint-config` lints `.js`, `.mjs`, `.cjs`, `.jsx`, `.ts`, `.mts`, `.cts`, and `.tsx`. TypeScript linting works without a `tsconfig.json`. See the [TypeScript configuration example](example/ts/eslint.config.ts).
 
 To run ESLint as an npm script, add a `lint` entry to `scripts` in `package.json`.
 
@@ -135,17 +135,7 @@ npm run lint
 
 ## ⚙️ Options and customization
 
-Pass options to `munieru()` to configure which files and syntax to lint.
-
-### `jsx`
-
-Enables linting for `.jsx` and `.tsx` files.
-
-| Type | Default |
-| --- | --- |
-| `boolean` | `false` |
-
-See the [JSX](example/jsx/eslint.config.js) and [TSX](example/tsx/eslint.config.ts) configuration examples.
+Pass options to `munieru()` to add file patterns.
 
 ### `filesJs`
 
@@ -199,15 +189,15 @@ export default defineConfig([
 ])
 ```
 
-## Upgrading from a version with the `ts` option
+## Upgrading from a version with the `ts` and `jsx` options
 
-Remove `ts` from options passed to `munieru()`. For projects that intentionally exclude TypeScript files, add a global ignore pattern. Remove any `filesTs` patterns for custom extensions you want to keep outside the TypeScript configuration.
+Remove `ts` and `jsx` from options passed to `munieru()`. To keep the previous default file types, add a global ignore pattern for the newly included extensions. To exclude JSX and TSX only, use `**/*.{jsx,tsx}` instead. Remove any `filesTs` patterns for custom extensions you want to keep outside the TypeScript configuration.
 
 ```javascript
 import { munieru } from '@munierujp/eslint-config'
 
 export default [
-  { ignores: ['**/*.{ts,mts,cts,tsx}'] },
+  { ignores: ['**/*.{jsx,ts,mts,cts,tsx}'] },
   ...munieru()
 ]
 ```

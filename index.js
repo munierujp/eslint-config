@@ -7,13 +7,13 @@ import unicorn from 'eslint-plugin-unicorn'
 import { neostandard } from 'neostandard'
 
 /**
- * @param {import('./index.d.ts').Options} [options] - Options for file matching and JSX support.
+ * @param {import('./index.d.ts').Options} [options] - Options for file matching.
  * @returns {import('eslint').Linter.Config[]} A flat config array to combine with the project's ESLint configuration.
  */
-export function munieru ({ filesJs = [], filesTs = [], jsx = false } = {}) {
-  const jsFiles = ['**/*.{js,mjs,cjs}', ...(jsx ? ['**/*.jsx'] : []), ...filesJs]
-  const tsFiles = ['**/*.{ts,mts,cts}', ...(jsx ? ['**/*.tsx'] : []), ...filesTs]
-  const standard = neostandard({ ts: true, files: filesJs, filesTs: tsFiles, noJsx: !jsx }).map(config => {
+export function munieru ({ filesJs = [], filesTs = [] } = {}) {
+  const jsFiles = ['**/*.{js,mjs,cjs,jsx}', ...filesJs]
+  const tsFiles = ['**/*.{ts,mts,cts,tsx}', ...filesTs]
+  const standard = neostandard({ ts: true, files: filesJs, filesTs: tsFiles }).map(config => {
     if (!config.plugins?.['@typescript-eslint']) return config
 
     // The recommended preset owns the TypeScript parser and plugin. Keep neostandard's rules.
