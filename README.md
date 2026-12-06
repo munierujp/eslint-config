@@ -13,7 +13,7 @@ ESLint flat config by Munieru
 
 ## ✨ Concept
 
-- Combines [ESLint Recommended](https://github.com/eslint-recommended) with [neostandard](https://github.com/neostandard/neostandard) for consistent JavaScript and TypeScript style, bug checks, and documentation checks.
+- Combines [@eslint-recommended/eslint-config-typescript](https://www.npmjs.com/package/@eslint-recommended/eslint-config-typescript) with [neostandard](https://github.com/neostandard/neostandard) for consistent JavaScript and TypeScript style, bug checks, and documentation checks.
 - Supports the latest JavaScript syntax available in ESLint and relaxes selected rules where flexibility helps readability.
 
 ## ✅ Requirements
@@ -187,19 +187,6 @@ export default defineConfig([
     extends: munieru()
   }
 ])
-```
-
-## Upgrading from a version with the `ts` and `jsx` options
-
-Remove `ts` and `jsx` from options passed to `munieru()`. To keep the previous default file types, add a global ignore pattern for the newly included extensions. To exclude JSX and TSX only, use `**/*.{jsx,tsx}` instead. Remove any `filesTs` patterns for custom extensions you want to keep outside the TypeScript configuration.
-
-```javascript
-import { munieru } from '@munierujp/eslint-config'
-
-export default [
-  { ignores: ['**/*.{jsx,ts,mts,cts,tsx}'] },
-  ...munieru()
-]
 ```
 
 ## 📂 Examples

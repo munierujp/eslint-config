@@ -16,7 +16,8 @@ export function munieru ({ filesJs = [], filesTs = [] } = {}) {
   const standard = neostandard({ ts: true, files: filesJs, filesTs: tsFiles }).map(config => {
     if (!config.plugins?.['@typescript-eslint']) return config
 
-    // The recommended preset owns the TypeScript parser and plugin. Keep neostandard's rules.
+    // ESLint rejects duplicate plugin registrations when the presets resolve different plugin instances.
+    // Use the recommended preset's TypeScript plugin and parser while keeping neostandard's rules.
     const plugins = { ...config.plugins }
     const languageOptions = { ...config.languageOptions }
     delete plugins['@typescript-eslint']

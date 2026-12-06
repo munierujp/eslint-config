@@ -13,7 +13,7 @@
 
 ## ✨ コンセプト
 
-- [ESLint Recommended](https://github.com/eslint-recommended)と[neostandard](https://github.com/neostandard/neostandard)を組み合わせ、JavaScript・TypeScriptのコードスタイルを揃えながら、バグの候補やドキュメントコメントをチェックします。
+- [@eslint-recommended/eslint-config-typescript](https://www.npmjs.com/package/@eslint-recommended/eslint-config-typescript)と[neostandard](https://github.com/neostandard/neostandard)を組み合わせ、JavaScript・TypeScriptのコードスタイルを揃えながら、バグの候補やドキュメントコメントをチェックします。
 - ESLintが対応する最新のJavaScript構文を使えるようにし、書き方に選択肢を残すほうが読みやすい場面では、一部のルールを緩和します。
 
 ## ✅ 動作要件
@@ -187,19 +187,6 @@ export default defineConfig([
     extends: munieru()
   }
 ])
-```
-
-## `ts`・`jsx`オプションがあるバージョンからの移行
-
-`munieru()`に渡すオプションから`ts`と`jsx`を削除してください。従来の既定の検査範囲に戻すには、新しく対象になった拡張子をグローバルな除外パターンに指定します。JSXとTSXだけを除外する場合は`**/*.{jsx,tsx}`を指定します。標準外の拡張子を引き続きTypeScriptの設定対象から外すには、対応する`filesTs`のパターンを削除してください。
-
-```javascript
-import { munieru } from '@munierujp/eslint-config'
-
-export default [
-  { ignores: ['**/*.{jsx,ts,mts,cts,tsx}'] },
-  ...munieru()
-]
 ```
 
 ## 📂 サンプル
