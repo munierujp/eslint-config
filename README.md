@@ -218,7 +218,7 @@ npx eslint example/vue/ts
 ## 🧩 Included configs and plugins
 
 - [@eslint-recommended/eslint-config-typescript](https://www.npmjs.com/package/@eslint-recommended/eslint-config-typescript) — Recommended JavaScript and TypeScript rules, including ESLint directive, JSDoc, and TSDoc checks.
-- [neostandard](https://github.com/neostandard/neostandard) — Base JavaScript / TypeScript rules and code style.
+- [neostandard](https://github.com/neostandard/neostandard) — Code style for JavaScript and TypeScript.
 - [eslint-plugin-sonarjs](https://github.com/SonarSource/SonarJS) — Checks for potential bugs and code complexity.
 - [eslint-plugin-unicorn](https://github.com/sindresorhus/eslint-plugin-unicorn) — Additional best-practice checks.
 

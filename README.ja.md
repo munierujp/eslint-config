@@ -218,7 +218,7 @@ npx eslint example/vue/ts
 ## 🧩 使用している設定とプラグイン
 
 - [@eslint-recommended/eslint-config-typescript](https://www.npmjs.com/package/@eslint-recommended/eslint-config-typescript) — JavaScript・TypeScriptの推奨ルールと、ESLintの制御コメント・JSDoc・TSDocの検査。
-- [neostandard](https://github.com/neostandard/neostandard) — JavaScript・TypeScriptの基本ルールとコードスタイル。
+- [neostandard](https://github.com/neostandard/neostandard) — JavaScript・TypeScriptのコードスタイル。
 - [eslint-plugin-sonarjs](https://github.com/SonarSource/SonarJS) — バグの候補やコードの複雑さを検査。
 - [eslint-plugin-unicorn](https://github.com/sindresorhus/eslint-plugin-unicorn) — ベストプラクティスに関する追加の検査。
 

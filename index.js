@@ -13,25 +13,15 @@ import { neostandard } from 'neostandard'
 export function munieru ({ filesJs = [], filesTs = [] } = {}) {
   const jsFiles = ['**/*.{js,mjs,cjs,jsx}', ...filesJs]
   const tsFiles = ['**/*.{ts,mts,cts,tsx}', ...filesTs]
-  const standard = neostandard({ ts: true, files: filesJs, filesTs: tsFiles }).map(config => {
-    if (!config.plugins?.['@typescript-eslint']) return config
-
-    // ESLint rejects duplicate plugin registrations when the presets resolve different plugin instances.
-    // Use the recommended preset's TypeScript plugin and parser while keeping neostandard's rules.
-    const plugins = { ...config.plugins }
-    const languageOptions = { ...config.languageOptions }
-    delete plugins['@typescript-eslint']
-    delete languageOptions['parser']
-    return { ...config, plugins, languageOptions }
-  })
 
   return defineConfig([
     {
       name: '@munierujp/eslint-config/base',
       files: [...jsFiles, ...tsFiles],
       extends: [
+        ...neostandard({ files: [...filesJs, ...tsFiles] }),
+        // Apply TypeScript rule overrides after neostandard's rules.
         ...recommended({ filesJs, filesTs }),
-        ...standard,
         sonarjs.configs.recommended,
         unicorn.configs.recommended
       ],

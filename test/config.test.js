@@ -187,9 +187,15 @@ test('accepts syntax newer than ES2022', async () => {
 test('enables recommended rules for JavaScript and TypeScript', async () => {
   const linter = createLinter()
   const js = await lint(linter, 'console.log((globalThis.value?.items).length)\n', 'sample.js')
-  const ts = await lint(linter, 'export type Value = any\n', 'sample.ts')
+  const ts = await lint(linter, 'export type Value = any;\n', 'sample.ts')
   assert.ok(ruleIds(js).includes('no-unsafe-optional-chaining'))
   assert.ok(ruleIds(ts).includes('@typescript-eslint/no-explicit-any'))
+  assert.ok(ruleIds(ts).includes('@stylistic/semi'))
+})
+
+test('reports unused function parameters in TypeScript', async () => {
+  const result = await lint(createLinter(), 'export const toValue = (unused: string): number => 1\n', 'sample.ts')
+  assert.ok(ruleIds(result).includes('@typescript-eslint/no-unused-vars'))
 })
 
 test('validates JSDoc in JavaScript without running TSDoc rules', async () => {
