@@ -1,3 +1,3 @@
 import { munieru } from '@munierujp/eslint-config'
 
-export default munieru({ ts: true })
+export default munieru()

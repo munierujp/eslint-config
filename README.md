@@ -13,7 +13,8 @@ ESLint flat config by Munieru
 
 ## ✨ Concept
 
-- Uses [neostandard](https://github.com/neostandard/neostandard) for consistent JavaScript and TypeScript style, and adds recommended plugin rules to catch potential bugs and check documentation comments.
+- Uses [@eslint-recommended/eslint-config-typescript](https://www.npmjs.com/package/@eslint-recommended/eslint-config-typescript) for JavaScript and TypeScript checks.
+- Uses [neostandard](https://github.com/neostandard/neostandard) for JavaScript and JSX style.
 - Supports the latest JavaScript syntax available in ESLint and relaxes selected rules where flexibility helps readability.
 
 ## ✅ Requirements
@@ -115,7 +116,7 @@ Run ESLint from your project root.
 npx eslint .
 ```
 
-By default, `@munierujp/eslint-config` lints `.js`, `.mjs`, and `.cjs`.
+By default, `@munierujp/eslint-config` lints `.js`, `.mjs`, `.cjs`, `.jsx`, `.ts`, `.mts`, `.cts`, and `.tsx`. TypeScript linting works without a `tsconfig.json`. See the [TypeScript configuration example](example/ts/eslint.config.ts).
 
 To run ESLint as an npm script, add a `lint` entry to `scripts` in `package.json`.
 
@@ -135,27 +136,7 @@ npm run lint
 
 ## ⚙️ Options and customization
 
-Pass options to `munieru()` to configure which files and syntax to lint.
-
-### `ts`
-
-Enables TypeScript syntax and rules for `.ts`, `.mts`, and `.cts` files.
-
-| Type | Default |
-| --- | --- |
-| `boolean` | `false` |
-
-See the [TypeScript configuration example](example/ts/eslint.config.ts).
-
-### `jsx`
-
-Enables linting for `.jsx` files. With `ts: true`, also enables linting for `.tsx` files.
-
-| Type | Default |
-| --- | --- |
-| `boolean` | `false` |
-
-See the [JSX](example/jsx/eslint.config.js) and [TSX](example/tsx/eslint.config.ts) configuration examples.
+Pass options to `munieru()` to add file patterns.
 
 ### `filesJs`
 
@@ -169,7 +150,7 @@ See the [HTML configuration example](example/html/eslint.config.js) for how to l
 
 ### `filesTs`
 
-Adds glob patterns for files that should receive TypeScript and TSDoc rules. This option takes effect when `ts: true`.
+Adds glob patterns for files that should receive TypeScript and TSDoc rules.
 
 | Type | Default |
 | --- | --- |
@@ -186,7 +167,7 @@ import { munieru } from '@munierujp/eslint-config'
 
 const config = [
   { ignores: ['dist/**'] },
-  ...munieru({ ts: true }),
+  ...munieru(),
   { files: ['**/*.ts'], rules: { 'no-console': 'warn' } }
 ]
 
@@ -237,10 +218,8 @@ npx eslint example/vue/ts
 
 ## 🧩 Included configs and plugins
 
-- [neostandard](https://github.com/neostandard/neostandard) — Base JavaScript / TypeScript rules and code style.
-- [@eslint-community/eslint-plugin-eslint-comments](https://github.com/eslint-community/eslint-plugin-eslint-comments) — Checks for ESLint directive comments.
-- [eslint-plugin-jsdoc](https://github.com/gajus/eslint-plugin-jsdoc) — JSDoc checks for JavaScript and TSDoc-compatible checks for TypeScript.
-- [eslint-plugin-tsdoc](https://tsdoc.org/pages/packages/eslint-plugin-tsdoc/) — TSDoc syntax checks for TypeScript.
+- [@eslint-recommended/eslint-config-typescript](https://www.npmjs.com/package/@eslint-recommended/eslint-config-typescript) — Recommended JavaScript and TypeScript rules, including ESLint directive, JSDoc, and TSDoc checks.
+- [neostandard](https://github.com/neostandard/neostandard) — Code style for JavaScript and JSX.
 - [eslint-plugin-sonarjs](https://github.com/SonarSource/SonarJS) — Checks for potential bugs and code complexity.
 - [eslint-plugin-unicorn](https://github.com/sindresorhus/eslint-plugin-unicorn) — Additional best-practice checks.
 

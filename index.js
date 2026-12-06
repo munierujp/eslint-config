@@ -1,30 +1,25 @@
 // @ts-check
 
-import comments from '@eslint-community/eslint-plugin-eslint-comments/configs'
+import { recommended } from '@eslint-recommended/eslint-config-typescript'
 import { defineConfig } from 'eslint/config'
-import jsdoc from 'eslint-plugin-jsdoc'
 import sonarjs from 'eslint-plugin-sonarjs'
-import tsdoc from 'eslint-plugin-tsdoc'
 import unicorn from 'eslint-plugin-unicorn'
 import { neostandard } from 'neostandard'
 
 /**
- * @param {import('./index.d.ts').Options} [options] - Options for file matching, TypeScript, and JSX support.
+ * @param {import('./index.d.ts').Options} [options] - Options for file matching.
  * @returns {import('eslint').Linter.Config[]} A flat config array to combine with the project's ESLint configuration.
  */
-export function munieru ({ filesJs = [], filesTs = [], ts = false, jsx = false } = {}) {
-  const jsFiles = ['**/*.{js,mjs,cjs}', ...(jsx ? ['**/*.jsx'] : []), ...filesJs]
-  const tsFiles = ts
-    ? ['**/*.{ts,mts,cts}', ...(jsx ? ['**/*.tsx'] : []), ...filesTs]
-    : []
-
+export function munieru ({ filesJs = [], filesTs = [] } = {}) {
+  const jsFiles = ['**/*.{js,mjs,cjs,jsx}', ...filesJs]
+  const tsFiles = ['**/*.{ts,mts,cts,tsx}', ...filesTs]
   return defineConfig([
     {
       name: '@munierujp/eslint-config/base',
       files: [...jsFiles, ...tsFiles],
       extends: [
-        ...neostandard({ ts, files: filesJs, filesTs: tsFiles, noJsx: !jsx }),
-        comments.recommended,
+        ...recommended({ filesJs, filesTs }),
+        ...neostandard({ files: filesJs }),
         sonarjs.configs.recommended,
         unicorn.configs.recommended
       ],
@@ -57,27 +52,14 @@ export function munieru ({ filesJs = [], filesTs = [], ts = false, jsx = false }
       }
     },
     {
-      name: '@munierujp/eslint-config/jsdoc',
-      files: jsFiles,
-      extends: [jsdoc.configs['flat/recommended']]
-    },
-    ...(ts
-      ? [{
-          name: '@munierujp/eslint-config/tsdoc',
-          files: tsFiles,
-          extends: [jsdoc.configs['flat/recommended-tsdoc']],
-          plugins: { tsdoc },
-          rules: { 'tsdoc/syntax': /** @type {const} */ ('warn') }
-        }]
-      : []),
-    {
       name: '@munierujp/eslint-config/commonjs',
-      files: [ts ? '**/*.{cjs,cts}' : '**/*.cjs'],
-      // Override neostandard's module setting to parse these files as CommonJS.
+      files: ['**/*.{cjs,cts}'],
+      // Keep CommonJS parsing after applying the presets.
       languageOptions: { sourceType: 'commonjs' },
       rules: {
         // Allow CommonJS files to keep using CommonJS syntax.
-        'unicorn/prefer-module': 'off'
+        'unicorn/prefer-module': 'off',
+        '@typescript-eslint/no-require-imports': 'off'
       }
     }
   ])

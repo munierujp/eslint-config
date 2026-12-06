@@ -8,10 +8,7 @@ export default defineConfig([
   { ignores: ['coverage/**'] },
   {
     files: ['**/*.{js,mjs,cjs,jsx,ts,mts,cts,tsx}'],
-    extends: munieru({
-      ts: true,
-      jsx: true
-    })
+    extends: munieru()
   },
   {
     files: ['**/*.json'],
