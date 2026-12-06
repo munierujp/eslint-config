@@ -90,7 +90,7 @@ test('can use global ignores to exclude standard TypeScript file extensions', as
 
 test('applies neostandard style rules to JavaScript and JSX', async () => {
   const linter = createLinter(munieru({
-    filesJs: ['**/*.custom-js', '**/*.ts', '**/*.custom-ts'],
+    filesJs: ['**/*.custom-js'],
     filesTs: ['**/*.custom-ts']
   }))
 

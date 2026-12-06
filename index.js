@@ -19,8 +19,7 @@ export function munieru ({ filesJs = [], filesTs = [] } = {}) {
       files: [...jsFiles, ...tsFiles],
       extends: [
         ...recommended({ filesJs, filesTs }),
-        // TypeScript takes precedence when filesJs also matches a TypeScript file.
-        ...neostandard({ files: filesJs, ignores: tsFiles }),
+        ...neostandard({ files: filesJs }),
         sonarjs.configs.recommended,
         unicorn.configs.recommended
       ],
