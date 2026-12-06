@@ -9,7 +9,6 @@ export default defineConfig([
   {
     files: ['**/*.{js,mjs,cjs,jsx,ts,mts,cts,tsx}'],
     extends: munieru({
-      ts: true,
       jsx: true
     })
   },

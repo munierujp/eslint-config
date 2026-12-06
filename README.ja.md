@@ -13,7 +13,7 @@
 
 ## ✨ コンセプト
 
-- [neostandard](https://github.com/neostandard/neostandard)をベースにJavaScript・TypeScriptのコードスタイルを揃え、プラグインの推奨ルールでバグの候補やドキュメントコメントをチェックします。
+- [ESLint Recommended](https://github.com/eslint-recommended)と[neostandard](https://github.com/neostandard/neostandard)を組み合わせ、JavaScript・TypeScriptのコードスタイルを揃えながら、バグの候補やドキュメントコメントをチェックします。
 - ESLintが対応する最新のJavaScript構文を使えるようにし、書き方に選択肢を残すほうが読みやすい場面では、一部のルールを緩和します。
 
 ## ✅ 動作要件
@@ -115,7 +115,7 @@ module.exports = munieru()
 npx eslint .
 ```
 
-`@munierujp/eslint-config`の標準の検査対象は`.js`・`.mjs`・`.cjs`です。
+`@munierujp/eslint-config`の標準の検査対象は`.js`・`.mjs`・`.cjs`・`.ts`・`.mts`・`.cts`です。TypeScriptの検査に`tsconfig.json`は不要です。[TypeScriptの設定例](example/ts/eslint.config.ts)を参照してください。
 
 npmスクリプトとして実行するには、`package.json`の`scripts`に`lint`を追加します。
 
@@ -137,19 +137,9 @@ npm run lint
 
 `munieru()`にオプションを渡して、検査対象のファイルや構文を指定できます。
 
-### `ts`
-
-`.ts`・`.mts`・`.cts`ファイルでTypeScriptの構文とルールを有効にします。
-
-| 型 | デフォルト値 |
-| --- | --- |
-| `boolean` | `false` |
-
-[TypeScriptの設定例](example/ts/eslint.config.ts)を参照してください。
-
 ### `jsx`
 
-`.jsx`ファイルを検査対象に追加します。`ts: true`の場合は`.tsx`ファイルも検査対象に追加します。
+`.jsx`・`.tsx`ファイルを検査対象に追加します。
 
 | 型 | デフォルト値 |
 | --- | --- |
@@ -169,7 +159,7 @@ JavaScriptとJSDocのルールを適用するファイルをglobパターンで�
 
 ### `filesTs`
 
-TypeScriptとTSDocのルールを適用するファイルをglobパターンで追加します。`ts: true`の場合に有効です。
+TypeScriptとTSDocのルールを適用するファイルをglobパターンで追加します。
 
 | 型 | デフォルト値 |
 | --- | --- |
@@ -186,7 +176,7 @@ import { munieru } from '@munierujp/eslint-config'
 
 const config = [
   { ignores: ['dist/**'] },
-  ...munieru({ ts: true }),
+  ...munieru(),
   { files: ['**/*.ts'], rules: { 'no-console': 'warn' } }
 ]
 
@@ -207,6 +197,19 @@ export default defineConfig([
     extends: munieru()
   }
 ])
+```
+
+## `ts`オプションがあるバージョンからの移行
+
+`munieru()`に渡すオプションから`ts`を削除してください。TypeScriptファイルを意図的に除外する場合は、グローバルな除外パターンを追加します。標準外の拡張子を引き続きTypeScriptの設定対象から外すには、対応する`filesTs`のパターンを削除してください。
+
+```javascript
+import { munieru } from '@munierujp/eslint-config'
+
+export default [
+  { ignores: ['**/*.{ts,mts,cts,tsx}'] },
+  ...munieru()
+]
 ```
 
 ## 📂 サンプル
@@ -237,10 +240,8 @@ npx eslint example/vue/ts
 
 ## 🧩 使用している設定とプラグイン
 
+- [@eslint-recommended/eslint-config-typescript](https://www.npmjs.com/package/@eslint-recommended/eslint-config-typescript) — JavaScript・TypeScriptの推奨ルールと、ESLintの制御コメント・JSDoc・TSDocの検査。
 - [neostandard](https://github.com/neostandard/neostandard) — JavaScript・TypeScriptの基本ルールとコードスタイル。
-- [@eslint-community/eslint-plugin-eslint-comments](https://github.com/eslint-community/eslint-plugin-eslint-comments) — ESLintの制御コメントを検査。
-- [eslint-plugin-jsdoc](https://github.com/gajus/eslint-plugin-jsdoc) — JavaScriptのJSDocと、TypeScriptのTSDocに対応した検査。
-- [eslint-plugin-tsdoc](https://tsdoc.org/pages/packages/eslint-plugin-tsdoc/) — TypeScriptのTSDoc構文を検査。
 - [eslint-plugin-sonarjs](https://github.com/SonarSource/SonarJS) — バグの候補やコードの複雑さを検査。
 - [eslint-plugin-unicorn](https://github.com/sindresorhus/eslint-plugin-unicorn) — ベストプラクティスに関する追加の検査。
 
