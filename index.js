@@ -11,24 +11,27 @@ import { neostandard } from 'neostandard'
  * @returns {import('eslint').Linter.Config[]} A flat config array to combine with the project's ESLint configuration.
  */
 export function munieru ({ filesJs = [], filesTs = [] } = {}) {
-  const jsFiles = ['**/*.{js,mjs,cjs,jsx}', ...filesJs]
-  const tsFiles = ['**/*.{ts,mts,cts}', ...filesTs]
-  const tsxFiles = ['**/*.tsx']
+  const standard = neostandard({
+    ts: true,
+    files: filesJs,
+    filesTs: ['**/*.{mts,cts}', ...filesTs]
+  }).map(config => {
+    if (!config.plugins?.['@typescript-eslint']) return config
+
+    // Keep neostandard's TypeScript rule overrides and use recommended()'s parser and plugin.
+    const plugins = { ...config.plugins }
+    delete plugins['@typescript-eslint']
+    const { parser, ...languageOptions } = config.languageOptions ?? {}
+    return { ...config, plugins, languageOptions }
+  })
 
   return defineConfig([
-    ...neostandard({ files: [...filesJs, ...tsxFiles] }),
-    {
-      name: '@munierujp/eslint-config/typescript-style',
-      files: tsFiles,
-      ignores: tsxFiles,
-      extends: neostandard({ files: tsFiles, noJsx: true })
-    },
     {
       name: '@munierujp/eslint-config/base',
-      files: [...jsFiles, ...tsFiles, ...tsxFiles],
+      files: ['**/*.{js,mjs,cjs,jsx,ts,mts,cts,tsx}', ...filesJs, ...filesTs],
       extends: [
-        // Apply TypeScript rule overrides after neostandard's rules.
         ...recommended({ filesJs, filesTs }),
+        ...standard,
         sonarjs.configs.recommended,
         unicorn.configs.recommended
       ],

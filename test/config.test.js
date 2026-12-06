@@ -211,9 +211,26 @@ test('enables recommended rules for JavaScript and TypeScript', async () => {
   assert.ok(ruleIds(ts).includes('@stylistic/semi'))
 })
 
-test('reports unused function parameters in TypeScript', async () => {
+test('keeps neostandard settings for unused function parameters in TypeScript', async () => {
   const result = await lint(createLinter(), 'export const toValue = (unused: string): number => 1\n', 'sample.ts')
-  assert.ok(ruleIds(result).includes('@typescript-eslint/no-unused-vars'))
+  assert.deepEqual(result.messages, [])
+})
+
+test('allows leading union and intersection operators in TypeScript', async () => {
+  const linter = createLinter(munieru({ filesTs: ['**/*.custom-ts'] }))
+  const source = [
+    'export type Status =',
+    "  | 'loading'",
+    "  | 'ready'",
+    'export type Ready = { status: Status }',
+    '  & { time: number }',
+    ''
+  ].join('\n')
+
+  for (const file of ['sample.ts', 'sample.tsx', 'sample.custom-ts']) {
+    const result = await lint(linter, source, file)
+    assert.deepEqual(result.messages, [])
+  }
 })
 
 test('validates JSDoc in JavaScript without running TSDoc rules', async () => {
