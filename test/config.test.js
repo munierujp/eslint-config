@@ -88,21 +88,26 @@ test('can use global ignores to exclude standard TypeScript file extensions', as
   assert.deepEqual(result.messages, [])
 })
 
-test('scopes JSX style rules to JSX-capable files', async () => {
+test('applies neostandard style rules to JavaScript and JSX', async () => {
   const linter = createLinter(munieru({
-    filesJs: ['**/*.custom-js'],
-    filesTs: ['**/*.custom-ts', '**/*.tsx']
+    filesJs: ['**/*.custom-js', '**/*.ts', '**/*.custom-ts'],
+    filesTs: ['**/*.custom-ts']
   }))
 
-  for (const extension of ['jsx', 'tsx', 'custom-js']) {
+  for (const extension of ['jsx', 'custom-js']) {
     const config = await linter.calculateConfigForFile(`sample.${extension}`)
     assert.equal(config.rules['@stylistic/jsx-quotes'][0], 2)
   }
 
-  for (const extension of ['js', 'ts', 'mts', 'cts', 'custom-ts']) {
+  const jsConfig = await linter.calculateConfigForFile('sample.js')
+  assert.equal(jsConfig.rules['@stylistic/semi'][0], 2)
+  assert.equal(jsConfig.rules['@stylistic/jsx-quotes'], undefined)
+
+  for (const extension of ['ts', 'mts', 'cts', 'tsx', 'custom-ts']) {
     const config = await linter.calculateConfigForFile(`sample.${extension}`)
     assert.equal(config.rules['@stylistic/jsx-quotes'], undefined)
-    assert.equal(config.rules['@stylistic/semi'][0], 2)
+    assert.equal(config.rules['@stylistic/semi'], undefined)
+    assert.equal(config.rules['@typescript-eslint/no-unused-vars'][0], 2)
   }
 })
 
@@ -205,15 +210,14 @@ test('accepts syntax newer than ES2022', async () => {
 test('enables recommended rules for JavaScript and TypeScript', async () => {
   const linter = createLinter()
   const js = await lint(linter, 'console.log((globalThis.value?.items).length)\n', 'sample.js')
-  const ts = await lint(linter, 'export type Value = any;\n', 'sample.ts')
+  const ts = await lint(linter, 'export type Value = any\n', 'sample.ts')
   assert.ok(ruleIds(js).includes('no-unsafe-optional-chaining'))
   assert.ok(ruleIds(ts).includes('@typescript-eslint/no-explicit-any'))
-  assert.ok(ruleIds(ts).includes('@stylistic/semi'))
 })
 
-test('keeps neostandard settings for unused function parameters in TypeScript', async () => {
+test('reports unused function parameters in TypeScript', async () => {
   const result = await lint(createLinter(), 'export const toValue = (unused: string): number => 1\n', 'sample.ts')
-  assert.deepEqual(result.messages, [])
+  assert.ok(ruleIds(result).includes('@typescript-eslint/no-unused-vars'))
 })
 
 test('allows leading union and intersection operators in TypeScript', async () => {

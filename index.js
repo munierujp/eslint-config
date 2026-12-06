@@ -11,27 +11,15 @@ import { neostandard } from 'neostandard'
  * @returns {import('eslint').Linter.Config[]} A flat config array to combine with the project's ESLint configuration.
  */
 export function munieru ({ filesJs = [], filesTs = [] } = {}) {
-  const standard = neostandard({
-    ts: true,
-    files: filesJs,
-    filesTs: ['**/*.{mts,cts}', ...filesTs]
-  }).map(config => {
-    if (!config.plugins?.['@typescript-eslint']) return config
-
-    // Keep neostandard's TypeScript rule overrides and use recommended()'s parser and plugin.
-    const plugins = { ...config.plugins }
-    delete plugins['@typescript-eslint']
-    const { parser, ...languageOptions } = config.languageOptions ?? {}
-    return { ...config, plugins, languageOptions }
-  })
+  const tsFiles = ['**/*.{ts,mts,cts,tsx}', ...filesTs]
 
   return defineConfig([
     {
       name: '@munierujp/eslint-config/base',
-      files: ['**/*.{js,mjs,cjs,jsx,ts,mts,cts,tsx}', ...filesJs, ...filesTs],
+      files: ['**/*.{js,mjs,cjs,jsx}', ...filesJs, ...tsFiles],
       extends: [
         ...recommended({ filesJs, filesTs }),
-        ...standard,
+        ...neostandard({ files: filesJs, ignores: tsFiles }),
         sonarjs.configs.recommended,
         unicorn.configs.recommended
       ],
@@ -66,7 +54,7 @@ export function munieru ({ filesJs = [], filesTs = [] } = {}) {
     {
       name: '@munierujp/eslint-config/commonjs',
       files: ['**/*.{cjs,cts}'],
-      // Override neostandard's module setting to parse these files as CommonJS.
+      // Keep CommonJS parsing after applying the presets.
       languageOptions: { sourceType: 'commonjs' },
       rules: {
         // Allow CommonJS files to keep using CommonJS syntax.

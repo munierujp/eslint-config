@@ -13,7 +13,7 @@ ESLint flat config by Munieru
 
 ## ✨ Concept
 
-- Combines [@eslint-recommended/eslint-config-typescript](https://www.npmjs.com/package/@eslint-recommended/eslint-config-typescript) with [neostandard](https://github.com/neostandard/neostandard) for consistent JavaScript and TypeScript style, bug checks, and documentation checks.
+- Uses [@eslint-recommended/eslint-config-typescript](https://www.npmjs.com/package/@eslint-recommended/eslint-config-typescript) for JavaScript and TypeScript checks and [neostandard](https://github.com/neostandard/neostandard) for JavaScript and JSX style.
 - Supports the latest JavaScript syntax available in ESLint and relaxes selected rules where flexibility helps readability.
 
 ## ✅ Requirements
@@ -218,7 +218,7 @@ npx eslint example/vue/ts
 ## 🧩 Included configs and plugins
 
 - [@eslint-recommended/eslint-config-typescript](https://www.npmjs.com/package/@eslint-recommended/eslint-config-typescript) — Recommended JavaScript and TypeScript rules, including ESLint directive, JSDoc, and TSDoc checks.
-- [neostandard](https://github.com/neostandard/neostandard) — Code style for JavaScript and TypeScript.
+- [neostandard](https://github.com/neostandard/neostandard) — Code style for JavaScript and JSX.
 - [eslint-plugin-sonarjs](https://github.com/SonarSource/SonarJS) — Checks for potential bugs and code complexity.
 - [eslint-plugin-unicorn](https://github.com/sindresorhus/eslint-plugin-unicorn) — Additional best-practice checks.
 

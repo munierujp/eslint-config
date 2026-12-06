@@ -13,7 +13,7 @@
 
 ## ✨ コンセプト
 
-- [@eslint-recommended/eslint-config-typescript](https://www.npmjs.com/package/@eslint-recommended/eslint-config-typescript)と[neostandard](https://github.com/neostandard/neostandard)を組み合わせ、JavaScript・TypeScriptのコードスタイルを揃えながら、バグの候補やドキュメントコメントをチェックします。
+- [@eslint-recommended/eslint-config-typescript](https://www.npmjs.com/package/@eslint-recommended/eslint-config-typescript)でJavaScript・TypeScriptを検査し、[neostandard](https://github.com/neostandard/neostandard)でJavaScript・JSXのコードスタイルを揃えます。
 - ESLintが対応する最新のJavaScript構文を使えるようにし、書き方に選択肢を残すほうが読みやすい場面では、一部のルールを緩和します。
 
 ## ✅ 動作要件
@@ -218,7 +218,7 @@ npx eslint example/vue/ts
 ## 🧩 使用している設定とプラグイン
 
 - [@eslint-recommended/eslint-config-typescript](https://www.npmjs.com/package/@eslint-recommended/eslint-config-typescript) — JavaScript・TypeScriptの推奨ルールと、ESLintの制御コメント・JSDoc・TSDocの検査。
-- [neostandard](https://github.com/neostandard/neostandard) — JavaScript・TypeScriptのコードスタイル。
+- [neostandard](https://github.com/neostandard/neostandard) — JavaScript・JSXのコードスタイル。
 - [eslint-plugin-sonarjs](https://github.com/SonarSource/SonarJS) — バグの候補やコードの複雑さを検査。
 - [eslint-plugin-unicorn](https://github.com/sindresorhus/eslint-plugin-unicorn) — ベストプラクティスに関する追加の検査。
 
