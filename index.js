@@ -11,14 +11,15 @@ import { neostandard } from 'neostandard'
  * @returns {import('eslint').Linter.Config[]} A flat config array to combine with the project's ESLint configuration.
  */
 export function munieru ({ filesJs = [], filesTs = [] } = {}) {
+  const jsFiles = ['**/*.{js,mjs,cjs,jsx}', ...filesJs]
   const tsFiles = ['**/*.{ts,mts,cts,tsx}', ...filesTs]
-
   return defineConfig([
     {
       name: '@munierujp/eslint-config/base',
-      files: ['**/*.{js,mjs,cjs,jsx}', ...filesJs, ...tsFiles],
+      files: [...jsFiles, ...tsFiles],
       extends: [
         ...recommended({ filesJs, filesTs }),
+        // TypeScript takes precedence when filesJs also matches a TypeScript file.
         ...neostandard({ files: filesJs, ignores: tsFiles }),
         sonarjs.configs.recommended,
         unicorn.configs.recommended

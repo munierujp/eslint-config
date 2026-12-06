@@ -13,7 +13,8 @@ ESLint flat config by Munieru
 
 ## ✨ Concept
 
-- Uses [@eslint-recommended/eslint-config-typescript](https://www.npmjs.com/package/@eslint-recommended/eslint-config-typescript) for JavaScript and TypeScript checks and [neostandard](https://github.com/neostandard/neostandard) for JavaScript and JSX style.
+- Uses [@eslint-recommended/eslint-config-typescript](https://www.npmjs.com/package/@eslint-recommended/eslint-config-typescript) for JavaScript and TypeScript checks.
+- Uses [neostandard](https://github.com/neostandard/neostandard) for JavaScript and JSX style.
 - Supports the latest JavaScript syntax available in ESLint and relaxes selected rules where flexibility helps readability.
 
 ## ✅ Requirements

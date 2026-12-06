@@ -13,7 +13,8 @@
 
 ## ✨ コンセプト
 
-- [@eslint-recommended/eslint-config-typescript](https://www.npmjs.com/package/@eslint-recommended/eslint-config-typescript)でJavaScript・TypeScriptを検査し、[neostandard](https://github.com/neostandard/neostandard)でJavaScript・JSXのコードスタイルを揃えます。
+- [@eslint-recommended/eslint-config-typescript](https://www.npmjs.com/package/@eslint-recommended/eslint-config-typescript)でJavaScript・TypeScriptを検査します。
+- [neostandard](https://github.com/neostandard/neostandard)でJavaScript・JSXのコードスタイルを揃えます。
 - ESLintが対応する最新のJavaScript構文を使えるようにし、書き方に選択肢を残すほうが読みやすい場面では、一部のルールを緩和します。
 
 ## ✅ 動作要件
