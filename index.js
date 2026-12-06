@@ -12,14 +12,21 @@ import { neostandard } from 'neostandard'
  */
 export function munieru ({ filesJs = [], filesTs = [] } = {}) {
   const jsFiles = ['**/*.{js,mjs,cjs,jsx}', ...filesJs]
-  const tsFiles = ['**/*.{ts,mts,cts,tsx}', ...filesTs]
+  const tsFiles = ['**/*.{ts,mts,cts}', ...filesTs]
+  const tsxFiles = ['**/*.tsx']
 
   return defineConfig([
+    ...neostandard({ files: [...filesJs, ...tsxFiles] }),
+    {
+      name: '@munierujp/eslint-config/typescript-style',
+      files: tsFiles,
+      ignores: tsxFiles,
+      extends: neostandard({ files: tsFiles, noJsx: true })
+    },
     {
       name: '@munierujp/eslint-config/base',
-      files: [...jsFiles, ...tsFiles],
+      files: [...jsFiles, ...tsFiles, ...tsxFiles],
       extends: [
-        ...neostandard({ files: [...filesJs, ...tsFiles] }),
         // Apply TypeScript rule overrides after neostandard's rules.
         ...recommended({ filesJs, filesTs }),
         sonarjs.configs.recommended,

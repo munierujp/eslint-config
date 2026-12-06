@@ -88,6 +88,24 @@ test('can use global ignores to exclude standard TypeScript file extensions', as
   assert.deepEqual(result.messages, [])
 })
 
+test('scopes JSX style rules to JSX-capable files', async () => {
+  const linter = createLinter(munieru({
+    filesJs: ['**/*.custom-js'],
+    filesTs: ['**/*.custom-ts', '**/*.tsx']
+  }))
+
+  for (const extension of ['jsx', 'tsx', 'custom-js']) {
+    const config = await linter.calculateConfigForFile(`sample.${extension}`)
+    assert.equal(config.rules['@stylistic/jsx-quotes'][0], 2)
+  }
+
+  for (const extension of ['js', 'ts', 'mts', 'cts', 'custom-ts']) {
+    const config = await linter.calculateConfigForFile(`sample.${extension}`)
+    assert.equal(config.rules['@stylistic/jsx-quotes'], undefined)
+    assert.equal(config.rules['@stylistic/semi'][0], 2)
+  }
+})
+
 test('can use global ignores to exclude JSX and TSX files', async () => {
   const linter = createLinter([
     { ignores: ['**/*.{jsx,tsx}'] },
