@@ -15,7 +15,7 @@ corepack install
 npm ci
 ```
 
-Corepack selects the npm version pinned in `packageManager`. The `devEngines` field rejects a different npm version. The Node.js workflows in CI use the same npm setup. These toolchain settings apply to development of this repository.
+Corepack selects the npm version pinned in `packageManager`. The `devEngines` field rejects a different npm version. CI uses [setup-npm](https://github.com/munierujp/setup-npm) to install the same npm version. These toolchain settings apply to development of this repository.
 
 The repository's `.npmrc` disables lifecycle scripts, saves new dependencies with exact versions, and sets a seven-day minimum release age for dependency resolution.
 
