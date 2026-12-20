@@ -15,7 +15,7 @@ corepack install
 npm ci
 ```
 
-Corepackが`packageManager`に固定したnpmバージョンを選択し、`devEngines`が異なるnpmでの実行をエラーにします。CIでNode.jsを使うワークフローも同じ方法でnpmを準備します。このツールの指定はこのリポジトリの開発用です。
+Corepackが`packageManager`に固定したnpmバージョンを選択し、`devEngines`が異なるnpmでの実行をエラーにします。CIでは[setup-npm](https://github.com/munierujp/setup-npm)で同じバージョンのnpmを準備します。このツールの指定はこのリポジトリの開発用です。
 
 このリポジトリの`.npmrc`は、ライフサイクルスクリプトを無効にし、新しい依存を完全一致のバージョンで保存し、依存解決に公開後7日間の待機期間を設けています。
 
