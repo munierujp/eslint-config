@@ -9,15 +9,15 @@
 ```sh
 nvm install
 nvm use
-npm install --global corepack --ignore-scripts
+npm install --global corepack@0.37.0 --ignore-scripts
 corepack enable npm
 corepack install
 npm ci
 ```
 
-Corepackが`packageManager`に固定したnpmバージョンを選択し、`devEngines`が異なるnpmでの実行をエラーにします。CIでは[setup-npm](https://github.com/munierujp/setup-npm)で同じバージョンのnpmを準備します。このツールの指定はこのリポジトリの開発用です。
+Corepackが`packageManager`に固定したnpmバージョンを選択し、`devEngines`がNode.jsとnpmの対応範囲を検査します。CIでは[setup-npm](https://github.com/munierujp/setup-npm)で同じバージョンのnpmを準備します。このツールの指定はこのリポジトリの開発用です。
 
-このリポジトリの`.npmrc`は、ライフサイクルスクリプトを無効にし、新しい依存を完全一致のバージョンで保存し、依存解決に公開後7日間の待機期間を設けています。
+依存パッケージのインストールスクリプトは承認制です。`npm install-scripts ls` で未審査のスクリプトを確認します。公開後の待機期間は1日で、依存バージョンは完全一致で保存します。
 
 ## ✅ 検証
 
@@ -74,13 +74,13 @@ IssueとPRのタイトル・本文、およびコミットメッセージは、�
 
 GitHub Releaseのタイトルにはバージョンタグ（例：`v33.0.0`）を使い、リリースノートは英語で書きます。自動生成したノートを使う場合は、英語以外のPRタイトルを英語の要約に書き換え、PRへのリンクを残します。
 
-`ignore-scripts=true`ではライフサイクルフックが自動実行されないため、未公開のバージョンを公開するときは次のコマンドを使います。lint・テスト・型チェックを明示的に実行し、すべて成功してから公開します。
+未公開のバージョンを公開するときは次のコマンドを使います。lint・テスト・型チェックを明示的に実行し、すべて成功してから公開します。
 
 ```sh
 npm run release
 ```
 
-公開直後のパッケージを別の利用先プロジェクトで検証するときは、そのインストールだけ対象パッケージを待機期間から除外します（npm 11.17.0）。
+公開直後のパッケージを別の利用先プロジェクトで検証するときは、そのインストールだけ対象パッケージを待機期間から除外します（npm 12.2.3）。
 
 ```sh
 npm install --no-save --package-lock=false --min-release-age-exclude=@munierujp/eslint-config @munierujp/eslint-config@VERSION

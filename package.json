@@ -16,16 +16,21 @@
     "index.js",
     "index.d.ts"
   ],
-  "engines": {
-    "node": "^22.20.0 || >=24.15.0"
-  },
-  "packageManager": "npm@11.21.3",
+  "packageManager": "npm@12.2.3",
   "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "^22.22.2 || ^24.15.0 || 26.x",
+      "onFail": "error"
+    },
     "packageManager": {
       "name": "npm",
-      "version": "11.21.3",
+      "version": ">=12.2.3 <13",
       "onFail": "error"
     }
+  },
+  "engines": {
+    "node": "^22.20.0 || >=24.15.0"
   },
   "peerDependencies": {
     "eslint": "^10.4.0",
