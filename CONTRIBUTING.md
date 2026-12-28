@@ -9,15 +9,15 @@ For development, use [nvm](https://github.com/nvm-sh/nvm) with `.nvmrc` and [Cor
 ```sh
 nvm install
 nvm use
-npm install --global corepack --ignore-scripts
+npm install --global corepack@0.37.0 --ignore-scripts
 corepack enable npm
 corepack install
 npm ci
 ```
 
-Corepack selects the npm version pinned in `packageManager`. The `devEngines` field rejects a different npm version. CI uses [setup-npm](https://github.com/munierujp/setup-npm) to install the same npm version. These toolchain settings apply to development of this repository.
+Corepack selects the npm version pinned in `packageManager`. The `devEngines` field checks the supported Node.js and npm ranges. CI uses [setup-npm](https://github.com/munierujp/setup-npm) to install the same npm version. These toolchain settings apply to development of this repository.
 
-The repository's `.npmrc` disables lifecycle scripts, saves new dependencies with exact versions, and sets a seven-day minimum release age for dependency resolution.
+The project requires an explicit decision for dependency install scripts. Review pending scripts with `npm install-scripts ls`. The minimum release age is one day, and npm saves exact versions.
 
 ## ✅ Checks
 
@@ -74,13 +74,13 @@ Issue and pull request titles and descriptions, as well as commit messages, can 
 
 Use the version tag (for example, `v33.0.0`) as the GitHub release title and write the release notes in English. If you start from automatically generated notes, rewrite any non-English pull request titles as English summaries and keep the pull request links.
 
-To publish an unpublished version, use the following command. It explicitly runs lint, tests, and type checking before publication, since `ignore-scripts=true` disables automatic lifecycle hooks:
+To publish an unpublished version, use the following command. It explicitly runs lint, tests, and type checking before publication:
 
 ```sh
 npm run release
 ```
 
-To verify a just-published package in a separate consumer project, exempt it from the minimum release age for that installation only (npm 11.17.0).
+To verify a just-published package in a separate consumer project, exempt it from the minimum release age for that installation only (npm 12.2.3).
 
 ```sh
 npm install --no-save --package-lock=false --min-release-age-exclude=@munierujp/eslint-config @munierujp/eslint-config@VERSION
