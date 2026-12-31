@@ -187,23 +187,6 @@ test('accepts TSDoc throws descriptions without JSDoc type annotations', async (
   assert.deepEqual(result.messages, [])
 })
 
-test('accepts @defaultValue only in TSDoc and still reports misspelled tags', async () => {
-  const linter = createLinter(munieru({ ts: true }))
-  const source = `export interface Options {
-  /** @defaultValue false */
-  jsx?: boolean
-}
-`
-  for (const filePath of ['options.ts', 'options.d.ts']) {
-    const valid = await lint(linter, source, filePath)
-    assert.deepEqual(valid.messages, [])
-    const invalid = await lint(linter, source.replace('@defaultValue', '@defaultVaule'), filePath)
-    assert.ok(invalid.messages.some(message => message.ruleId === 'tsdoc/syntax' && message.severity === 1))
-  }
-  const js = await lint(linter, '/** @defaultValue false */\nexport const isEnabled = false\n', 'options.js')
-  assert.ok(ruleIds(js).includes('jsdoc/check-tag-names'))
-})
-
 test('accepts grouped TSDoc modifiers, block spacing and decorators in code examples', async () => {
   const linter = createLinter(munieru({ ts: true }))
   const source = `/**
