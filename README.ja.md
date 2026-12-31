@@ -240,7 +240,7 @@ npx eslint example/vue/ts
 - [neostandard](https://github.com/neostandard/neostandard) — JavaScript・TypeScriptの基本ルールとコードスタイル。
 - [@eslint-community/eslint-plugin-eslint-comments](https://github.com/eslint-community/eslint-plugin-eslint-comments) — ESLintの制御コメントを検査。
 - [eslint-plugin-jsdoc](https://github.com/gajus/eslint-plugin-jsdoc) — JavaScriptのJSDocと、TypeScriptのTSDocに対応した検査。
-- [eslint-plugin-tsdoc](https://tsdoc.org/pages/packages/eslint-plugin-tsdoc/) — TypeScriptのTSDoc構文を検査。
+- [eslint-plugin-tsdoc](https://tsdoc.org/pages/packages/eslint-plugin-tsdoc/) — TypeScriptのTSDocタグ名と構文を検査。たとえば、`@typeParam`や`@defaultValue`を使用でき、タグ名の誤記は`tsdoc/syntax`が警告します。
 - [eslint-plugin-sonarjs](https://github.com/SonarSource/SonarJS) — バグの候補やコードの複雑さを検査。
 - [eslint-plugin-unicorn](https://github.com/sindresorhus/eslint-plugin-unicorn) — ベストプラクティスに関する追加の検査。
 

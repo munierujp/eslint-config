@@ -8,6 +8,14 @@ import tsdoc from 'eslint-plugin-tsdoc'
 import unicorn from 'eslint-plugin-unicorn'
 import { neostandard } from 'neostandard'
 
+// Keep the function contexts used by eslint-plugin-jsdoc when filtering comments.
+const functions = 'ArrowFunctionExpression, FunctionDeclaration, FunctionExpression, TSDeclareFunction'
+const functionContext = `:matches(${functions})`
+// TSDoc inherits both parameter and return documentation from the referenced declaration.
+const ownDocs = String.raw`JsdocBlock:not([description=/^\s*\{@inheritDoc\b/])`
+// The JSDoc parser treats a leading {@link ...} as a braced return type.
+const withoutReturnLink = String.raw`JsdocBlock:not(:has(JsdocTag[tag="returns"][rawType=/^@link\b/]))`
+
 /**
  * @param {import('./index.d.ts').Options} [options] - Options for file matching, TypeScript, and JSX support.
  * @returns {import('eslint').Linter.Config[]} A flat config array to combine with the project's ESLint configuration.
@@ -67,9 +75,30 @@ export function munieru ({ filesJs = [], filesTs = [], ts = false, jsx = false }
           files: tsFiles,
           extends: [jsdoc.configs['flat/recommended-tsdoc']],
           plugins: { tsdoc },
+          // In "@internal @virtual" the second modifier is not a JSDoc namepath.
+          settings: { jsdoc: { structuredTags: { internal: { name: 'text' } } } },
           rules: /** @satisfies {import('eslint').Linter.RulesRecord} */ ({
-            'jsdoc/check-tag-names': ['warn', { typed: true, definedTags: ['defaultValue'] }],
-            'tsdoc/syntax': 'warn'
+            // Let TSDoc validate tag names, inline syntax and grouped modifiers.
+            'tsdoc/syntax': 'warn',
+            'jsdoc/check-tag-names': 'off',
+            'jsdoc/escape-inline-tags': 'off',
+            'jsdoc/empty-tags': 'off',
+            'jsdoc/tag-lines': 'off',
+            // TSDoc rejects dotted @param names such as options.name.
+            'jsdoc/check-param-names': ['warn', { checkDestructured: false }],
+            'jsdoc/require-param': ['warn', {
+              checkDestructured: false,
+              contexts: [{ context: functionContext, comment: ownDocs }]
+            }],
+            'jsdoc/require-returns': ['warn', {
+              contexts: [{ context: functionContext, comment: ownDocs }]
+            }],
+            'jsdoc/require-returns-description': ['warn', {
+              contexts: [{ context: functionContext, comment: withoutReturnLink }]
+            }],
+            'jsdoc/no-types': ['warn', {
+              contexts: [{ context: `:matches(${functions}, ClassDeclaration, TSMethodSignature)`, comment: withoutReturnLink }]
+            }]
           })
         }]
       : []),
