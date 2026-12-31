@@ -191,10 +191,7 @@ export default defineConfig([
 
 ## 📂 サンプル
 
-- [JavaScript](example/js/)
-- [TypeScript](example/ts/)
-- [JSX](example/jsx/)
-- [TSX](example/tsx/)
+- [JavaScript・TypeScript・JSX・TSX](example/basic/)
 - [HTML内のJavaScript](example/html/)
 - [Markdown内のJavaScriptコードブロック](example/markdown/js/)
 - [Markdown内のTypeScriptコードブロック](example/markdown/ts/)
@@ -204,10 +201,7 @@ export default defineConfig([
 サンプルを試すには、[開発環境](CONTRIBUTING.ja.md#-開発環境)を準備してからリポジトリのルートで実行します。
 
 ```sh
-npx eslint example/js
-npx eslint example/ts
-npx eslint example/jsx
-npx eslint example/tsx
+npx eslint example/basic
 npx eslint example/html
 npx eslint example/markdown/js
 npx eslint example/markdown/ts

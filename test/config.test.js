@@ -76,23 +76,13 @@ test('checks the standard file extensions by default', async () => {
   }
 })
 
-const exampleConfigs = {
-  js: 'js',
-  jsx: 'js',
-  ts: 'ts',
-  tsx: 'ts',
-  html: 'js',
-  'markdown/js': 'js',
-  'markdown/ts': 'js',
-  'vue/js': 'js',
-  'vue/ts': 'js'
-}
+const examples = ['basic', 'html', 'markdown/js', 'markdown/ts', 'vue/js', 'vue/ts']
 
-for (const [name, extension] of Object.entries(exampleConfigs)) {
+for (const name of examples) {
   test(`loads and lints the ${name} example with its own config`, async () => {
     const eslint = new ESLint()
     const directory = `example/${name}`
-    const configPath = path.resolve(directory, `eslint.config.${extension}`)
+    const configPath = path.resolve(directory, 'eslint.config.js')
     const results = await eslint.lintFiles(directory)
     assert.ok(results.length > 1)
     assert.ok(results.some(result => result.filePath === configPath))

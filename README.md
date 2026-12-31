@@ -191,10 +191,7 @@ export default defineConfig([
 
 ## 📂 Examples
 
-- [JavaScript](example/js/)
-- [TypeScript](example/ts/)
-- [JSX](example/jsx/)
-- [TSX](example/tsx/)
+- [JavaScript, TypeScript, JSX, and TSX](example/basic/)
 - [JavaScript in HTML](example/html/)
 - [JavaScript code blocks in Markdown](example/markdown/js/)
 - [TypeScript code blocks in Markdown](example/markdown/ts/)
@@ -204,10 +201,7 @@ export default defineConfig([
 To run the examples, follow the [development setup](CONTRIBUTING.md#-development-environment) and run these commands from the repository root.
 
 ```sh
-npx eslint example/js
-npx eslint example/ts
-npx eslint example/jsx
-npx eslint example/tsx
+npx eslint example/basic
 npx eslint example/html
 npx eslint example/markdown/js
 npx eslint example/markdown/ts
