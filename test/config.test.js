@@ -299,7 +299,8 @@ test('accepts CommonJS exports and requires', async () => {
     const result = await lint(linter, "const path = require('node:path')\nmodule.exports = path\n", `sample.${extension}`)
     assert.deepEqual(result.messages, [])
     const resolved = await linter.calculateConfigForFile(`sample.${extension}`)
-    assert.equal(resolved.languageOptions.sourceType, 'commonjs')
+    assert.ok(resolved)
+    assert.equal(resolved.languageOptions['sourceType'], 'commonjs')
   }
 })
 
