@@ -65,7 +65,6 @@ export function munieru ({ filesJs = [], filesTs = [], ts = false, jsx = false }
       ? [{
           name: '@munierujp/eslint-config/tsdoc',
           files: tsFiles,
-          extends: [jsdoc.configs['flat/recommended-tsdoc']],
           plugins: { tsdoc },
           rules: { 'tsdoc/syntax': /** @type {const} */ ('warn') }
         }]

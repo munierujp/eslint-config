@@ -187,6 +187,85 @@ test('accepts TSDoc throws descriptions without JSDoc type annotations', async (
   assert.deepEqual(result.messages, [])
 })
 
+test('accepts @defaultValue only in TSDoc and still reports misspelled tags', async () => {
+  const linter = createLinter(munieru({ ts: true }))
+  const source = `export interface Options {
+  /** @defaultValue false */
+  jsx?: boolean
+}
+`
+  for (const filePath of ['options.ts', 'options.d.ts']) {
+    const valid = await lint(linter, source, filePath)
+    assert.deepEqual(valid.messages, [])
+    const invalid = await lint(linter, source.replace('@defaultValue', '@defaultVaule'), filePath)
+    assert.ok(invalid.messages.some(message => message.ruleId === 'tsdoc/syntax' && message.severity === 1))
+  }
+  const js = await lint(linter, '/** @defaultValue false */\nexport const isEnabled = false\n', 'options.js')
+  assert.ok(ruleIds(js).includes('jsdoc/check-tag-names'))
+})
+
+test('accepts grouped TSDoc modifiers, block spacing and decorators in code examples', async () => {
+  const linter = createLinter(munieru({ ts: true }))
+  const source = `/**
+ * A service.
+ *
+ * @remarks
+ * \`\`\`ts
+ * @injectable()
+ * class Service {}
+ * \`\`\`
+ *
+ * @public @sealed
+ */
+export interface Service {
+  /** @readonly */
+  name: string
+  /** @internal @virtual */
+  run(): void
+  /** @override */
+  stop(): void
+}
+`
+  for (const filePath of ['service.ts', 'service.d.ts']) {
+    const result = await lint(linter, source, filePath)
+    assert.deepEqual(result.messages, [])
+  }
+})
+
+test('accepts JSX pragmas recognized by the TSDoc parser', async () => {
+  const linter = createLinter(munieru({ ts: true, jsx: true }))
+  for (const pragmas of ['@jsxRuntime automatic\n * @jsxImportSource preact', '@jsx h\n * @jsxFrag Fragment']) {
+    const result = await lint(linter, `/**\n * ${pragmas}\n */\nexport const view = <div />\n`, 'view.tsx')
+    assert.deepEqual(result.messages, [])
+  }
+})
+
+test('accepts TSDoc type parameters, destructuring and linked return descriptions', async () => {
+  const linter = createLinter(munieru({ ts: true }))
+  const source = `/**
+ * @typeParam T - The wrapped type.
+ * @param options - The wrapper.
+ * @returns {@link Wrapper}
+ */
+export function unwrap<T> ({ value }: Wrapper<T>): T {
+  return value
+}
+`
+  const result = await lint(linter, source, 'sample.ts')
+  assert.deepEqual(result.messages, [])
+})
+
+test('checks TypeScript comment syntax without requiring documentation or matching parameter names', async () => {
+  const linter = createLinter(munieru({ ts: true }))
+  const fn = 'export function copy (value: string): string {\n  return value\n}\n'
+  for (const comment of ['', '/** {@inheritDoc original} */\n', '/** Summary. */\n', '/** @param other - Input. */\n']) {
+    const result = await lint(linter, comment + fn, 'sample.ts')
+    assert.deepEqual(result.messages, [])
+  }
+  const invalid = await lint(linter, '/** @param value Input. */\n' + fn, 'sample.ts')
+  assert.deepEqual(ruleIds(invalid), ['tsdoc/syntax'])
+})
+
 test('validates TypeScript documentation with TSDoc', async () => {
   const result = await lint(createLinter(munieru({ ts: true })), '/** @notATsdocTag */\nexport const message = 1\n', 'sample.ts')
   assert.ok(ruleIds(result).includes('tsdoc/syntax'))
