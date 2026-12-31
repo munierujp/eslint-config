@@ -49,7 +49,7 @@
     "eslint-plugin-yml": "3.10.1",
     "jiti": "2.7.0",
     "lockfile-lint": "5.1.2",
-    "secretlint": "15.4.0",
+    "secretlint": "15.5.0",
     "typescript": "6.0.3",
     "vue-eslint-parser": "10.5.1"
   },
