@@ -255,19 +255,15 @@ export function unwrap<T> ({ value }: Wrapper<T>): T {
   assert.deepEqual(result.messages, [])
 })
 
-test('requires parameter and return docs unless inherited with TSDoc', async () => {
+test('checks TypeScript comment syntax without requiring documentation or matching parameter names', async () => {
   const linter = createLinter(munieru({ ts: true }))
   const fn = 'export function copy (value: string): string {\n  return value\n}\n'
-  const inherited = await lint(linter, '/** {@inheritDoc original} */\n' + fn, 'sample.ts')
-  assert.deepEqual(inherited.messages, [])
-  const missing = await lint(linter, '/** See {@link original}. */\n' + fn, 'sample.ts')
-  assert.ok(ruleIds(missing).includes('jsdoc/require-param'))
-  assert.ok(ruleIds(missing).includes('jsdoc/require-returns'))
-  const invalid = await lint(linter, '/**\n * @param other - Input.\n * @returns\n */\n' + fn, 'sample.ts')
-  assert.ok(ruleIds(invalid).includes('jsdoc/check-param-names'))
-  assert.ok(ruleIds(invalid).includes('jsdoc/require-returns-description'))
-  const typed = await lint(linter, '/**\n * @param value - Input.\n * @returns {string} Output.\n */\n' + fn, 'sample.ts')
-  assert.ok(ruleIds(typed).includes('jsdoc/no-types'))
+  for (const comment of ['', '/** {@inheritDoc original} */\n', '/** Summary. */\n', '/** @param other - Input. */\n']) {
+    const result = await lint(linter, comment + fn, 'sample.ts')
+    assert.deepEqual(result.messages, [])
+  }
+  const invalid = await lint(linter, '/** @param value Input. */\n' + fn, 'sample.ts')
+  assert.deepEqual(ruleIds(invalid), ['tsdoc/syntax'])
 })
 
 test('validates TypeScript documentation with TSDoc', async () => {
