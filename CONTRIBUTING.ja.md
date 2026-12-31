@@ -29,6 +29,8 @@ npm run typecheck
 
 `npm run lint`は[ESLint](https://eslint.org/)、[Secretlint](https://github.com/secretlint/secretlint)、[lockfile-lint](https://github.com/lirantal/lockfile-lint)を実行します。CIでは、`eslint`ワークフローがNode.js 22・24・26でESLintとテストを実行し、`typecheck`ワークフローが同じバージョンで型を検査します。`secretlint`と`lockfile-lint`は、それぞれ`.nvmrc`に指定されたNode.jsで実行します。`npm run release`は公開前にlint・テスト・型チェックを実行します。
 
+`npm run lint:eslint`は`--max-warnings=0`を指定するため、ローカル・CI・公開前のいずれでも警告が1件でも残ると検査に失敗します。この設定はこのリポジトリの開発時にのみ適用され、公開プリセットの各ルールの重大度は変わりません。
+
 ### 設定ファイルの検査
 
 `npm run lint:eslint`は、JSONとJSONCに[eslint-plugin-jsonc](https://ota-meshi.github.io/eslint-plugin-jsonc/)の推奨ルールを適用します。`*.jsonc`、`tsconfig.json`、`.github/renovate.json`ではコメントを許可します。`package.json`を含むその他の`*.json`には厳密なJSON構文を適用します。自動生成される`package-lock.json`はlockfile-lintで検査します。

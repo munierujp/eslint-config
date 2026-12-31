@@ -29,6 +29,8 @@ npm run typecheck
 
 `npm run lint` runs [ESLint](https://eslint.org/), [Secretlint](https://github.com/secretlint/secretlint), and [lockfile-lint](https://github.com/lirantal/lockfile-lint). The `eslint` workflow runs ESLint and tests on Node.js 22, 24, and 26. The `typecheck` workflow checks types on the same versions. The `secretlint` and `lockfile-lint` workflows each use the Node.js version in `.nvmrc`. The `npm run release` command runs lint, tests, and type checking before publishing.
 
+`npm run lint:eslint` uses `--max-warnings=0`, so even one warning fails the check locally, in CI, and before publishing. This setting applies only to development of this repository. The published presets keep their configured rule severities.
+
 ### Configuration file checks
 
 `npm run lint:eslint` uses the recommended rules from [eslint-plugin-jsonc](https://ota-meshi.github.io/eslint-plugin-jsonc/) for JSON and JSONC. Comments are allowed in `*.jsonc`, `tsconfig.json`, and `.github/renovate.json`. Other `*.json` files, including `package.json`, must use strict JSON. The generated `package-lock.json` is checked by lockfile-lint.
