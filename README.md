@@ -115,7 +115,7 @@ Run ESLint from your project root.
 npx eslint .
 ```
 
-By default, `@munierujp/eslint-config` lints `.js`, `.mjs`, and `.cjs`.
+By default, `@munierujp/eslint-config` lints `.js`, `.mjs`, `.cjs`, `.jsx`, `.ts`, `.mts`, `.cts`, and `.tsx` files.
 
 To run ESLint as an npm script, add a `lint` entry to `scripts` in `package.json`.
 
@@ -135,27 +135,7 @@ npm run lint
 
 ## ⚙️ Options and customization
 
-Pass options to `munieru()` to configure which files and syntax to lint.
-
-### `ts`
-
-Enables TypeScript syntax and rules for `.ts`, `.mts`, and `.cts` files.
-
-| Type | Default |
-| --- | --- |
-| `boolean` | `false` |
-
-See the [TypeScript configuration example](example/ts/eslint.config.ts).
-
-### `jsx`
-
-Enables linting for `.jsx` files. With `ts: true`, also enables linting for `.tsx` files.
-
-| Type | Default |
-| --- | --- |
-| `boolean` | `false` |
-
-See the [JSX](example/jsx/eslint.config.js) and [TSX](example/tsx/eslint.config.ts) configuration examples.
+Pass options to `munieru()` to include additional file types.
 
 ### `filesJs`
 
@@ -169,7 +149,7 @@ See the [HTML configuration example](example/html/eslint.config.js) for how to l
 
 ### `filesTs`
 
-Adds glob patterns for files that should receive TypeScript and TSDoc rules. This option takes effect when `ts: true`.
+Adds glob patterns for files that should receive TypeScript and TSDoc rules.
 
 | Type | Default |
 | --- | --- |
@@ -186,7 +166,7 @@ import { munieru } from '@munierujp/eslint-config'
 
 const config = [
   { ignores: ['dist/**'] },
-  ...munieru({ ts: true }),
+  ...munieru(),
   { files: ['**/*.ts'], rules: { 'no-console': 'warn' } }
 ]
 
@@ -211,10 +191,7 @@ export default defineConfig([
 
 ## 📂 Examples
 
-- [JavaScript](example/js/)
-- [TypeScript](example/ts/)
-- [JSX](example/jsx/)
-- [TSX](example/tsx/)
+- [JavaScript, TypeScript, JSX, and TSX](example/basic/)
 - [JavaScript in HTML](example/html/)
 - [JavaScript code blocks in Markdown](example/markdown/js/)
 - [TypeScript code blocks in Markdown](example/markdown/ts/)
@@ -224,10 +201,7 @@ export default defineConfig([
 To run the examples, follow the [development setup](CONTRIBUTING.md#-development-environment) and run these commands from the repository root.
 
 ```sh
-npx eslint example/js
-npx eslint example/ts
-npx eslint example/jsx
-npx eslint example/tsx
+npx eslint example/basic
 npx eslint example/html
 npx eslint example/markdown/js
 npx eslint example/markdown/ts

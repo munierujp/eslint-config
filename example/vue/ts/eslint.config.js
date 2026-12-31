@@ -6,7 +6,7 @@ import vue from 'eslint-plugin-vue'
 const vueFiles = ['**/*.vue']
 
 export default defineConfig([
-  ...munieru({ ts: true, filesTs: vueFiles }),
+  ...munieru({ filesTs: vueFiles }),
   {
     files: vueFiles,
     extends: [vue.configs['flat/recommended']],

@@ -9,21 +9,19 @@ import unicorn from 'eslint-plugin-unicorn'
 import { neostandard } from 'neostandard'
 
 /**
- * @param {import('./index.d.ts').Options} [options] - Options for file matching, TypeScript, and JSX support.
+ * @param {import('./index.d.ts').Options} [options] - Options for additional files.
  * @returns {import('eslint').Linter.Config[]} A flat config array to combine with the project's ESLint configuration.
  */
-export function munieru ({ filesJs = [], filesTs = [], ts = false, jsx = false } = {}) {
-  const jsFiles = ['**/*.{js,mjs,cjs}', ...(jsx ? ['**/*.jsx'] : []), ...filesJs]
-  const tsFiles = ts
-    ? ['**/*.{ts,mts,cts}', ...(jsx ? ['**/*.tsx'] : []), ...filesTs]
-    : []
+export function munieru ({ filesJs = [], filesTs = [] } = {}) {
+  const jsFiles = ['**/*.{js,mjs,cjs,jsx}', ...filesJs]
+  const tsFiles = ['**/*.{ts,mts,cts,tsx}', ...filesTs]
 
   return defineConfig([
     {
       name: '@munierujp/eslint-config/base',
       files: [...jsFiles, ...tsFiles],
       extends: [
-        ...neostandard({ ts, files: filesJs, filesTs: tsFiles, noJsx: !jsx }),
+        ...neostandard({ ts: true, files: filesJs, filesTs: tsFiles }),
         comments.recommended,
         sonarjs.configs.recommended,
         unicorn.configs.recommended
@@ -61,17 +59,15 @@ export function munieru ({ filesJs = [], filesTs = [], ts = false, jsx = false }
       files: jsFiles,
       extends: [jsdoc.configs['flat/recommended']]
     },
-    ...(ts
-      ? [{
-          name: '@munierujp/eslint-config/tsdoc',
-          files: tsFiles,
-          plugins: { tsdoc },
-          rules: { 'tsdoc/syntax': /** @type {const} */ ('warn') }
-        }]
-      : []),
+    {
+      name: '@munierujp/eslint-config/tsdoc',
+      files: tsFiles,
+      plugins: { tsdoc },
+      rules: { 'tsdoc/syntax': 'warn' }
+    },
     {
       name: '@munierujp/eslint-config/commonjs',
-      files: [ts ? '**/*.{cjs,cts}' : '**/*.cjs'],
+      files: ['**/*.{cjs,cts}'],
       // Override neostandard's module setting to parse these files as CommonJS.
       languageOptions: { sourceType: 'commonjs' },
       rules: {

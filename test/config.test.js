@@ -60,53 +60,29 @@ const samples = {
   tsx: "const message: string = 'Hello'\nconst element = <div>{message}</div>\nconsole.log(element)\n"
 }
 
-for (const ts of [false, true]) {
-  for (const jsx of [false, true]) {
-    test(`checks the standard file extensions with ts=${ts} and jsx=${jsx}`, async () => {
-      const options = ts || jsx ? { ts, jsx } : undefined
-      const config = createLinter(munieru(options))
-      const enabled = new Set([
-        'js', 'mjs', 'cjs',
-        ...(ts ? ['ts', 'mts', 'cts'] : []),
-        ...(jsx ? ['jsx'] : []),
-        ...(ts && jsx ? ['tsx'] : [])
-      ])
+test('checks the standard file extensions by default', async () => {
+  const linter = createLinter()
 
-      for (const [extension, source] of Object.entries(samples)) {
-        const filename = `sample.${extension}`
-        if (enabled.has(extension)) {
-          const valid = await lint(config, source, filename)
-          assert.deepEqual(valid.messages, [])
-          const invalid = await lint(config, 'const unused = 1\n', filename)
-          const unusedVars = ['ts', 'mts', 'cts', 'tsx'].includes(extension)
-            ? '@typescript-eslint/no-unused-vars'
-            : 'no-unused-vars'
-          assert.ok(ruleIds(invalid).includes(unusedVars))
-        } else {
-          assert.equal(await config.calculateConfigForFile(filename), undefined)
-        }
-      }
-    })
+  for (const [extension, source] of Object.entries(samples)) {
+    const filename = `sample.${extension}`
+    const valid = await lint(linter, source, filename)
+    assert.deepEqual(valid.messages, [])
+
+    const invalid = await lint(linter, 'const unused = 1\n', filename)
+    const unusedVars = ['ts', 'mts', 'cts', 'tsx'].includes(extension)
+      ? '@typescript-eslint/no-unused-vars'
+      : 'no-unused-vars'
+    assert.ok(ruleIds(invalid).includes(unusedVars))
   }
-}
+})
 
-const exampleConfigs = {
-  js: 'js',
-  jsx: 'js',
-  ts: 'ts',
-  tsx: 'ts',
-  html: 'js',
-  'markdown/js': 'js',
-  'markdown/ts': 'js',
-  'vue/js': 'js',
-  'vue/ts': 'js'
-}
+const examples = ['basic', 'html', 'markdown/js', 'markdown/ts', 'vue/js', 'vue/ts']
 
-for (const [name, extension] of Object.entries(exampleConfigs)) {
+for (const name of examples) {
   test(`loads and lints the ${name} example with its own config`, async () => {
     const eslint = new ESLint()
     const directory = `example/${name}`
-    const configPath = path.resolve(directory, `eslint.config.${extension}`)
+    const configPath = path.resolve(directory, 'eslint.config.js')
     const results = await eslint.lintFiles(directory)
     assert.ok(results.length > 1)
     assert.ok(results.some(result => result.filePath === configPath))
@@ -183,12 +159,12 @@ test('validates JSDoc in JavaScript without running TSDoc rules', async () => {
 })
 
 test('accepts TSDoc throws descriptions without JSDoc type annotations', async () => {
-  const result = await lint(createLinter(munieru({ ts: true })), documentedTypeScript, 'sample.ts')
+  const result = await lint(createLinter(), documentedTypeScript, 'sample.ts')
   assert.deepEqual(result.messages, [])
 })
 
 test('accepts grouped TSDoc modifiers, block spacing and decorators in code examples', async () => {
-  const linter = createLinter(munieru({ ts: true }))
+  const linter = createLinter()
   const source = `/**
  * A service.
  *
@@ -216,7 +192,7 @@ export interface Service {
 })
 
 test('accepts JSX pragmas recognized by the TSDoc parser', async () => {
-  const linter = createLinter(munieru({ ts: true, jsx: true }))
+  const linter = createLinter()
   for (const pragmas of ['@jsxRuntime automatic\n * @jsxImportSource preact', '@jsx h\n * @jsxFrag Fragment']) {
     const result = await lint(linter, `/**\n * ${pragmas}\n */\nexport const view = <div />\n`, 'view.tsx')
     assert.deepEqual(result.messages, [])
@@ -224,7 +200,7 @@ test('accepts JSX pragmas recognized by the TSDoc parser', async () => {
 })
 
 test('accepts TSDoc type parameters, destructuring and linked return descriptions', async () => {
-  const linter = createLinter(munieru({ ts: true }))
+  const linter = createLinter()
   const source = `/**
  * @typeParam T - The wrapped type.
  * @param options - The wrapper.
@@ -239,7 +215,7 @@ export function unwrap<T> ({ value }: Wrapper<T>): T {
 })
 
 test('checks TypeScript comment syntax without requiring documentation or matching parameter names', async () => {
-  const linter = createLinter(munieru({ ts: true }))
+  const linter = createLinter()
   const fn = 'export function copy (value: string): string {\n  return value\n}\n'
   for (const comment of ['', '/** {@inheritDoc original} */\n', '/** Summary. */\n', '/** @param other - Input. */\n']) {
     const result = await lint(linter, comment + fn, 'sample.ts')
@@ -250,7 +226,7 @@ test('checks TypeScript comment syntax without requiring documentation or matchi
 })
 
 test('validates TypeScript documentation with TSDoc', async () => {
-  const result = await lint(createLinter(munieru({ ts: true })), '/** @notATsdocTag */\nexport const message = 1\n', 'sample.ts')
+  const result = await lint(createLinter(), '/** @notATsdocTag */\nexport const message = 1\n', 'sample.ts')
   assert.ok(ruleIds(result).includes('tsdoc/syntax'))
 })
 
@@ -277,8 +253,8 @@ test('allows imports without enforcing ordering or multiline formatting', async 
 })
 
 test('accepts CommonJS exports and requires', async () => {
+  const linter = createLinter()
   for (const extension of ['cjs', 'cts']) {
-    const linter = createLinter(munieru({ ts: extension === 'cts' }))
     const result = await lint(linter, "const path = require('node:path')\nmodule.exports = path\n", `sample.${extension}`)
     assert.deepEqual(result.messages, [])
     const resolved = await linter.calculateConfigForFile(`sample.${extension}`)
@@ -300,10 +276,9 @@ test('applies JavaScript and JSDoc rules to additional files', async () => {
 
 test('applies TypeScript and TSDoc rules to additional files', async () => {
   const filesTs = ['**/*.custom-ts']
-  const withoutTypeScript = createLinter(munieru({ filesTs }))
-  assert.equal(await withoutTypeScript.calculateConfigForFile('sample.custom-ts'), undefined)
+  assert.equal(await createLinter().calculateConfigForFile('sample.custom-ts'), undefined)
 
-  const linter = createLinter(munieru({ ts: true, filesTs }))
+  const linter = createLinter(munieru({ filesTs }))
   const valid = await lint(linter, documentedTypeScript, 'sample.custom-ts')
   assert.deepEqual(valid.messages, [])
 

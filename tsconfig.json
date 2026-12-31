@@ -20,5 +20,5 @@
     "test/**/*.js",
     "example/**/*"
   ],
-  "exclude": ["example/jsx/example.jsx", "example/tsx/example.tsx"]
+  "exclude": ["example/basic/example.jsx", "example/basic/example.tsx"]
 }
