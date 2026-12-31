@@ -67,7 +67,10 @@ export function munieru ({ filesJs = [], filesTs = [], ts = false, jsx = false }
           files: tsFiles,
           extends: [jsdoc.configs['flat/recommended-tsdoc']],
           plugins: { tsdoc },
-          rules: { 'tsdoc/syntax': /** @type {const} */ ('warn') }
+          rules: /** @satisfies {import('eslint').Linter.RulesRecord} */ ({
+            'jsdoc/check-tag-names': ['warn', { typed: true, definedTags: ['defaultValue'] }],
+            'tsdoc/syntax': 'warn'
+          })
         }]
       : []),
     {
