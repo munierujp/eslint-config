@@ -115,7 +115,7 @@ module.exports = munieru()
 npx eslint .
 ```
 
-`@munierujp/eslint-config`の標準の検査対象は`.js`・`.mjs`・`.cjs`です。
+`@munierujp/eslint-config`の標準の検査対象は`.js`・`.mjs`・`.cjs`・`.jsx`・`.ts`・`.mts`・`.cts`・`.tsx`です。
 
 npmスクリプトとして実行するには、`package.json`の`scripts`に`lint`を追加します。
 
@@ -135,27 +135,7 @@ npm run lint
 
 ## ⚙️ オプションとカスタマイズ
 
-`munieru()`にオプションを渡して、検査対象のファイルや構文を指定できます。
-
-### `ts`
-
-`.ts`・`.mts`・`.cts`ファイルでTypeScriptの構文とルールを有効にします。
-
-| 型 | デフォルト値 |
-| --- | --- |
-| `boolean` | `false` |
-
-[TypeScriptの設定例](example/ts/eslint.config.ts)を参照してください。
-
-### `jsx`
-
-`.jsx`ファイルを検査対象に追加します。`ts: true`の場合は`.tsx`ファイルも検査対象に追加します。
-
-| 型 | デフォルト値 |
-| --- | --- |
-| `boolean` | `false` |
-
-[JSX](example/jsx/eslint.config.js)と[TSX](example/tsx/eslint.config.ts)の設定例を参照してください。
+`munieru()`にオプションを渡して、標準の検査対象にファイルを追加できます。
 
 ### `filesJs`
 
@@ -169,7 +149,7 @@ JavaScriptとJSDocのルールを適用するファイルをglobパターンで�
 
 ### `filesTs`
 
-TypeScriptとTSDocのルールを適用するファイルをglobパターンで追加します。`ts: true`の場合に有効です。
+TypeScriptとTSDocのルールを適用するファイルをglobパターンで追加します。
 
 | 型 | デフォルト値 |
 | --- | --- |
@@ -186,7 +166,7 @@ import { munieru } from '@munierujp/eslint-config'
 
 const config = [
   { ignores: ['dist/**'] },
-  ...munieru({ ts: true }),
+  ...munieru(),
   { files: ['**/*.ts'], rules: { 'no-console': 'warn' } }
 ]
 
