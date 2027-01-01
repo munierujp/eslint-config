@@ -40,7 +40,7 @@
     "@eslint/markdown": "9.1.0",
     "@tsconfig/bases": "1.0.31",
     "@types/node": "26.6.12",
-    "@typescript-eslint/parser": "8.78.0",
+    "@typescript-eslint/parser": "8.79.0",
     "eslint": "10.17.0",
     "eslint-plugin-html": "8.2.1",
     "eslint-plugin-jsonc": "3.4.2",
